@@ -1,14 +1,4 @@
-// About page for AROHA 2027 — KALEIDOSCOPE.
-// Empty shell.
-import './About.css';
-
-export default function About() {
-  return (
-    <main className="page about" id="about">
-      <section className="page-section">
-        <h1>About</h1>
-        <p>About content coming soon.</p>
-      </section>
-    </main>
-  );
-}
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Compass, Heart, Lightbulb, Sparkles } from 'lucide-react';
+import './SharedPages.css';
+export default function About(){return <main className="inner-page"><div className="page-hero"><p className="eyebrow"><Sparkles size={14}/> THE STORY</p><h1>A little more<br/><span className="gradient-word">about AROHA.</span></h1><p>AROHA 2027 takes its inspiration from the kaleidoscope: a world where different fragments come together to create something extraordinary.</p></div><section className="story-panel"><div className="story-symbol">✳</div><div><p className="eyebrow">KALEIDOSCOPE / 2027</p><h2>Different by nature.<br/>Brilliant together.</h2><p>No two perspectives are the same. No two creative journeys look alike. This festival is a space to bring those differences together — to discover, participate, perform, create and celebrate.</p><p>More details about the festival, its organisers and programme will be added as they are officially confirmed.</p><Link to="/events" className="text-link">Explore the festival <ArrowUpRight size={16}/></Link></div></section><div className="value-grid"><article className="info-card"><Compass/><h3>Discover</h3><p>Find new interests, new ideas and new ways to see the world.</p></article><article className="info-card"><Lightbulb/><h3>Create</h3><p>Give imagination room to become something real.</p></article><article className="info-card"><Heart/><h3>Belong</h3><p>Celebrate individuality while being part of something shared.</p></article></div></main>}
