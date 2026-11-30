@@ -1,0 +1,26 @@
+/* Home page styles — placeholder */
+.home {
+  padding: 40px 20px;
+  max-width: 1126px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero-placeholder {
+  padding: 80px 20px;
+}
+
+.hero-placeholder h1 {
+  font-family: var(--heading);
+  font-weight: 600;
+  font-size: 40px;
+  color: var(--text-h);
+  margin: 0 0 12px;
+  letter-spacing: -0.5px;
+}
+
+.hero-placeholder p {
+  font-size: 17px;
+  color: var(--text);
+  margin: 0;
+}
