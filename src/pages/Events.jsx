@@ -1,15 +1,5 @@
-// Events page for AROHA 2027 — KALEIDOSCOPE.
-// Empty shell — event details to be added from data files in a later milestone.
-// Never invent event details, dates, sponsors, contacts or venue information.
-import './Events.css';
-
-export default function Events() {
-  return (
-    <main className="page events" id="events">
-      <section className="page-section">
-        <h1>Events</h1>
-        <p>Event listings coming soon.</p>
-      </section>
-    </main>
-  );
-}
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, CalendarDays, Sparkles } from 'lucide-react';
+import { EVENTS } from '../data/events.js';
+import './SharedPages.css';
+export default function Events(){return <main className="inner-page"><div className="page-hero"><p className="eyebrow"><Sparkles size={14}/> THE LINEUP</p><h1>Made to be<br/><span className="gradient-word">experienced.</span></h1><p>Every performance, every idea, every unexpected moment. This is where the AROHA experience takes shape.</p></div>{EVENTS.length?<div className="event-grid">{EVENTS.map(event=><Link className="info-card event-card" key={event.id} to={'/events/'+event.id}><span className="card-kicker">{event.category||'AROHA EVENT'}</span><h2>{event.title}</h2><p>{event.description}</p><span className="card-link">Explore event <ArrowUpRight size={15}/></span></Link>)}</div>:<section className="empty-state"><div className="empty-icon"><CalendarDays size={26}/></div><p className="eyebrow">THE STAGE IS BEING SET</p><h2>The lineup is<br/><span className="gradient-word">taking shape.</span></h2><p>Confirmed event announcements will appear here. Check back soon for the full AROHA 2027 lineup.</p></section>}</main>}
