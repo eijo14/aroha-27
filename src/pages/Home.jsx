@@ -1,17 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowDown, ArrowUpRight, AudioLines, Camera, Drama, Palette, Sparkles, Star, Ticket } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Gamepad2, Music2, Utensils, MapPin, Mail, Phone, Ticket, Sparkles } from 'lucide-react';
 import './Home.css';
 
 const attractions = [
-  { icon: Sparkles, name: 'The Neon Midway', detail: 'Classic carnival games with a futuristic twist. Test your skill and win exclusive SCMS merch.' },
-  { icon: Drama, name: 'Under the Big Top', detail: 'The main stage, featuring student performances and the energy of the festival.' },
-  { icon: Ticket, name: 'The Food Court', detail: 'From cotton candy clouds to spicy street food, fuel your day with the best eats around.' },
-];
-const pillars = [
-  { icon: AudioLines, name: 'Sound', detail: 'Find your rhythm. Own the stage.' },
-  { icon: Drama, name: 'Performance', detail: 'Stories, movement and expression.' },
-  { icon: Palette, name: 'Creation', detail: 'Make something only you can.' },
-  { icon: Camera, name: 'Moments', detail: 'The memories behind the magic.' },
+  { icon: Gamepad2, name: 'The Neon Midway', detail: 'Classic carnival games with a futuristic twist. Test your skill and win exclusive SCMS merch.' },
+  { icon: Music2, name: 'Under the Big Top', detail: 'The main stage featuring student performances.' },
+  { icon: Utensils, name: 'The Food Court', detail: 'From cotton candy clouds to spicy street food, fuel your day with the best eats in town.' },
 ];
 
 export default function Home() {
@@ -19,33 +13,37 @@ export default function Home() {
     <section className="hero">
       <div className="hero-grid" /><div className="hero-glow hero-glow-one" /><div className="hero-glow hero-glow-two" />
       <div className="hero-content">
-        <div className="hero-kicker"><span className="live-dot" /> THE CULTURAL CELEBRATION <span className="kicker-line" /></div>
-        <h1>EVERY SHADE<br />OF <span className="gradient-word">YOU.</span></h1>
-        <p className="hero-theme"><Sparkles size={17} /> AROHA 2027 <span>presents</span> KALEIDOSCOPE</p>
-        <p className="hero-copy">Welcome to AROHA. A thousand colours, a thousand stories, one place to let it all shine. Come to participate, perform, explore and cheer. Let's make it a celebration to remember.</p>
-        <div className="hero-actions"><Link to="/events" className="button-primary">Explore the events <ArrowUpRight size={17} /></Link><a className="button-ghost" href="https://drive.google.com/file/d/1j2VPlR7Fvd2dPiph8XWNa4-BMPfuu10U/view?usp=drive_link" target="_blank" rel="noreferrer">View previous brochure <ArrowUpRight size={16} /></a></div>
-        <div className="hero-footnote"><span>01 / A NEW PERSPECTIVE</span><span>SCROLL TO EXPLORE <ArrowDown size={13} /></span></div>
+        <div className="hero-kicker"><span className="live-dot" /> THE GRAND CARNIVAL AT SCMS <span className="kicker-line" /></div>
+        <h1>WELCOME TO<br /><span className="gradient-word">AROHA 2027.</span></h1>
+        <p className="hero-theme"><Sparkles size={17} /> KALEIDOSCOPE <span>— EVERY SHADE OF YOU</span></p>
+        <p className="hero-copy">Welcome all to AROHA 2027! Hoping all will have an awesome experience while participating and watching the program. Wishing all the best for the participants!</p>
+        <p className="hero-highlight">LET'S MAKE AROHA 2027 A MEMORABLE FEST OF ALL TIME</p>
+        <div className="hero-actions"><Link to="/events" className="button-primary">View events <ArrowUpRight size={17} /></Link><a className="button-ghost" href="https://drive.google.com/file/d/1j2VPlR7Fvd2dPiph8XWNa4-BMPfuu10U/view?usp=drive_link" target="_blank" rel="noreferrer">View brochure <ArrowUpRight size={16} /></a></div>
+        <div className="hero-footnote"><span>AROHA 2027 / KALEIDOSCOPE</span><span>SCROLL TO EXPLORE <ArrowDown size={13} /></span></div>
       </div>
       <div className="prism-art" aria-hidden="true"><div className="prism-ring ring-one" /><div className="prism-ring ring-two" /><div className="prism-ring ring-three" /><div className="prism-core"><div className="core-star">✳</div><span>KALEIDO<br />SCOPE</span></div><div className="prism-chip chip-a">CREATE</div><div className="prism-chip chip-b">EXPRESS</div><div className="prism-chip chip-c">CELEBRATE</div><span className="sparkle s-one">✦</span><span className="sparkle s-two">✧</span><span className="sparkle s-three">✳</span></div>
       <div className="hero-bottom-line" />
     </section>
 
-    <section className="intro-section content-width">
-      <div className="section-index">01 <span>— THE WELCOME</span></div>
-      <div className="intro-copy"><p className="eyebrow">LET'S MAKE IT MEMORABLE</p><h2>One festival.<br /><span className="muted-heading">Infinite perspectives.</span></h2><p>AROHA brings together students, talents and ideas for a shared celebration. Whether you're on stage, behind the scenes or cheering from the crowd, there's a place for you here. Wishing every participant the very best!</p><Link to="/about" className="text-link">The story behind AROHA <ArrowUpRight size={16} /></Link></div>
-      <div className="intro-stamp"><Star size={22} /><span>MAKE<br />YOUR<br />MOMENT</span></div>
+    <section className="event-date-section content-width">
+      <div><p className="eyebrow">THE GRAND DAY BEGINS IN...</p><h2>Something unforgettable<br /><span className="gradient-word">is on the way.</span></h2></div>
+      <div className="date-card"><span className="date-card-label">AROHA 2027 FESTIVAL DATE</span><strong>TO BE ANNOUNCED</strong><span className="date-card-note">Stay tuned for the official announcement</span></div>
     </section>
 
     <section className="attractions-section content-width">
-      <div className="section-heading"><div><p className="eyebrow">OUR ATTRACTIONS</p><h2>More than a <span className="gradient-word">stage.</span></h2></div><p>Games, performances and food.<br />There's a little something for everyone.</p></div>
+      <div className="section-heading"><div><p className="eyebrow">OUR ATTRACTIONS</p><h2>Explore the <span className="gradient-word">carnival.</span></h2></div><p>Games, performances and food.<br />There's something for everyone.</p></div>
       <div className="attraction-grid">{attractions.map(({ icon: Icon, name, detail }, i) => <article className="attraction-card" key={name}><span className="attraction-number">0{i + 1}</span><Icon size={25} /><h3>{name}</h3><p>{detail}</p></article>)}</div>
     </section>
 
-    <section className="pillars-section content-width">
-      <div className="section-heading"><div><p className="eyebrow">A WORLD OF POSSIBILITIES</p><h2>Find your <span className="gradient-word">colour.</span></h2></div><p>Different forms of expression.<br />One unforgettable canvas.</p></div>
-      <div className="pillar-grid">{pillars.map(({ icon: Icon, name, detail }, i) => <article className={'pillar-card pillar-' + (i + 1)} key={name}><div className="pillar-top"><span>0{i + 1}</span><Icon size={23} /></div><h3>{name}</h3><p>{detail}</p><span className="pillar-arrow">↗</span></article>)}</div>
+    <section className="carnival-pass-section content-width">
+      <div className="pass-art"><div className="pass-top"><span>AROHA 2027</span><span>KALEIDOSCOPE</span></div><div className="pass-main"><Ticket size={34} /><p className="eyebrow">CARNIVAL PASS</p><h2>ADMIT<br /><span className="gradient-word">ONE.</span></h2><p>Many colours. One celebration.</p></div><div className="pass-bottom"><span>SCMS CAMPUS</span><span>KOCHI · INDIA</span></div></div>
+      <div className="pass-copy"><p className="eyebrow">YOUR INVITATION</p><h2>Be part of<br /><span className="gradient-word">the celebration.</span></h2><p>Come participate, watch, cheer and experience the carnival. Your place in AROHA is waiting.</p><Link to="/events" className="button-primary">VIEW EVENTS <ArrowUpRight size={17} /></Link></div>
     </section>
 
-    <section className="home-cta"><div className="cta-orbit" /><p className="eyebrow">YOUR MOMENT STARTS HERE</p><h2>Ready to see<br /><span className="gradient-word">every colour?</span></h2><p>Explore the events and discover your place in AROHA.</p><Link to="/events" className="button-primary">Discover the events <ArrowUpRight size={17} /></Link></section>
+    <section className="home-contact content-width">
+      <div><p className="eyebrow">CONNECT WITH US</p><h2>Need to know<br /><span className="gradient-word">more?</span></h2><Link to="/contact" className="text-link">All contact details <ArrowUpRight size={16} /></Link></div>
+      <div className="home-contact-details"><a href="mailto:aroha@scmsgroup.org"><Mail size={18} /><span><small>EMAIL</small>aroha@scmsgroup.org</span></a><a href="tel:+919072702398"><Phone size={18} /><span><small>PHONE</small>+91 9072702398</span></a><div><MapPin size={18} /><span><small>LOCATION — PREVIOUS EDITION</small>SCMS School of Technology and Management<br />Prathap Nagar, Muttom, Kochi</span></div></div>
+    </section>
+    <p className="home-source-note">Contact and campus details are carried forward from the previous AROHA website and should be reconfirmed for 2027.</p>
   </div>;
 }
