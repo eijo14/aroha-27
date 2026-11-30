@@ -4,7 +4,7 @@
 // Never invent event details, dates, venues, or descriptions.
 import { useParams } from 'react-router-dom';
 import { EVENTS } from '../data/events.js';
-import './EventDetails.css';
+import './SharedPages.css';
 
 export default function EventDetails() {
   const { id } = useParams();
