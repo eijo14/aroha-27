@@ -1,15 +1,3 @@
-// Sponsors page for AROHA 2027 — KALEIDOSCOPE.
-// Empty shell — sponsor details to be added from data files in a later milestone.
-// Never invent sponsor information.
-import './Sponsors.css';
-
-export default function Sponsors() {
-  return (
-    <main className="page sponsors" id="sponsors">
-      <section className="page-section">
-        <h1>Sponsors</h1>
-        <p>Sponsor listings coming soon.</p>
-      </section>
-    </main>
-  );
-}
+import { Handshake, Sparkles } from 'lucide-react';
+import './SharedPages.css';
+export default function Sponsors(){return <main className="inner-page"><div className="page-hero"><p className="eyebrow"><Sparkles size={14}/> THE PEOPLE BEHIND THE POSSIBILITIES</p><h1>Good things<br/><span className="gradient-word">come together.</span></h1><p>AROHA is made possible by people and organisations who believe in creativity, culture and community.</p></div><section className="empty-state"><div className="empty-icon"><Handshake size={26}/></div><p className="eyebrow">PARTNERS & SUPPORTERS</p><h2>Our partners will<br/><span className="gradient-word">be announced soon.</span></h2><p>Official sponsor names and logos will be added here after confirmation.</p></section></main>}
