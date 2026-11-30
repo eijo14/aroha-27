@@ -1,15 +1,3 @@
-// Venue page for AROHA 2027 — KALEIDOSCOPE.
-// Empty shell — venue details to be added from data files in a later milestone.
-// Never invent venue information.
-import './Venue.css';
-
-export default function Venue() {
-  return (
-    <main className="page venue" id="venue">
-      <section className="page-section">
-        <h1>Venue</h1>
-        <p>Venue information coming soon.</p>
-      </section>
-    </main>
-  );
-}
+import { MapPin } from 'lucide-react';
+import './SharedPages.css';
+export default function Venue(){return <main className="inner-page"><div className="page-hero"><p className="eyebrow"><MapPin size={14}/> FIND YOUR WAY</p><h1>All roads lead<br/><span className="gradient-word">to the celebration.</span></h1><p>Everything you need to know about reaching the AROHA 2027 venue will be collected here.</p></div><section className="empty-state"><div className="empty-icon"><MapPin size={26}/></div><p className="eyebrow">VENUE DETAILS</p><h2>Location details<br/><span className="gradient-word">coming soon.</span></h2><p>The venue and travel information will be published once officially confirmed. Please check back before making travel plans.</p></section></main>}
