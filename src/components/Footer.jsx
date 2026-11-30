@@ -1,31 +1,5 @@
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Sparkles } from 'lucide-react';
 import { FOOTER_LINKS, SITE } from '../data/nav.js';
 import './Footer.css';
-
-export default function Footer() {
-  return (
-    <footer className="footer" role="contentinfo">
-      <div className="footer-inner">
-        <div className="footer-brand">
-          <span className="footer-name">{SITE.name}</span>
-          <p className="footer-tagline">{SITE.tagline}</p>
-        </div>
-
-        <nav className="footer-nav" aria-label="Footer navigation">
-          <ul className="footer-list">
-            {FOOTER_LINKS.map((link) => (
-              <li key={link.href} className="footer-item">
-                <a href={link.href} className="footer-link">
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <p className="footer-copy">
-          &copy; {new Date().getFullYear()} {SITE.name}. All rights reserved.
-        </p>
-      </div>
-    </footer>
-  );
-}
+export default function Footer(){return <footer className="footer"><div className="footer-inner"><div className="footer-top"><Link to="/" className="footer-brand"><span className="brand-mark"><Sparkles size={19}/></span><span>AROHA 2027<small>KALEIDOSCOPE</small></span></Link><p className="footer-note">Many colours. One celebration.<br/>A canvas for every kind of talent.</p><nav className="footer-nav" aria-label="Footer navigation">{FOOTER_LINKS.map(link=><Link key={link.href} to={link.href}>{link.label}</Link>)}</nav></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {SITE.name}. All rights reserved.</span><span className="footer-credit">Made for the moments that matter <ArrowUpRight size={14}/></span></div></div></footer>}
