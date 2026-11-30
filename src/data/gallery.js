@@ -1,16 +1,10 @@
-// Gallery data file for AROHA 2027 — KALEIDOSCOPE.
-// Keep all festival content in separate data files.
-// Do NOT invent gallery items, captions, or dates.
-// Populate this array with real gallery items only when they are confirmed.
-export const GALLERY = [];
-
-// Shape of a single gallery item (for reference when content is added):
-// {
-//   id: string,
-//   title: string,
-//   image: string,         // path to asset in src/assets/
-//   alt: string,
-//   category: string,      // e.g. events, backstage, stage, portraits
-//   date: string,
-//   credit?: string,
-// }
+// One gallery image is linked from the previous AROHA website.
+// Replace or expand this with approved AROHA 2027 media when available.
+export const GALLERY = [
+  {
+    id: 'aroha-previous-edition',
+    title: 'Memories of AROHA — previous edition',
+    image: 'https://drive.google.com/thumbnail?id=1QIRddk0tof6rTNHZaCds2VRNJDsI8z_h&sz=w1000',
+    alt: 'AROHA previous edition gallery image',
+  },
+];
