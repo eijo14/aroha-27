@@ -1,15 +1,3 @@
-// Contact page for AROHA 2027 — KALEIDOSCOPE.
-// Empty shell — contact details to be added from data files in a later milestone.
-// Never invent contact information.
-import './Contact.css';
-
-export default function Contact() {
-  return (
-    <main className="page contact" id="contact">
-      <section className="page-section">
-        <h1>Contact</h1>
-        <p>Contact information coming soon.</p>
-      </section>
-    </main>
-  );
-}
+import { Mail, MessageCircle } from 'lucide-react';
+import './SharedPages.css';
+export default function Contact(){return <main className="inner-page"><div className="page-hero"><p className="eyebrow"><MessageCircle size={14}/> LET'S CONNECT</p><h1>Every great thing<br/><span className="gradient-word">starts with a hello.</span></h1><p>Questions about participation, the programme or the festival? Official contact information will be shared here.</p></div><section className="empty-state"><div className="empty-icon"><Mail size={26}/></div><p className="eyebrow">GET IN TOUCH</p><h2>Contact details<br/><span className="gradient-word">will be shared soon.</span></h2><p>We are keeping this page ready for the official festival email and organiser contact details. No unverified contact information is published.</p></section></main>}
