@@ -9,3 +9,33 @@
 .attraction-card h3{margin:0 0 10px;color:#f6f1ff;font-size:22px;letter-spacing:-.04em}
 .attraction-card p{max-width:300px;color:#aaa4bb;font-size:13px;line-height:1.8}
 @media(max-width:760px){.attractions-section{padding-bottom:85px}.attraction-grid{grid-template-columns:1fr}.attraction-card{min-height:205px;padding:23px}.attraction-card>svg{margin-bottom:22px}}
+
+
+/* Sections matching the original AROHA homepage, styled for KALEIDOSCOPE. */
+.hero-highlight{margin:20px 0 0;color:#e8d5ff;font-size:11px;font-weight:850;letter-spacing:.14em;line-height:1.7}
+.event-date-section{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;padding-top:90px;padding-bottom:90px;border-bottom:1px solid var(--border)}
+.event-date-section .eyebrow{margin-bottom:17px}
+.event-date-section h2,.pass-copy h2,.home-contact h2{margin:0;color:#fff;font-size:clamp(38px,5vw,62px);line-height:1.02;letter-spacing:-.06em}
+.date-card{display:flex;flex-direction:column;gap:12px;padding:30px;border:1px solid rgba(196,165,255,.3);border-radius:18px;background:linear-gradient(130deg,rgba(196,165,255,.09),rgba(117,228,244,.035))}
+.date-card-label,.date-card-note{color:#9189a3;font-size:10px;letter-spacing:.14em}
+.date-card strong{color:#f3eaff;font-size:clamp(20px,2.4vw,29px);letter-spacing:.04em}
+.carnival-pass-section{display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,8vw,110px);align-items:center;padding-top:35px;padding-bottom:125px}
+.pass-art{position:relative;max-width:440px;min-height:390px;margin:auto;width:100%;padding:25px 30px;border:1px solid rgba(255,255,255,.22);border-radius:22px;background:radial-gradient(ellipse at 25% 20%,rgba(196,165,255,.24),transparent 50%),linear-gradient(145deg,#21162f,#0c0a14 70%);box-shadow:0 25px 80px rgba(0,0,0,.25);overflow:hidden}
+.pass-art:before,.pass-art:after{content:"";position:absolute;border:1px solid rgba(196,165,255,.2);border-radius:50%;width:270px;height:270px;right:-100px;top:70px;box-shadow:0 0 0 28px rgba(196,165,255,.025),0 0 0 58px rgba(196,165,255,.02)}
+.pass-art:after{width:180px;height:180px;right:-55px;top:115px;border-color:rgba(117,228,244,.24)}
+.pass-top,.pass-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;color:#a99cbd;font-size:9px;font-weight:800;letter-spacing:.16em}
+.pass-main{position:relative;z-index:1;padding:55px 0 50px}
+.pass-main>svg{color:#d8b4fe;margin-bottom:18px}
+.pass-main .eyebrow{margin-bottom:12px}
+.pass-main h2{margin:0;color:white;font-size:clamp(55px,7vw,82px);line-height:.82;letter-spacing:-.08em}
+.pass-main>p:last-child{color:#a9a1b8;font-size:12px;margin-top:20px}
+.pass-bottom{padding-top:15px;border-top:1px dashed rgba(255,255,255,.2)}
+.pass-copy>p:not(.eyebrow){max-width:390px;margin:22px 0 28px;color:#aaa4bb;font-size:14px;line-height:1.9}
+.home-contact{display:grid;grid-template-columns:1fr 1.2fr;gap:50px;padding-top:75px;padding-bottom:85px;border-top:1px solid var(--border)}
+.home-contact .eyebrow{margin-bottom:18px}
+.home-contact-details{display:grid;gap:20px}
+.home-contact-details>a,.home-contact-details>div{display:flex;align-items:flex-start;gap:15px;color:#ded6eb;text-decoration:none;font-size:13px;line-height:1.7}
+.home-contact-details svg{flex:none;color:#d8b4fe;margin-top:3px}
+.home-contact-details small{display:block;color:#817991;font-size:9px;font-weight:800;letter-spacing:.16em;margin-bottom:3px}
+.home-source-note{max-width:var(--container);width:calc(100% - 56px);margin:0 auto 35px;color:#716a7f;font-size:10px;line-height:1.6}
+@media(max-width:760px){.event-date-section,.carnival-pass-section,.home-contact{grid-template-columns:1fr;gap:28px;padding-top:65px;padding-bottom:75px}.date-card{padding:23px}.pass-art{min-height:350px}.home-source-note{width:calc(100% - 40px)}}
