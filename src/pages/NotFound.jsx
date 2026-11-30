@@ -1,17 +1,4 @@
-// 404 Not Found page for AROHA 2027 — KALEIDOSCOPE.
 import { Link } from 'react-router-dom';
-import './NotFound.css';
-
-export default function NotFound() {
-  return (
-    <main className="page not-found" id="not-found">
-      <section className="page-section">
-        <h1>404 — Page Not Found</h1>
-        <p>The page you are looking for does not exist.</p>
-        <Link to="/" className="button">
-          Go to Home
-        </Link>
-      </section>
-    </main>
-  );
-}
+import { ArrowLeft, Sparkles } from 'lucide-react';
+import './SharedPages.css';
+export default function NotFound(){return <main className="inner-page not-found-page"><section className="empty-state"><div className="empty-icon"><Sparkles size={26}/></div><p className="eyebrow">404 / WRONG TURN</p><h1>Looks like this<br/><span className="gradient-word">colour doesn't exist.</span></h1><p>The page you're looking for may have moved or doesn't exist.</p><Link to="/" className="button-primary"><ArrowLeft size={16}/> Back to home</Link></section></main>}
