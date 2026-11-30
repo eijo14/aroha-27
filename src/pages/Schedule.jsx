@@ -1,15 +1,4 @@
-// Schedule page for AROHA 2027 — KALEIDOSCOPE.
-// Displays the festival schedule sourced from src/data/schedule.js.
-// Never invent event times, dates, or venues.
-import './Schedule.css';
-
-export default function Schedule() {
-  return (
-    <main className="page schedule" id="schedule">
-      <section className="page-section">
-        <h1>Schedule</h1>
-        <p>Schedule coming soon.</p>
-      </section>
-    </main>
-  );
-}
+import { CalendarDays, Clock3 } from 'lucide-react';
+import { SCHEDULE } from '../data/schedule.js';
+import './SharedPages.css';
+export default function Schedule(){return <main className="inner-page"><div className="page-hero"><p className="eyebrow"><CalendarDays size={14}/> PLAN YOUR EXPERIENCE</p><h1>Every moment<br/><span className="gradient-word">has its place.</span></h1><p>Keep track of what's happening and make room for the moments you don't want to miss.</p></div>{SCHEDULE.length?<div className="schedule-list">{SCHEDULE.map(item=><article className="schedule-row" key={item.id}><span>{item.time}</span><div><h3>{item.title||item.eventId}</h3><p>{item.venue}</p></div></article>)}</div>:<section className="empty-state"><div className="empty-icon"><Clock3 size={26}/></div><p className="eyebrow">COMING INTO FOCUS</p><h2>The schedule will<br/><span className="gradient-word">be revealed soon.</span></h2><p>Event timings and programme details will be published here once confirmed. We won't publish unverified times or locations.</p></section>}</main>}
