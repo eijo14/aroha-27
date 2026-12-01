@@ -6,13 +6,16 @@
     max-width: 44rem;
     padding: clamp(2rem, 1.5rem + 3vw, 3.5rem);
     border: 1px solid var(--line);
-    border-radius: var(--radius-md);
-    background: var(--ink-900);
+    border-radius: var(--radius-lg);
+    background-color: var(--ink-900);
+    background-image: linear-gradient(160deg, rgba(124, 58, 237, 0.22) 0%, rgba(13, 10, 24, 0.4) 65%);
   }
 
   .empty-state__title {
     max-width: 24ch;
     font-size: var(--fs-h2);
+    letter-spacing: -0.04em;
+    line-height: 1;
   }
 
   .empty-state__text {
@@ -22,5 +25,5 @@
 
   .empty-state__action {
     margin-top: var(--space-2);
-  } 
+  }
 }

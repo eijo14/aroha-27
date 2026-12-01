@@ -11,13 +11,14 @@
   .section-heading__main {
     display: grid;
     gap: var(--space-4);
-    max-width: 34rem;
+    max-width: 38rem;
   }
 
   .section-heading__title {
     max-width: 20ch;
     font-size: var(--fs-h2);
-    line-height: 1.04;
+    letter-spacing: -0.04em;
+    line-height: 0.98;
   }
 
   .section-heading__aside {

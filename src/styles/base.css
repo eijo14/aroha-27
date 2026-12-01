@@ -7,6 +7,7 @@
 
   html {
     min-width: 320px;
+    background: var(--ink-950);
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: calc(var(--header-h) + 1.5rem);
   }
@@ -42,7 +43,7 @@
     font-family: var(--font-display);
     font-weight: 700;
     letter-spacing: var(--tracking-heading);
-    line-height: 1.06;
+    line-height: 1.04;
     text-wrap: balance;
   }
 
@@ -96,21 +97,21 @@
   }
 
   :where(a, button, summary, [tabindex]):focus-visible {
-    outline: 3px solid var(--amber);
+    outline: 3px solid var(--accent);
     outline-offset: 3px;
     border-radius: var(--radius-xs);
   }
 
   ::selection {
-    background: var(--amber);
-    color: var(--ink-950);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   .site-main h1:focus:not(:focus-visible) {
     outline: none;
   }
 
-  /* Light and amber surfaces take an ink focus ring so it stays visible. */
+  /* Light surfaces take an ink focus ring so it stays visible. */
   .section--paper :where(a, button, [tabindex]):focus-visible {
     outline-color: var(--ink-950);
   }

@@ -8,6 +8,7 @@ import { Badge } from '../components/ui/Badge.jsx';
 import { StatusNotice } from '../components/ui/StatusNotice.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { Button } from '../components/ui/Button.jsx';
+import { Reveal } from '../components/ui/Reveal.jsx';
 import { CategoryFilter } from '../components/events/CategoryFilter.jsx';
 import { EventTile } from '../components/events/EventTile.jsx';
 import './Events.css';
@@ -71,13 +72,13 @@ export default function EventsPage() {
           </p>
 
           {events.length > 0 ? (
-            <ul className="events-page__grid">
+            <Reveal as="ul" className="events-page__grid" delay={1}>
               {events.map((event) => (
                 <li key={event.id}>
                   <EventTile event={event} />
                 </li>
               ))}
-            </ul>
+            </Reveal>
           ) : (
             <EmptyState
               eyebrow="No match"

@@ -1,0 +1,22 @@
+@layer components {
+  .hero__ticker {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--line);
+    background: rgba(8, 6, 15, 0.55);
+    backdrop-filter: blur(6px);
+  }
+
+  .hero__ticker .marquee {
+    padding-block: 0.9375rem;
+  }
+
+  .footer__ticker {
+    border-block: 1px solid var(--line);
+    background: var(--ink-900);
+  }
+
+  .footer__ticker .marquee {
+    padding-block: 1rem;
+  }
+}

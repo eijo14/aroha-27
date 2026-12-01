@@ -4,13 +4,31 @@
     top: 0;
     z-index: 50;
     border-bottom: 1px solid transparent;
-    background: rgba(10, 9, 16, 0.92);
-    backdrop-filter: blur(10px);
+    background: rgba(8, 6, 15, 0.82);
+    backdrop-filter: blur(14px) saturate(140%);
     transition: border-color var(--dur-fast) var(--ease-out);
   }
 
+  .site-header::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: 1px;
+    background-image: var(--gradient-spectrum);
+    opacity: 0.85;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--dur-slow) var(--ease-out-expo);
+  }
+
   .site-header--scrolled {
-    border-bottom-color: var(--line);
+    border-bottom-color: transparent;
+    background: rgba(8, 6, 15, 0.92);
+  }
+
+  .site-header--scrolled::after {
+    transform: scaleX(1);
   }
 
   .site-header__inner {
@@ -42,11 +60,19 @@
   }
 
   .site-header__brand-text span {
-    color: var(--amber);
+    color: var(--accent);
   }
 
   .site-header__brand:hover .site-header__brand-text {
     color: var(--text-1);
+  }
+
+  .site-header__mark {
+    transition: transform var(--dur-slow) var(--ease-out-expo);
+  }
+
+  .site-header__brand:hover .site-header__mark {
+    transform: rotate(90deg);
   }
 
   .site-header__nav,
@@ -75,11 +101,13 @@
   }
 
   .site-header__link:hover {
+    border-radius: var(--radius-pill);
+    background: rgba(167, 139, 250, 0.1);
     color: var(--text-1);
   }
 
   .site-header__link[aria-current='page'] {
-    border-bottom-color: var(--amber);
+    border-bottom-color: var(--accent);
     color: var(--text-1);
   }
 
@@ -113,8 +141,10 @@
     gap: var(--space-6);
     padding: calc(var(--header-h) + var(--space-5)) var(--gutter) var(--space-7);
     overflow-y: auto;
-    background: var(--ink-950);
     border-top: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse 120% 60% at 80% 0%, rgba(124, 58, 237, 0.35) 0%, transparent 70%),
+      var(--ink-950);
   }
 
   .site-header__panel-nav {
@@ -139,7 +169,7 @@
   }
 
   .site-header__panel-link[aria-current='page'] {
-    color: var(--amber);
+    color: var(--accent);
   }
 
   .site-header__panel-foot {

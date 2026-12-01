@@ -1,7 +1,14 @@
 @layer components {
   .announcement {
+    position: relative;
     border-bottom: 1px solid var(--line);
-    background: var(--ink-900);
+    background-image: linear-gradient(
+      90deg,
+      rgba(124, 58, 237, 0.3) 0%,
+      rgba(232, 121, 249, 0.14) 55%,
+      rgba(8, 6, 15, 0) 100%
+    );
+    background-color: var(--ink-900);
   }
 
   .announcement__inner {
@@ -27,7 +34,7 @@
   .announcement__text a {
     color: var(--text-1);
     text-decoration: underline;
-    text-decoration-color: var(--amber);
+    text-decoration-color: var(--accent);
     text-underline-offset: 3px;
   }
 
@@ -42,10 +49,15 @@
     flex-shrink: 0;
     width: 44px;
     height: 44px;
+    border-radius: var(--radius-pill);
     color: var(--text-2);
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
   }
 
   .announcement__dismiss:hover {
+    background: rgba(167, 139, 250, 0.12);
     color: var(--text-1);
   }
 }

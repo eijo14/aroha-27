@@ -27,7 +27,7 @@
   }
 
   .event-facts__awaiting {
-    color: var(--coral);
+    color: var(--orchid);
     font-size: 0.875rem;
     font-style: normal;
   }
@@ -35,7 +35,7 @@
   .event-facts__link {
     color: var(--text-1);
     text-decoration: underline;
-    text-decoration-color: var(--amber);
+    text-decoration-color: var(--accent);
     text-underline-offset: 4px;
   }
 

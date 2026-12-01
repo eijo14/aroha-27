@@ -17,9 +17,9 @@
     left: var(--space-3);
     z-index: 100;
     padding: var(--space-3) var(--space-5);
-    border-radius: var(--radius-sm);
-    background: var(--amber);
-    color: var(--ink-950);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--on-accent);
     font-size: var(--fs-caption);
     font-weight: 700;
     letter-spacing: 0.02em;
@@ -33,29 +33,5 @@
 
   body.is-locked {
     overflow: hidden;
-  }
-
-  .kaleido-bar {
-    display: inline-flex;
-    flex-shrink: 0;
-    gap: 3px;
-  }
-
-  .kaleido-bar span {
-    width: 11px;
-    height: 3px;
-    background: var(--amber);
-  }
-
-  .kaleido-bar span:nth-child(2) {
-    background: var(--violet);
-  }
-
-  .kaleido-bar span:nth-child(3) {
-    background: var(--mint);
-  }
-
-  .kaleido-bar span:nth-child(4) {
-    background: var(--coral);
   }
 }

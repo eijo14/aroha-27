@@ -1,16 +1,44 @@
 @layer components {
   .page-header {
     position: relative;
+    overflow: hidden;
     padding-block: clamp(3rem, 1.75rem + 6vw, 6.5rem) clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
     border-bottom: 1px solid var(--line);
     background: var(--ink-950);
   }
 
+  .page-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 110% at 50% 0%, rgba(124, 58, 237, 0.38) 0%, rgba(124, 58, 237, 0) 70%);
+    pointer-events: none;
+  }
+
+  .page-header::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--line) 0 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 0 1px, transparent 1px);
+    background-size: clamp(3.5rem, 6vw, 5.5rem) clamp(3.5rem, 6vw, 5.5rem);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 85%);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  .page-header > .container {
+    position: relative;
+    z-index: 1;
+  }
+
   .page-header__title {
     margin-top: var(--space-5);
     font-size: var(--fs-h1);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
   }
 
   .page-header__body {

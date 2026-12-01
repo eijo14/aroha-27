@@ -42,7 +42,7 @@ export default function EventDetailPage() {
         <p className="event-detail__summary">{event.summary}</p>
         <div className="event-detail__tags">
           <Badge tone="violet">Previous edition</Badge>
-          <Badge tone="amber">Edition {event.edition}</Badge>
+          <Badge tone="periwinkle">Edition {event.edition}</Badge>
         </div>
       </header>
 

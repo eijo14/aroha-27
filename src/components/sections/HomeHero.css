@@ -6,24 +6,14 @@
     background: var(--ink-950);
   }
 
-  .hero__lines {
-    position: absolute;
-    inset: 0;
-    background-image: repeating-linear-gradient(to right, var(--line) 0 1px, transparent 1px 25%);
-    opacity: 0.6;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
-    mask-image: linear-gradient(to bottom, #000 0%, transparent 88%);
-    pointer-events: none;
-  }
-
   .hero__inner {
     position: relative;
+    z-index: 1;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: var(--space-6) var(--space-7);
-    min-height: 560px;
-    padding-block: clamp(2.25rem, 1.5rem + 3vw, 3.5rem) clamp(2.5rem, 1.5rem + 4vw, 4rem);
+    gap: var(--space-6);
+    padding-block: clamp(2.5rem, 1.5rem + 4vw, 4.5rem) clamp(2.5rem, 1.5rem + 3vw, 4rem);
   }
 
   .hero__copy {
@@ -33,19 +23,45 @@
   }
 
   .hero__title {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.18em;
+    display: grid;
     margin-top: var(--space-2);
     font-size: var(--fs-display);
     font-weight: 700;
     letter-spacing: var(--tracking-display);
-    line-height: 0.84;
+    line-height: 0.78;
     text-transform: uppercase;
   }
 
+  .hero__title-line {
+    display: block;
+  }
+
+  .hero__title-line--spectrum {
+    color: var(--paper);
+  }
+
   .hero__year {
-    color: var(--amber);
+    color: var(--accent);
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .hero__title-line--spectrum {
+      background-image: var(--gradient-spectrum);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .hero__year {
+      background-image: var(--gradient-accent);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
   .hero__theme {
@@ -54,15 +70,16 @@
     align-items: baseline;
     gap: 0.5rem 0.875rem;
     margin-top: var(--space-2);
-    text-transform: uppercase;
   }
 
   .hero__theme-word {
     color: var(--text-1);
     font-family: var(--font-display);
-    font-size: clamp(0.875rem, 0.8rem + 0.4vw, 1.0625rem);
+    font-size: clamp(0.9375rem, 0.85rem + 0.5vw, 1.125rem);
     font-weight: 700;
-    letter-spacing: 0.18em;
+    letter-spacing: 0.22em;
+    line-height: 1.2;
+    text-transform: uppercase;
   }
 
   .hero__tagline {
@@ -72,7 +89,7 @@
   }
 
   .hero__lede {
-    max-width: 42ch;
+    max-width: 44ch;
     color: var(--text-2);
     font-size: var(--fs-body-lg);
     line-height: 1.55;
@@ -85,10 +102,29 @@
     margin-top: var(--space-2);
   }
 
+  .hero__actions .btn {
+    width: 100%;
+  }
+
   .hero__mark {
-    order: -1;
-    justify-self: start;
-    width: clamp(9rem, 40vw, 13rem);
+    position: relative;
+    justify-self: center;
+    width: clamp(10rem, 46vw, 15rem);
+  }
+
+  .hero__mark svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero__mark::before {
+    content: '';
+    position: absolute;
+    inset: -16%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, rgba(139, 92, 246, 0) 68%);
+    filter: blur(28px);
+    pointer-events: none;
   }
 
   .hero__meta {
@@ -113,10 +149,6 @@
     line-height: 1.4;
   }
 
-  .hero__actions .btn {
-    width: 100%;
-  }
-
   @media (min-width: 480px) {
     .hero__actions .btn {
       width: auto;
@@ -129,10 +161,11 @@
 
   @media (min-width: 768px) {
     .hero__inner {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1.05fr) minmax(16rem, 0.95fr);
       grid-template-areas:
         'copy mark'
         'meta mark';
+      gap: var(--space-6) var(--space-7);
     }
 
     .hero__copy {
@@ -141,9 +174,8 @@
 
     .hero__mark {
       grid-area: mark;
-      order: 0;
       justify-self: end;
-      width: clamp(13rem, 30vw, 20rem);
+      width: clamp(15rem, 30vw, 24rem);
     }
 
     .hero__meta {
@@ -154,12 +186,12 @@
 
   @media (min-width: 1024px) {
     .hero__inner {
-      grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
       min-height: min(86svh, 880px);
+      padding-block: clamp(3rem, 2rem + 3vw, 5rem) clamp(2.5rem, 2rem + 2vw, 4rem);
     }
 
     .hero__mark {
-      width: clamp(20rem, 34vw, 33rem);
+      width: clamp(20rem, 32vw, 31rem);
     }
   }
 }

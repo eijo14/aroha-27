@@ -1,0 +1,238 @@
+@layer components {
+  /* Scroll reveal: elements start settled for assistive tech and no-JS, then
+     lift into place once the observer marks them visible. */
+  .reveal {
+    opacity: 0;
+    transform: translate3d(0, 1.75rem, 0);
+    transition:
+      opacity 820ms var(--ease-out-expo),
+      transform 820ms var(--ease-out-expo);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal--d1 {
+    --reveal-delay: 80ms;
+  }
+
+  .reveal--d2 {
+    --reveal-delay: 160ms;
+  }
+
+  .reveal--d3 {
+    --reveal-delay: 240ms;
+  }
+
+  .reveal--d4 {
+    --reveal-delay: 320ms;
+  }
+
+  .reveal--d5 {
+    --reveal-delay: 400ms;
+  }
+
+  .reveal--d6 {
+    --reveal-delay: 480ms;
+  }
+
+  /* Route change: each page's top-level blocks rise in once. */
+  .site-main > * {
+    animation: page-in 640ms var(--ease-out-expo) both;
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 1rem, 0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Marquee ticker */
+  .marquee {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+    pointer-events: none;
+  }
+
+  .marquee__track {
+    display: flex;
+    flex-shrink: 0;
+    width: max-content;
+    animation: marquee-scroll 46s linear infinite;
+  }
+
+  .marquee--slow .marquee__track {
+    animation-duration: 64s;
+  }
+
+  .marquee--fast .marquee__track {
+    animation-duration: 32s;
+  }
+
+  .marquee__group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .marquee__item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(1rem, 2vw, 2rem);
+    padding-right: clamp(1rem, 2vw, 2rem);
+    color: var(--text-2);
+    font-family: var(--font-display);
+    font-size: clamp(0.75rem, 0.7rem + 0.35vw, 0.9375rem);
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .marquee__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  @keyframes marquee-scroll {
+    to {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+
+  /* Aurora glow: slow-moving violet light behind hero surfaces. */
+  .aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .aurora__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.55;
+    animation: aurora-drift 26s var(--ease-in-out) infinite alternate;
+  }
+
+  .aurora__orb--a {
+    top: -18%;
+    left: -10%;
+    width: min(46rem, 90vw);
+    height: min(46rem, 90vw);
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.55) 0%, rgba(124, 58, 237, 0) 70%);
+  }
+
+  .aurora__orb--b {
+    right: -14%;
+    bottom: -30%;
+    width: min(42rem, 85vw);
+    height: min(42rem, 85vw);
+    background: radial-gradient(circle, rgba(232, 121, 249, 0.34) 0%, rgba(232, 121, 249, 0) 70%);
+    animation-duration: 32s;
+    animation-direction: alternate-reverse;
+  }
+
+  .aurora__orb--c {
+    top: 24%;
+    right: 18%;
+    width: min(28rem, 70vw);
+    height: min(28rem, 70vw);
+    background: radial-gradient(circle, rgba(129, 140, 248, 0.32) 0%, rgba(129, 140, 248, 0) 70%);
+    animation-duration: 38s;
+  }
+
+  @keyframes aurora-drift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(4%, 6%, 0) scale(1.12);
+    }
+  }
+
+  /* Faint blueprint grid, masked so it fades at the edges. */
+  .grid-veil {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--line) 0 1px, transparent 1px),
+      linear-gradient(to bottom, var(--line) 0 1px, transparent 1px);
+    background-size: clamp(3.5rem, 6vw, 5.5rem) clamp(3.5rem, 6vw, 5.5rem);
+    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 0%, transparent 78%);
+    mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 0%, transparent 78%);
+    opacity: 0.65;
+    pointer-events: none;
+  }
+
+  /* Letter flicker for a single word, once, on load. */
+  .flicker-in {
+    animation: flicker-in 900ms step-end var(--flicker-delay, 220ms) both;
+  }
+
+  @keyframes flicker-in {
+    0% {
+      opacity: 0;
+    }
+    14% {
+      opacity: 0.7;
+    }
+    22% {
+      opacity: 0.1;
+    }
+    38% {
+      opacity: 1;
+    }
+    48% {
+      opacity: 0.25;
+    }
+    62%,
+    100% {
+      opacity: 1;
+    }
+  }
+
+  .kaleido-spin {
+    animation: kaleido-spin 54s linear infinite;
+    transform-origin: center;
+  }
+
+  @keyframes kaleido-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .marquee__track,
+    .aurora__orb,
+    .flicker-in,
+    .kaleido-spin,
+    .site-main > * {
+      animation: none;
+    }
+  }
+}

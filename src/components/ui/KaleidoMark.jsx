@@ -2,7 +2,7 @@ import './KaleidoMark.css';
 
 const WEDGES = Array.from({ length: 12 }, (_, index) => index);
 const INNER = Array.from({ length: 6 }, (_, index) => index);
-const TONES = ['amber', 'violet', 'mint', 'coral'];
+const TONES = ['violet', 'purple', 'periwinkle', 'orchid'];
 
 export function KaleidoMark({ size = 520, variant = 'full', animated = true, className = '' }) {
   if (variant === 'glyph') {

@@ -1,9 +1,25 @@
 @layer components {
   .date-band {
+    overflow: hidden;
     border-block: 1px solid var(--line);
   }
 
+  .date-band::before {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -10%;
+    width: min(38rem, 80vw);
+    height: min(38rem, 80vw);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 121, 249, 0.22) 0%, rgba(232, 121, 249, 0) 70%);
+    filter: blur(50px);
+    pointer-events: none;
+  }
+
   .date-band__grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: var(--space-6);
     align-items: end;
@@ -16,11 +32,21 @@
 
   .date-band__value {
     max-width: 14ch;
-    color: var(--amber);
+    color: var(--accent);
     font-size: clamp(2.5rem, 1.4rem + 5.4vw, 5rem);
-    letter-spacing: -0.035em;
+    letter-spacing: -0.045em;
     line-height: 0.92;
     text-transform: uppercase;
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .date-band__value {
+      background-image: var(--gradient-accent);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
   .date-band__note {

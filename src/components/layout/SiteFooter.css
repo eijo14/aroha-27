@@ -2,7 +2,39 @@
   .site-footer {
     border-top: 1px solid var(--line);
     background: var(--ink-950);
+  }
+
+  .site-footer__top {
     padding-top: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+
+  .site-footer__wordmark {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-7);
+    padding-inline: var(--gutter);
+    overflow: hidden;
+  }
+
+  .site-footer__wordmark span {
+    display: block;
+    color: rgba(167, 139, 250, 0.22);
+    font-family: var(--font-display);
+    font-size: clamp(4rem, 19vw, 17rem);
+    font-weight: 700;
+    letter-spacing: -0.07em;
+    line-height: 0.78;
+    white-space: nowrap;
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .site-footer__wordmark span {
+      background-image: var(--gradient-spectrum);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      opacity: 0.85;
+    }
   }
 
   .site-footer__top {
@@ -30,7 +62,7 @@
   }
 
   .site-footer__theme {
-    color: var(--amber);
+    color: var(--accent);
     font-size: var(--fs-label);
     font-weight: 700;
     letter-spacing: var(--tracking-label);
@@ -72,8 +104,16 @@
   .site-footer__link:hover {
     color: var(--text-1);
     text-decoration: underline;
-    text-decoration-color: var(--amber);
+    text-decoration-color: var(--accent);
     text-underline-offset: 4px;
+  }
+
+  .site-footer__brand-link .kaleido-glyph {
+    transition: transform var(--dur-slow) var(--ease-out-expo);
+  }
+
+  .site-footer__brand-link:hover .kaleido-glyph {
+    transform: rotate(90deg);
   }
 
   .site-footer__caption {

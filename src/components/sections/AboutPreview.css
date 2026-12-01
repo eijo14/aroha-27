@@ -1,4 +1,8 @@
 @layer components {
+  .about-preview {
+    overflow: hidden;
+  }
+
   .about-preview__grid {
     display: grid;
     gap: var(--space-6);
@@ -12,12 +16,22 @@
   }
 
   .about-preview__word {
-    color: var(--ink-950);
+    color: #6d28d9;
     font-family: var(--font-display);
     font-size: clamp(2.5rem, 1.4rem + 6vw, 5.5rem);
     font-weight: 700;
-    letter-spacing: -0.05em;
-    line-height: 0.86;
+    letter-spacing: -0.055em;
+    line-height: 0.84;
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .about-preview__word {
+      background-image: linear-gradient(118deg, #4c1d95 0%, #7c3aed 55%, #a21caf 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
   }
 
   .about-preview__stack {
@@ -29,19 +43,19 @@
   .about-preview__stack span {
     flex: 1;
     height: 6px;
-    background: var(--amber);
+    background: #6d28d9;
   }
 
   .about-preview__stack span:nth-child(2) {
-    background: var(--violet);
+    background: #7c3aed;
   }
 
   .about-preview__stack span:nth-child(3) {
-    background: var(--mint);
+    background: #a21caf;
   }
 
   .about-preview__stack span:nth-child(4) {
-    background: var(--coral);
+    background: #4f46e5;
   }
 
   .about-preview__copy {
@@ -49,13 +63,14 @@
     gap: var(--space-4);
     align-content: start;
     max-width: 36rem;
-    color: var(--ink-950);
   }
 
   .about-preview__title {
     max-width: 22ch;
-    color: var(--ink-950);
+    color: var(--text-1);
     font-size: var(--fs-h2);
+    letter-spacing: -0.045em;
+    line-height: 0.98;
   }
 
   .about-preview__copy p {

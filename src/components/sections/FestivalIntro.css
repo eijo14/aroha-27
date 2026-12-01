@@ -13,7 +13,8 @@
 
   .intro__title {
     font-size: var(--fs-h2);
-    line-height: 1.02;
+    letter-spacing: -0.045em;
+    line-height: 0.98;
   }
 
   .intro__stack {
@@ -26,19 +27,19 @@
   .intro__stack span {
     height: 6px;
     flex: 1;
-    background: var(--amber);
+    background: var(--accent);
   }
 
   .intro__stack span:nth-child(2) {
-    background: var(--violet);
+    background: var(--purple);
   }
 
   .intro__stack span:nth-child(3) {
-    background: var(--mint);
+    background: var(--periwinkle);
   }
 
   .intro__stack span:nth-child(4) {
-    background: var(--coral);
+    background: var(--orchid);
   }
 
   .intro__body {
@@ -51,8 +52,8 @@
   .intro__lede {
     color: var(--text-1);
     font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
-    line-height: 1.42;
-    letter-spacing: -0.01em;
+    line-height: 1.4;
+    letter-spacing: -0.015em;
   }
 
   .intro__text {

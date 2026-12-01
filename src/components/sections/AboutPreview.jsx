@@ -1,12 +1,13 @@
 import { Eyebrow } from '../ui/Eyebrow.jsx';
 import { TextLink } from '../ui/TextLink.jsx';
+import { Reveal } from '../ui/Reveal.jsx';
 import './AboutPreview.css';
 
 export function AboutPreview() {
   return (
     <section className="section section--paper about-preview" aria-labelledby="about-preview-title">
       <div className="container about-preview__grid">
-        <div className="about-preview__mark">
+        <Reveal className="about-preview__mark">
           <span className="about-preview__word" aria-hidden="true">
             KALEIDO
             <br />
@@ -18,9 +19,9 @@ export function AboutPreview() {
             <span />
             <span />
           </span>
-        </div>
+        </Reveal>
 
-        <div className="about-preview__copy">
+        <Reveal className="about-preview__copy" delay={2}>
           <Eyebrow tone="ink">About AROHA</Eyebrow>
           <h2 className="about-preview__title" id="about-preview-title">
             Different by nature. Brilliant together.
@@ -34,7 +35,7 @@ export function AboutPreview() {
             to bring those differences together.
           </p>
           <TextLink to="/about">Read the festival story</TextLink>
-        </div>
+        </Reveal>
       </div>
     </section>
   );

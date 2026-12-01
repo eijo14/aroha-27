@@ -1,6 +1,7 @@
 import { ATTRACTIONS } from '../../data/attractions.js';
 import { Badge } from '../ui/Badge.jsx';
 import { SectionHeading } from '../ui/SectionHeading.jsx';
+import { Reveal } from '../ui/Reveal.jsx';
 import './AttractionsStrip.css';
 
 export function AttractionsStrip() {
@@ -16,7 +17,7 @@ export function AttractionsStrip() {
           aside={<Badge tone="violet">Previous edition</Badge>}
         />
 
-        <ol className="attractions__list">
+        <Reveal as="ol" className="attractions__list" delay={1}>
           {ATTRACTIONS.map((attraction, index) => (
             <li className="attraction" key={attraction.id}>
               <span className="attraction__index" aria-hidden="true">
@@ -26,7 +27,7 @@ export function AttractionsStrip() {
               <p className="attraction__text">{attraction.description}</p>
             </li>
           ))}
-        </ol>
+        </Reveal>
 
         <p className="attractions__note">
           These attractions ran at the 2026 edition. The 2027 programme is awaiting confirmation.

@@ -4,7 +4,7 @@ import { SectionHeading } from '../ui/SectionHeading.jsx';
 import { TextLink } from '../ui/TextLink.jsx';
 import './GalleryPreview.css';
 
-const TONES = ['amber', 'violet', 'mint', 'coral'];
+const TONES = ['violet', 'purple', 'periwinkle', 'orchid'];
 
 export function GalleryPreview() {
   const images = GALLERY.slice(0, 5);

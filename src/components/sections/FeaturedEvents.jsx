@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { EVENT_COUNT, getCategory, getEventInitials, getFeaturedEvents } from '../../lib/events.js';
 import { SectionHeading } from '../ui/SectionHeading.jsx';
 import { TextLink } from '../ui/TextLink.jsx';
+import { Reveal } from '../ui/Reveal.jsx';
 import './FeaturedEvents.css';
 
 export function FeaturedEvents() {
@@ -22,7 +23,7 @@ export function FeaturedEvents() {
           aside={<TextLink to="/events">All {EVENT_COUNT} events</TextLink>}
         />
 
-        <div className="featured__grid">
+        <Reveal className="featured__grid" delay={1}>
           <ol className="featured__list">
             {events.map((event, index) => {
               const category = getCategory(event.categoryId);
@@ -56,7 +57,7 @@ export function FeaturedEvents() {
             <span className="featured__preview-category">{activeCategory.label}</span>
             <span className="featured__preview-edition">Edition {active.edition}</span>
           </div>
-        </div>
+        </Reveal>
 
         <p className="featured__note">
           Every event listed is from the 2026 edition and awaits confirmation for 2027. Rules, team sizes

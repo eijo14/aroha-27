@@ -4,7 +4,7 @@ import { EVENT_CATEGORIES } from '../data/eventCategories.js';
 const CATEGORY_BY_ID = new Map(EVENT_CATEGORIES.map((category) => [category.id, category]));
 
 export function getCategory(categoryId) {
-  return CATEGORY_BY_ID.get(categoryId) ?? { id: categoryId, label: 'AROHA event', tone: 'amber' };
+  return CATEGORY_BY_ID.get(categoryId) ?? { id: categoryId, label: 'AROHA event', tone: 'violet' };
 }
 
 export function getCategoryTone(categoryId) {

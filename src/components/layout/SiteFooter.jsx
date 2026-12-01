@@ -4,13 +4,20 @@ import { FOOTER_COLUMNS } from '../../data/navigation.js';
 import { SITE } from '../../data/site.js';
 import { CONTACT } from '../../data/contact.js';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
+import { Marquee } from '../ui/Marquee.jsx';
 import './SiteFooter.css';
+
+const FOOTER_TICKER = ['Kaleidoscope', 'Every shade of you', 'AROHA 2027'];
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
     <footer className="site-footer">
+      <div className="footer__ticker">
+        <Marquee items={FOOTER_TICKER} speed="slow" />
+      </div>
+
       <div className="container container--wide site-footer__top">
         <div className="site-footer__brand">
           <Link to="/" className="site-footer__brand-link" aria-label="AROHA 2027 — home">
@@ -71,6 +78,10 @@ export function SiteFooter() {
           </ul>
           <p className="site-footer__caption">Channels from the previous edition; awaiting confirmation for 2027.</p>
         </div>
+      </div>
+
+      <div className="site-footer__wordmark" aria-hidden="true">
+        <span>AROHA</span>
       </div>
 
       <div className="container container--wide site-footer__bottom">

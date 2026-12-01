@@ -11,25 +11,25 @@
   }
 
   .kaleido-wedge {
-    fill: var(--amber);
+    fill: var(--accent);
     stroke: var(--ink-950);
     stroke-width: 1.2;
   }
 
-  .kaleido-wedge--amber {
-    fill: var(--amber);
-  }
-
   .kaleido-wedge--violet {
-    fill: var(--violet);
+    fill: var(--accent);
   }
 
-  .kaleido-wedge--mint {
-    fill: var(--mint);
+  .kaleido-wedge--purple {
+    fill: var(--purple);
   }
 
-  .kaleido-wedge--coral {
-    fill: var(--coral);
+  .kaleido-wedge--periwinkle {
+    fill: var(--periwinkle);
+  }
+
+  .kaleido-wedge--orchid {
+    fill: var(--orchid);
   }
 
   .kaleido-wedge--soft {
@@ -43,12 +43,12 @@
 
   .kaleido__hub {
     fill: var(--ink-950);
-    stroke: var(--amber);
+    stroke: var(--accent);
     stroke-width: 1.5;
   }
 
   .kaleido__core {
-    fill: var(--amber);
+    fill: var(--accent-hi);
   }
 
   .kaleido-glyph__ring {
@@ -68,13 +68,13 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .kaleido--animated .kaleido__star {
-      animation: kaleido-turn var(--dur-slow) var(--ease-out) both;
+      animation: kaleido-turn var(--dur-slow) var(--ease-out-expo) both;
     }
 
     @keyframes kaleido-turn {
       from {
         opacity: 0.35;
-        transform: rotate(-22deg) scale(0.94);
+        transform: rotate(-22deg) scale(0.9);
       }
       to {
         opacity: 1;
