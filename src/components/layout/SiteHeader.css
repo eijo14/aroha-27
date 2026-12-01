@@ -17,18 +17,13 @@
     height: 1px;
     background-image: var(--gradient-spectrum);
     opacity: 0.85;
-    transform: scaleX(0);
+    transform: scaleX(var(--scroll-progress, 0));
     transform-origin: 0 50%;
-    transition: transform var(--dur-slow) var(--ease-out-expo);
   }
 
   .site-header--scrolled {
     border-bottom-color: transparent;
     background: rgba(8, 6, 15, 0.92);
-  }
-
-  .site-header--scrolled::after {
-    transform: scaleX(1);
   }
 
   .site-header__inner {

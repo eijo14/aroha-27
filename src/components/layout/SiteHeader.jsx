@@ -14,14 +14,35 @@ export function SiteHeader() {
   // without a state-syncing effect.
   const open = menuPath === pathname;
   const setOpen = (next) => setMenuPath(next ? pathname : null);
+  const headerRef = useRef(null);
   const toggleRef = useRef(null);
   const panelRef = useRef(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    let frame = 0;
+    const updateScrollState = () => {
+      if (frame) return;
+
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollableHeight > 0
+          ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
+          : 0;
+
+        headerRef.current?.style.setProperty('--scroll-progress', String(progress));
+        setScrolled(window.scrollY > 8);
+      });
+    };
+
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+    return () => {
+      window.removeEventListener('scroll', updateScrollState);
+      window.removeEventListener('resize', updateScrollState);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
   useEffect(() => {
@@ -65,7 +86,7 @@ export function SiteHeader() {
   const isActive = (to) => pathname === to || pathname.startsWith(`${to}/`);
 
   return (
-    <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
+    <header ref={headerRef} className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
       <div className="container container--wide site-header__inner">
         <Link to="/" className="site-header__brand" aria-label="AROHA 2027 — home">
           <KaleidoMark variant="glyph" size={26} className="site-header__mark" />

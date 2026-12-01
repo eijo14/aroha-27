@@ -7,7 +7,23 @@ import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { Marquee } from '../ui/Marquee.jsx';
 import './SiteFooter.css';
 
-const FOOTER_TICKER = ['Kaleidoscope', 'Every shade of you', 'AROHA 2027'];
+const FOOTER_TICKER = [
+  'Groove Carnivale',
+  'Obscura',
+  'Phantom Tide',
+  'Mivra',
+  'QR NIVAL',
+  'Imaginate',
+  'Apex Manager',
+  'Mystic Quest',
+  'Pragya Quiz',
+  'Valorant',
+  'Futbal Arte',
+  'Reel Rush',
+  'Enchanted Frames',
+  'Brand Mania',
+  'Soccer Bash',
+];
 
 export function SiteFooter() {
   const year = new Date().getFullYear();

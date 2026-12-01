@@ -7,13 +7,21 @@ import { Marquee } from '../ui/Marquee.jsx';
 import './HomeHero.css';
 
 const TICKER = [
-  'Kaleidoscope',
-  'Dance',
-  'Music',
-  'Image-making',
-  'Technology',
-  'Sport',
-  'Every shade of you',
+  'Groove Carnivale',
+  'Obscura',
+  'Phantom Tide',
+  'Mivra',
+  'QR NIVAL',
+  'Imaginate',
+  'Apex Manager',
+  'Mystic Quest',
+  'Pragya Quiz',
+  'Valorant',
+  'Futbal Arte',
+  'Reel Rush',
+  'Enchanted Frames',
+  'Brand Mania',
+  'Soccer Bash',
 ];
 
 export function HomeHero() {
@@ -27,7 +35,7 @@ export function HomeHero() {
       <div className="grid-veil" aria-hidden="true" />
 
       <div className="container container--wide hero__inner">
-        <div className="hero__copy">
+        <div className="hero__copy">  
           <Eyebrow>SSTM Presents</Eyebrow>
           <h1 className="hero__title" id="hero-title">
             <span className="hero__title-line hero__title-line--spectrum">AROHA</span>
