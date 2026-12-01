@@ -6,7 +6,7 @@ export function StatusNotice({ variant = 'historical', children, className = '' 
 
   return (
     <div className={`status-notice status-notice--${variant} ${className}`.trim()} role="note">
-      <Badge tone={isAwaiting ? 'coral' : 'violet'}>{isAwaiting ? 'Awaiting confirmation' : 'Previous edition'}</Badge>
+      <Badge tone={isAwaiting ? 'orchid' : 'violet'}>{isAwaiting ? 'Awaiting confirmation' : 'Previous edition'}</Badge>
       <p className="status-notice__text">{children}</p>
     </div>
   );

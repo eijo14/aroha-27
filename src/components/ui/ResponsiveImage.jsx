@@ -17,7 +17,7 @@ export function ResponsiveImage({
   height,
   loading = 'lazy',
   fetchPriority,
-  tone = 'amber',
+  tone = 'violet',
   initial,
   className = '',
 }) {

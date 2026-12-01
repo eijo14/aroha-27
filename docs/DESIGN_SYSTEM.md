@@ -1,93 +1,170 @@
 # DESIGN_SYSTEM — AROHA 2027 / KALEIDOSCOPE
 
-Token names here are canonical across all docs. CSS lives in `src/styles/tokens.css` (see TECHNICAL_ARCHITECTURE).
+Token names here are canonical across all docs. CSS lives in `src/styles/tokens.css`; component styles live beside their component.
 
-## 1. Repo baseline (audited)
-- Palette in `src/index.css`: `--bg #080711`, `--purple #a78bfa`, `--pink #f472b6`, `--cyan #67e8f9`, gradient purple→pink→cyan. Also ~40 hardcoded hex values in page CSS. No amber/mint/coral.
-- Fonts: `Inter` in `:root`. **Space Grotesk and DM Sans are not installed or loaded.** `typography.css` references undefined `--sans`, `--heading`, `--text-h`.
-- `#root` fixed `width:1126px` with side borders; pages use a separate 1160px container → inconsistent.
-- Uniform rounded translucent cards on most pages; glow/blur used as decoration (hero, prism art).
+**Status:** updated for the violet/purple redesign. The earlier amber-led palette (`--amber #FFB22E`, `--mint #4FE3B0`, `--coral #FF7A6B`) is gone and must not reappear. The build now uses one hue family — violet through orchid — with `--accent` as the semantic lead.
+
+## 1. Build state (verified)
+
+- **Palette**: `src/styles/tokens.css` is the source of colour and components reference tokens. The remaining literals are the violet gradient stops in `FinalCta.css` and `AboutPreview.css`, the header glass tint, and the paper-surface remap in `layout.css`. No amber/mint/coral values remain in `src/`.
+- **Fonts**: Space Grotesk (500, 700) and DM Sans (400, 500, 700), self-hosted WOFF2 Latin subsets in `public/fonts`, `font-display: swap`. Space Grotesk 700 and DM Sans 400 are preloaded in `index.html`.
+- **Cascade**: `@layer tokens, base, layout, components, utilities`. Utilities beat components regardless of specificity — put component styling in `components`, not `utilities` (the eyebrow's four-colour bar lives in `Eyebrow.css` for this reason). No `!important` anywhere in `src/`.
+- **CSP**: `style-src 'self'`. No inline `style` attributes; motion variables are set through classes (`reveal--d1`…`reveal--d6`).
+- **Layout**: one container system (`.container` / `.container--wide`), not per-page widths.
+- **Motion**: CSS keyframes plus one `IntersectionObserver` component (`ui/Reveal.jsx`). No animation library.
+- **Theme colour**: `#08060F`.
 
 ## 2. Colour tokens
-Contrast computed with WCAG 2.x relative luminance.
 
-| Token | HEX | Purpose | On `ink-950` / `ink-900` / `ink-800` |
+Contrast computed with the WCAG 2.x relative-luminance formula.
+
+| Token | Value | Purpose | On `ink-950` / `ink-900` / `ink-800` |
 |---|---|---|---|
-| `--ink-950` | `#0A0910` | Page background, hero | — |
-| `--ink-900` | `#121019` | Alternate section background | — |
-| `--ink-800` | `#1B1825` | Raised surface, form fields, modal | — |
-| `--line` | `rgba(246,239,228,.14)` | Dividers, borders | decorative |
-| `--paper` | `#F6EFE4` | Primary text, headings | 17.35 / 16.51 / 15.27 |
-| `--muted` | `#A8A2B3` | Secondary text | 8.01 / 7.62 / 7.05 |
-| `--faint` | `#8A8496` | Captions, meta (≥14px only) | 5.49 / 5.23 / 4.84 |
-| `--amber` | `#FFB22E` | Lead accent: primary CTA fill, key numerals, focus ring | 11.01 / 10.47 / 9.68 |
-| `--violet` | `#9A80FF` | Support: category tags (Music, Performance), links in prose | 6.52 / 6.20 / 5.74 |
-| `--mint` | `#4FE3B0` | Support: success, "confirmed" badges, Tech/Gaming tags | 12.22 / 11.62 / 10.75 |
-| `--coral` | `#FF7A6B` | Support: errors, "awaiting" badge emphasis, Dance/Fashion tags | 7.79 / 7.40 / 6.85 |
-| `--on-accent` | `#0A0910` | Text on amber/mint/coral/violet fills | on amber 11.01, mint 12.22, coral 7.79, violet 6.52 |
-| `--paper-surface` | `#F6EFE4` | One light "paper" section per page max (contrast break) | text `ink-950` 17.35 |
+| `--ink-950` | `#08060F` | Page background, hero, headers | — |
+| `--ink-900` | `#0D0A18` | Alternate section background (date band) | — |
+| `--ink-800` | `#16112A` | Raised surface, tile base, hover fill | — |
+| `--line` | `rgba(224,214,255,.13)` | Dividers, grid veil, borders | decorative |
+| `--line-strong` | `rgba(224,214,255,.32)` | Secondary-button border, menu toggle | decorative |
+| `--paper` | `#F4F0FF` | Primary text, headings | 17.98 / 17.47 / 16.34 |
+| `--muted` | `#B9B0D0` | Secondary text | 9.76 / 9.48 / 8.87 |
+| `--faint` | `#9A91B3` | Captions, meta, edition labels | 6.78 / 6.59 / 6.16 |
+| `--accent` | `#A78BFA` | Lead accent: links, focus ring, numerals, default tone, CTA gradient anchor | 7.40 / 7.19 / 6.72 |
+| `--accent-hi` | `#C4B5FD` | Hover text, gradient highlight | 10.90 / 10.59 / 9.91 |
+| `--purple` | `#C084FC` | Support tone: Music, Performance & Fashion | 7.62 / 7.40 / 6.92 |
+| `--orchid` | `#E879F9` | Support tone: Dance, Digital Media & Photography | 8.18 / 7.95 / 7.44 |
+| `--periwinkle` | `#818CF8` | Support tone: Technology & AI, Gaming & Sports | 6.75 / 6.56 / 6.13 |
+| `--on-accent` | `#0B0716` | Text on accent/purple/orchid/periwinkle fills | on accent 7.31, orchid 8.08, periwinkle 6.67 |
+| `--paper-surface` | `#EFEAFF` | The one light section per page | text 16.93 |
+| `--glass` | `rgba(16,12,32,.72)` | Sticky-header backdrop tint | — |
 
-Rules: ink is ≥ 70% of any viewport; one lead accent (amber) per section; at most two supporting accents per section; accents never share a gradient. A single gradient is allowed: the KALEIDOSCOPE hero mark (4-colour hard-stop segments, not blended). No `box-shadow` glows, no `backdrop-filter` except the sticky navbar. Text contrast target ≥ 4.5:1 (body), ≥ 3:1 (≥24px or UI boundaries).
+Composed tokens (a single gradient may combine the violet family):
 
-## 3. Typography
-Fonts: **Space Grotesk** (display/headings, 500/700) and **DM Sans** (body/UI, 400/500/700). Self-host WOFF2 subset (Latin) in `public/fonts`, `font-display: swap`, preload the 2 above-the-fold files. Fallbacks: `system-ui, "Segoe UI", sans-serif`.
-
-| Token | Mobile (<640) | Desktop (≥1024) | Weight | Line height | Tracking | Max width |
-|---|---|---|---|---|---|---|
-| `--fs-display` | clamp 44–64px | clamp 88–144px | 700 | 0.92 | -0.04em | 12ch per line |
-| `--fs-h1` | 36px | 64px | 700 | 1.02 | -0.03em | 16ch |
-| `--fs-h2` | 28px | 44px | 700 | 1.08 | -0.02em | 20ch |
-| `--fs-h3` | 20px | 26px | 500 | 1.2 | -0.01em | 28ch |
-| `--fs-body-lg` | 18px | 20px | 400 | 1.55 | 0 | 62ch |
-| `--fs-body` | 16px | 17px | 400 | 1.6 | 0 | 66ch |
-| `--fs-caption` | 13px | 14px | 500 | 1.4 | 0.02em | 48ch |
-| `--fs-label` (eyebrow) | 12px | 13px | 700 | 1.2 | 0.14em, uppercase | — |
-
-Scale between 640–1024 via `clamp()`. Minimum text size 12px (labels only); body never < 16px. Display text is used once per page.
-
-## 4. Layout
 | Token | Value |
 |---|---|
-| `--container` | 1120px (text + cards) |
-| `--container-wide` | 1360px (hero, editorial grids) |
-| `full-bleed` | 100% width, content re-contained inside |
-| Grid | 4 cols <768, 8 cols 768–1199, 12 cols ≥1200; gap 16/24/24px |
-| `--gutter` | 20px <640, 32px 640–1023, 48px ≥1024 |
-| `--space-section` | 72px <768, 112px 768–1279, 160px ≥1280 |
-| Spacing scale | 4, 8, 12, 16, 24, 32, 48, 72, 112, 160 |
-| Aspect ratios | event image 4:5 (card) / 16:9 (detail hero); gallery 3:2, 4:5, 1:1 mix; sponsor logo box 3:2; OG 1200×630 |
+| `--gradient-accent` | `linear-gradient(112deg, #8B5CF6 0%, #A78BFA 46%, #E9D5FF 100%)` |
+| `--gradient-spectrum` | `linear-gradient(90deg, #8B5CF6 0%, #A78BFA 28%, #C084FC 58%, #E879F9 82%, #818CF8 100%)` |
+| `--glow-soft` | `0 0 2.5rem rgba(139,92,246,.28)` |
+| `--glow-strong` | `0 0 3.5rem rgba(167,139,250,.45)` |
 
-Breakpoints (min-width): `sm 480`, `md 768`, `lg 1024`, `xl 1280`, `2xl 1680`. Device classes: small mobile 320–479, large mobile 480–767, tablet 768–1023, laptop 1024–1279, desktop 1280–1679, large desktop ≥1680 (content stops growing at `--container-wide`).
+**Light-surface remap** (`.section--paper`). Every semantic alias is reassigned so components need no page-specific overrides:
+
+| Alias | On paper | Detail contrast |
+|---|---|---|
+| `--text-1` | `#0B0716` | 16.93 on `#EFEAFF` |
+| `--text-2` | `#4A445C` | 7.87 |
+| `--text-3` | `#57506A` | 6.48 |
+| `--accent` | `#6D28D9` | 6.05 |
+| `--accent-hi` | `#5B21B6` | 7.65 |
+| `--orchid` | `#A21CAF` | 5.38 |
+| `--rule` | `rgba(11,7,22,.14)` | decorative |
+
+**Tone classes.** `.tone-violet` → `--accent`, `.tone-purple`, `.tone-orchid`, `.tone-periwinkle`. A tone sets `--tone` and drives the event-tile gradient, initials and hover border. Category mapping: Dance orchid, Music violet, Performance & Fashion purple, Technology & AI periwinkle, Management & Marketing violet, Quiz & Adventure purple, Gaming & Sports periwinkle, Digital Media & Photography orchid.
+
+**Colour rules**
+- Violet is the only hue family. No warm accents, no green success colour, no red error colour: state is carried by text plus the violet family (orchid for emphasis, periwinkle for informational).
+- Ink is ≥70% of any viewport. At most one `--paper-surface` section per page (home: AboutPreview).
+- Glow, blur and aurora are background decoration only: `aria-hidden`, `pointer-events:none`, always behind text, orb opacity ≤0.55.
+- Gradient text is allowed only on display-scale type: hero wordmark, hero year, date-band value, AboutPreview wordmark, footer wordmark. Never on body copy, captions or buttons.
+- `--gradient-spectrum` is the identity mark (header hairline, eyebrow bar, footer wordmark, category stack). Do not use it as a paragraph or card background.
+- Body text ≥4.5:1, large text and UI boundaries ≥3:1. All tokens above pass on every ink step; the slowest is `--periwinkle` at 6.13:1 on `ink-800`.
+
+## 3. Typography
+
+Fonts: **Space Grotesk** for display/headings; **DM Sans** for body/UI. Fallbacks `system-ui, "Segoe UI", sans-serif`.
+
+| Token | Value | Effective range | Weight | Line height | Tracking |
+|---|---|---|---|---|---|
+| `--fs-display` | `clamp(2.9rem, 1rem + 9.2vw, 10rem)` | 46px → 160px | 700 | 0.78 (hero) | `--tracking-display` −0.055em |
+| `--fs-h1` | `clamp(2.25rem, 1.3rem + 4vw, 4.75rem)` | 36 → 76px | 700 | 0.98 | −0.045em |
+| `--fs-h2` | `clamp(1.875rem, 1.25rem + 2.4vw, 3.25rem)` | 30 → 52px | 700 | 0.98–1.04 | −0.04em |
+| `--fs-h3` | `clamp(1.25rem, 1.13rem + 0.6vw, 1.625rem)` | 20 → 26px | 500 | 1.04 | −0.015em |
+| `--fs-body-lg` | `clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem)` | 18 → 20px | 400 | 1.55 | 0 |
+| `--fs-body` | `clamp(1rem, 0.96rem + 0.18vw, 1.0625rem)` | 16 → 17px | 400 | 1.6 | 0 |
+| `--fs-caption` | `clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem)` | 13 → 14px | 400 | 1.4–1.6 | 0.02em |
+| `--fs-label` | `clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem)` | 12 → 13px | 700 | 1.2 | `--tracking-label` 0.16em, uppercase |
+
+`--measure: 66ch`, `--measure-tight: 52ch`. Base headings are `font-weight:700`, `line-height:1.04`, `text-wrap:balance`. Minimum rendered text is 12px (labels and legal only); body never below 16px. Display type appears once per page.
+
+## 4. Layout
+
+| Token / rule | Value |
+|---|---|
+| `--container` | 70rem / 1120px (text, cards, page sections) |
+| `--container-wide` | 85rem / 1360px (hero, header, footer, final CTA) |
+| `--gutter` | `clamp(1.25rem, 0.5rem + 2.5vw, 3rem)` → 20–48px |
+| `--section-space` | `clamp(4.5rem, 2.5rem + 7.5vw, 10rem)` → 72–160px |
+| `--header-h` | 4rem mobile, 4.5rem ≥1024 |
+| Spacing scale | 4, 8, 12, 16, 24, 32, 48, 72, 112, 160px (`--space-1`…`--space-10`) |
+| Radii | `--radius-xs` 4, `--radius-sm` 8, `--radius-md` 16, `--radius-lg` 24, `--radius-xl` 32, `--radius-pill` 999 |
+| Aspect ratios | event tile 4:5; gallery 3:2 lead + 4:5; OG 1200×630 |
+
+Breakpoints actually used: **400** (events grid 2-up), **480** (hero meta 3-up, full-width buttons release), **768** (hero 2-col, 3-up grids, footer 2-col), **1024** (desktop nav, hero min-height, footer 4-col), **1200** (events 4-up). Grid: 1 column <400, 2 ≥400, 3 ≥768, 4 ≥1200. Page width never exceeds `--container-wide`; content stops growing above 1680px.
 
 ## 5. Components (visual standards)
-- **Button primary**: amber fill, `--on-accent` text, 48px min height, 0 radius-to-8px, 700 label, uppercase 13px tracked. Hover: fill → `#FFC35C`, arrow nudges 4px. Active: scale .98. Focus: 3px `--amber` outline, 3px offset on dark; on amber surfaces use `--ink-950` outline. Disabled: 40% opacity + `aria-disabled`.
-- **Button secondary**: 1px `--paper` border, transparent; hover fills 8% paper.
-- **Text link**: underline 1px offset 4px; hover thickens to 2px; external links show ↗ icon + `rel="noopener noreferrer"`.
-- **Navigation**: full-width, 72px (mobile 64px), ink-950 at 92% opacity; active link = amber 2px underline + `aria-current="page"`.
-- **Event row / card**: NOT a rounded card by default. Home featured = editorial list rows (number, title, category, arrow) with divider lines. `/events` = 4:5 image tiles with title below, no border/background. Radius ≤ 8px where used.
-- **Image container**: fixed aspect ratio, `object-fit: cover`, `--ink-800` placeholder, 0–8px radius.
-- **Badge**: 12px caps; `Previous edition` (violet outline), `Awaiting confirmation` (coral outline), `Confirmed` (mint fill). Never rely on colour alone: text always present.
-- **Divider**: 1px `--line`.
-- **Form field** (future): `--ink-800`, 1px `--line`, 48px high, label above, error text coral + icon + `aria-describedby`.
-- **Modal / lightbox**: ink-950 at 96% overlay, centered media, close button top-right 48×48.
-- **Dropdown/filter**: native `<select>` or button group; no custom listbox in v1.
-- **States**: hover (colour/underline only, no layout shift), active (scale .98), focus-visible (3px amber), loading (skeleton `--ink-800` block, no shimmer under reduced motion), empty (headline + one sentence + next action), error (coral text + retry link).
+
+- **Button primary**: pill (`--radius-pill`), `--gradient-accent` at 170% width, `--on-accent` label, 48px min height, 700 weight, uppercase `--fs-label` at 0.12em. Hover: gradient slides to 100%, border brightens to `--accent-hi`, element lifts 2px, `--glow-strong`, icon nudges 4px. Active: scale .985. Focus: 3px `--accent` outline, 3px offset. Disabled: 40% opacity + `aria-disabled`, no transform.
+- **Button secondary**: 1px `--line-strong`, 4% accent wash, `blur(6px)` backdrop; hover border `--accent` and 12% wash.
+- **Button ink**: `--ink-950` fill with `--paper` label, for use on light gradient surfaces (final CTA); focus outline `--ink-950`.
+- **Text link**: underline 1px, offset 4px, accent decoration; hover thickens to 2px. External links add ↗ plus hidden “(opens in a new tab)” and `rel="noopener noreferrer"`.
+- **Navigation**: full-width sticky glass — `rgba(8,6,15,.82)` rising to `.92` when scrolled, `backdrop-filter: blur(14px) saturate(140%)`, 64px (72px ≥1024). A 1px `--gradient-spectrum` hairline scales in from the left on scroll. Active link: 2px `--accent` underline + `aria-current="page"`. Link hover is a violet pill wash, not an underline. Mobile: 48px square toggle, 56px panel rows, full-screen panel at `--ink-950` with a violet radial.
+- **Event tile**: 4:5 media, `--radius-lg`, 1px `--rule`, tone radial at 26% over `--ink-800`; typographic initials in a tone gradient when no image exists; edition year top-right in `--faint`. Category 12px uppercase above a Space Grotesk title with a transparent underline that colours in on hover. Hover: border `--tone`, tone glow, initial lifts 6px and rotates −3°.
+- **Badge**: pill, 1px `currentColor`, `--tone` text, 12px 700 uppercase at 0.08em. Filled variant uses `--tone` with `--on-accent`. Text always present — colour never carries meaning alone.
+- **Eyebrow**: uppercase `--fs-label`, 0.16em, preceded by the four-segment bar (11×3px: accent, purple, orchid, periwinkle). `tone="ink"` swaps the label and all four segments to `--ink-950` for light surfaces.
+- **Section heading**: eyebrow, `--fs-h2` title capped at 20ch, optional aside (badge or text link) aligned to the baseline row; wraps instead of shrinking.
+- **Status notice**: `--radius-md`, 1px rule, 2px periwinkle left border (orchid for “awaiting”), 6% accent wash. Never a modal.
+- **Lightbox**: native `<dialog>`, `min(92vw, 72rem)`, `--radius-md`, 1px `--line` on `--ink-950`; backdrop `rgba(8,6,15,.96)`; 48×48 close and prev/next buttons at `--radius-sm`; media contained to 72vh; caption `--fs-caption` in `--text-2`, credit and counter in `--faint`.
+- **Divider**: `.rule`, 1px `--rule`, no margin.
+- **Filter**: `CategoryFilter` button group — 44px pills, `aria-pressed`, counts in tabular numerals; scrolls horizontally below 1024 and wraps above it. No custom listbox.
+- **Form field (future)**: no form ships in v1. When one is added: `--ink-800` fill, 1px `--rule`, 48px high, label above, error text in `--orchid` with icon and `aria-describedby`.
+- **Cards/panels**: 16px radius for notices, 24px for tiles, 32px reserved for large surfaces. No uniform bordered card repeated across adjacent sections.
+- **Focus**: global `:focus-visible` 3px `--accent` outline at 3px offset, 4px radius; `--ink-950` outline inside `.section--paper`. Skip link is a violet pill revealed on focus.
+- **States**: hover = colour, border or glow only (no layout shift); active = scale .985; loading = `--ink-800` skeleton; empty = headline + one sentence + next action.
 
 ## 6. Section composition rules
-- Alternate `ink-950` / `ink-900`; at most one `paper-surface` section per page.
-- Each home section uses a different layout archetype (see PRD §6); no two adjacent sections share one.
-- Imagery: cropped intentionally (face/subject-centred crops via `object-position`); no stock placeholder photos. Where images are unavailable, use typographic tiles (event initial + category colour), not fake photos.
-- Brand motif: a 4-segment "kaleidoscope" mark (amber, violet, mint, coral) rotated in 90° steps; used sparingly (hero, 404, loading).
+
+- Alternate `--ink-950` and `--ink-900`; at most one `--paper-surface` section per page.
+- Each home section keeps a distinct archetype (see PRD §6); no two adjacent sections share one.
+- Image-free by default: where no approved photograph exists, use typographic tiles (event initials + tone), never stock or placeholder photography, and never hotlink Drive.
+- Brand motif: `KaleidoMark` — a 12-petal star (4 tones, alternating full/soft wedges) with a 6-wedge inner ring, or the 4-wedge glyph for small sizes. Spins once per 54s in the hero and header brand; static under reduced motion.
+- Atmospheric layers: `.aurora` orbs, `.grid-veil`, drifting CTA orbs. Background only, clipped by the section's `overflow:hidden`.
+- Marquee strips carry theme words and category names in the hero and above the footer; duplicated track is `aria-hidden`.
 
 ## 7. Motion tokens
-`--dur-fast 120ms`, `--dur-base 220ms`, `--dur-slow 480ms`; easing `--ease-out cubic-bezier(.2,.7,.2,1)`, `--ease-in-out cubic-bezier(.65,0,.35,1)`. Full rules in INTERACTION_SPECIFICATION.
+
+`--dur-fast 160ms`, `--dur-base 280ms`, `--dur-slow 620ms`. Easings: `--ease-out cubic-bezier(.2,.7,.2,1)`, `--ease-out-expo cubic-bezier(.16,1,.3,1)`, `--ease-in-out cubic-bezier(.65,0,.35,1)`.
+
+| Animation | Spec |
+|---|---|
+| Scroll reveal | 820ms opacity + 28px rise, stagger `--reveal-delay` 80ms steps (`reveal--d1`…`d6`), observer threshold 0 with `-10%` bottom margin, disconnects after firing |
+| Page-in | `.site-main > *` 640ms rise, once per route |
+| Aurora | 26s / 32s / 38s alternate drift-translate-scale, blurred orbs |
+| Marquee | 46s linear; `--slow` 64s, `--fast` 32s; translate −50% |
+| Mark spin | 54s linear |
+| Flicker | Step-end 900ms, one word under the hero display |
+| Primary button | Gradient position 620ms expo; lift/scale 280ms |
+
+Every animation is disabled under `prefers-reduced-motion: reduce`; `Reveal` initialises settled when the query matches or `IntersectionObserver` is missing, and smooth scrolling is only enabled without that preference.
 
 ## 8. Do-not list
-No purple-everywhere sections; no glow/blur blobs; no gradient text on headings; no identical bordered cards across consecutive sections; no copying ULTRA RED assets, copy, layouts, or colours.
 
-## 9. ULTRA RED analysis (limits stated)
-Fetched text/structure only. **Observed (verifiable from page structure):** skip link + dismissible announcement strip above nav; nav with two dropdown groups and a text link + button pair on the right; hero = one short H1, one supporting sentence, one CTA over a video background; trust strip of logos duplicated in markup (implies looping marquee); problem section as three headings each leading with a number ("17,000 alerts per week", "97%…"); a stats strip, also duplicated (marquee); five numbered features (".01"–".05") each with its own animated SVG; testimonial section ("Wall of Proof") with logo + quote + name/role; blog list of 3 dated items; partner logo loop; closing CTA over looping video; multi-column footer, with a "Design: GRIFLAN" credit.
-**Not verifiable here:** typefaces, sizes, grid, colours, whitespace, scroll/animation behaviour, responsive behaviour.
-**Principles to translate:** (1) one idea per hero, one CTA; (2) numbers/claims as headlines; (3) numbered editorial sequence (`.01`–`.05` → events, attractions); (4) marquee strips for proof (→ event names, past-edition highlights, sponsors later); (5) media-backed final CTA; (6) strict section rhythm with a single closing CTA.
-**Do not copy:** red/enterprise-security tone, copy structure, robot/cloud imagery, logo wall, testimonials, layout geometry, any asset.
-**Action:** Phase 2 includes a browser review of ultrared.ai at 1440/768/390px to record actual type scale and spacing; update this section only with measured values.
+- No amber, coral, mint or any warm accent; no second hue family.
+- No gradient text on headings below display scale, on body copy, or on buttons.
+- No more than one light paper section per page.
+- No unlabelled glow behind body text; no full-bleed text over aurora without an ink backing.
+- No identical bordered card repeated across consecutive sections.
+- No stock or placeholder photography, no Drive hotlinks.
+- No motion without a reduced-motion fallback; no scroll-jacking or parallax on content.
+- No `!important`, no inline `style` attributes, no new colour literals outside `tokens.css`.
+- No copying ULTRA RED assets, copy, layout geometry or imagery.
+
+## 9. ULTRA RED reference (limits stated)
+
+Fetched text/structure only; no colour, type or spacing values were measured from the live site, so none are asserted here.
+
+**Observed (verifiable from page structure):** skip link + dismissible announcement strip above nav; nav with two dropdown groups and a link/button pair; single-sentence hero with one CTA over video; duplicated logo strip implying a looping marquee; numbered problem/section headings (“17,000 alerts per week”); duplicated stats strip; five numbered features (`.01`–`.05`); quote wall; three dated articles; partner logo loop; closing CTA over looping video; multi-column footer with a design credit.
+
+**Adopted (structure and motion only):** announcement strip above a full-width sticky nav; one idea and one primary CTA in the hero; marquee strips for proof and rhythm (hero ticker, footer ticker); numbered editorial sequences (attractions `01`–`03`, event rows); oversized display type with gradient fill; slow aurora/glow atmosphere; giant footer wordmark; single closing CTA on a light gradient panel.
+
+**Not adopted:** the red/enterprise tone, copy structure, robot/cloud imagery, logo walls, testimonials, dropdown mega-nav, video backgrounds, any asset or exact layout geometry. Our palette, type, spacing and components are the violet system above.
+
+**Open:** responsive/animation behaviour of the reference was never measured in a browser. Update this section only with measured values if that review happens.

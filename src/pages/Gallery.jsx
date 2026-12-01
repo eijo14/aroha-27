@@ -10,7 +10,7 @@ import { ResponsiveImage } from '../components/ui/ResponsiveImage.jsx';
 import { Lightbox } from '../components/gallery/Lightbox.jsx';
 import './Gallery.css';
 
-const TONES = ['amber', 'violet', 'mint', 'coral'];
+const TONES = ['violet', 'purple', 'periwinkle', 'orchid'];
 
 const DESCRIPTION =
   'Photographs from AROHA editions, published only with permission. The 2027 gallery opens once approved images are supplied.';
