@@ -1,0 +1,68 @@
+# COMPONENT_SPECIFICATION — AROHA 2027
+
+Process (mandatory): Research → Design proposal → Approval → Implement → Browser review → Refine → Approval. One component per task. Names below are canonical. "Src" = current repo state.
+
+## 1. Inventory
+
+### Global
+| Component | Src | Purpose / responsibilities | Props | Data | States | Responsive | Interactions | A11y | Depends on |
+|---|---|---|---|---|---|---|---|---|---|
+| `AppShell` | `App.jsx` (nested `<main>` in pages = defect) | Skip link, header, single `<main id="main">`, footer, scroll reset, route focus | `children` | — | — | — | Route change → scroll top, focus `<h1>` | One `main` landmark; skip link first tab stop | `SiteHeader`, `SiteFooter` |
+| `AnnouncementStrip` | none | One-line notice (e.g. "Date to be announced") | `text`, `href?`, `dismissible` | `site.js` | shown/dismissed (sessionStorage optional) | single line, truncates at 320px | Dismiss button | `role="region"` label; dismiss 44px | — |
+| `SiteHeader` | `Navbar.jsx` | Brand, primary nav, CTA, mobile menu | — | `navigation.js` | default, scrolled (border), menu-open | ≥1024 inline; <1024 menu | Toggle, Esc closes, link closes | `nav` label, `aria-expanded`, focus trap in open menu, `aria-current` | `NavLink`, `Button` |
+| `SiteFooter` | `Footer.jsx` | Nav, contact, disclaimers | — | `navigation.js`, `contact.js` | — | 4→2→1 columns | — | `footer` landmark, link labels | — |
+| `PageHeader` | inline `.page-hero` repeated | Eyebrow + H1 + intro for inner pages | `eyebrow`, `title`, `intro` | — | — | type scales | — | single H1 | — |
+| `StatusNotice` | inline `.archive-note` | "Previous edition / awaiting confirmation" notice | `variant`, `children` | — | historical, awaiting | full width | — | `role="note"` | — |
+| `NotFoundPage` | `NotFound.jsx` | Branded 404 + links | — | `navigation.js` | — | stack | — | focus H1 | `Button` |
+
+### UI primitives
+| Component | Purpose | Props | States |
+|---|---|---|---|
+| `Button` / `ButtonLink` | CTA (primary/secondary), internal `Link` or external `<a>` | `variant`, `href`/`to`, `external`, `icon` | default/hover/active/focus/disabled |
+| `TextLink` | Inline/arrow link | `to`, `external` | hover/focus |
+| `Badge` | Edition/status/category | `tone`, `children` | — |
+| `Eyebrow` | Section label | `children` | — |
+| `SectionHeading` | Eyebrow + H2 + optional aside | `eyebrow`, `title`, `aside` | — |
+| `ResponsiveImage` | Image with ratio, alt, lazy, fallback tile | `src`, `alt`, `ratio`, `sizes`, `fallbackLabel` | loading, loaded, error |
+| `Marquee` (optional, Phase 4 only if approved) | Looping text strip | `items`, `speed` | paused under reduced motion → static wrap |
+
+### Home sections (Phase 4, in order)
+| Component | Purpose | Layout archetype (desktop → mobile) | Data | Acceptance focus |
+|---|---|---|---|---|
+| `HomeHero` | Identity + one CTA | Full-bleed ink; display wordmark left-aligned over 12-col, kaleidoscope mark right → mark above wordmark | `site`, `festival` | H1 present; CTA "Explore events"; no horizontal overflow at 320px |
+| `FestivalIntro` | One-paragraph pitch + KALEIDOSCOPE meaning | Asymmetric 5/7 text split on ink-900 → stacked | `festival.intro` | Copy approved |
+| `DateAnnouncement` | Date or "To be announced"; countdown only if date confirmed | Single wide band, large numerals, amber → stacked | `festival.dates` | Never shows a date unless `confirmed` |
+| `AttractionsStrip` | Midway/Stage/Food (if confirmed for 2027) | Horizontal numbered rows `.01–.03`, hairline dividers → vertical list | `attractions.js` | Each tagged Previous edition until confirmed |
+| `FeaturedEvents` | 5–6 events as numbered list | Editorial list rows + one image preview on hover (desktop) → list only | `events.js` (`featured`) | Links to `/events/:id` |
+| `AboutPreview` | Identity teaser | Paper-surface section, two columns → stacked | `festival` | Link to `/about` |
+| `GalleryPreview` | 3–5 previous-edition images | Asymmetric mosaic → 2-col grid | `gallery.js` | Labelled Previous edition; hidden if none |
+| `FinalCta` | Close | Full-bleed amber-on-ink band, one CTA | — | One primary action |
+
+### Inner pages
+| Component | Parts | Notes |
+|---|---|---|
+| `EventsPage` | `PageHeader`, `StatusNotice`, `CategoryFilter` (only if ≥12 events), `EventTile` grid, empty state | |
+| `EventDetailPage` | `PageHeader`, `ResponsiveImage`, `EventFacts` (definition list: Category, Eligibility, Team size, Registration, Prizes, Contact — each "Awaiting official information" until set), `RelatedEvents` (same category, max 3), back link | |
+| `SchedulePage` | `PageHeader`, `ScheduleDay` list (grouped by date; time, event, venue), empty state | no data → empty state |
+| `GalleryPage` | `PageHeader`, `StatusNotice`, `GalleryGrid`, `Lightbox` | |
+| `AboutPage` | `PageHeader`, narrative sections, concept explainer | uses approved copy |
+| `SponsorsPage` | `PageHeader`, `SponsorTier` lists, partnership contact CTA, empty state | no sponsors → empty state |
+| `VenuePage` | `PageHeader`, `StatusNotice`, address, map link (static link, no embed in v1), travel, accessibility | |
+| `ContactPage` | `PageHeader`, `ContactList` (email, phone, socials), organiser block | no form |
+
+### Data-driven
+`EventTile`, `EventFacts`, `ScheduleDay`, `GalleryGrid`, `SponsorTier`, `ContactList`, `FeaturedEvents`, `AttractionsStrip` read from `src/data/*` only; no copy inline.
+
+## 2. Per-component spec template (required at proposal stage)
+Responsibilities · props · data · visual states · desktop/mobile layout · interactions · a11y · acceptance criteria (testable, from TESTING_AND_ACCEPTANCE) · mock/screenshot at 1440 and 390.
+
+## 3. Specific specs (key components)
+
+**SiteHeader** — Desktop: brand left, 7 links, CTA right, 72px. Mobile: brand + 48×48 toggle; menu is a full-screen dialog-like panel (`aria-modal` not used; implemented as disclosure with focus management: focus moves to first link on open, returns to toggle on close, Esc closes, body scroll locked). Scrolled state adds bottom border only.
+**ResponsiveImage** — Always sets `width`/`height` or ratio to prevent CLS; `loading="lazy"` except hero; `decoding="async"`; on error shows typographic tile with event initial and `alt` retained; no broken-image icon.
+**Lightbox** — Native `<dialog>` modal; opens from gallery button; ←/→ navigate, Esc closes, focus returns to trigger; caption + credit; image preloads neighbours; swipe on touch; wraps `prefers-reduced-motion` (no transitions).
+**EventFacts** — `<dl>`; each missing value renders `Awaiting official information` with `StatusNotice` tone, never hidden.
+**CategoryFilter** — Button group (`aria-pressed`), "All" default, updates list without route change; URL `?category=` for shareability; empty-result state with "Clear filter".
+
+## 4. Existing-code issues to resolve per component
+Duplicate `<main>` (all pages) → AppShell; undefined CSS vars; 2 "empty-state" patterns; `.hero` prism art and `.gradient-word` (palette violation); dead CSS (`.intro-section`, `.pillar-*`, `.home-cta`, `.cta-orbit`, `.pass-*` if pass removed); `Navbar.css`/`Footer.css` minified on one line; unused `hero.png`, `react.svg`, `vite.svg`; `<link rel="preload" as="font" />` with no href.

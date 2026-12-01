@@ -1,0 +1,60 @@
+@layer components {
+  .date-band {
+    border-block: 1px solid var(--line);
+  }
+
+  .date-band__grid {
+    display: grid;
+    gap: var(--space-6);
+    align-items: end;
+  }
+
+  .date-band__lead {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .date-band__value {
+    max-width: 14ch;
+    color: var(--amber);
+    font-size: clamp(2.5rem, 1.4rem + 5.4vw, 5rem);
+    letter-spacing: -0.035em;
+    line-height: 0.92;
+    text-transform: uppercase;
+  }
+
+  .date-band__note {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 34rem;
+  }
+
+  .date-band__copy {
+    color: var(--text-2);
+    font-size: var(--fs-body-lg);
+    line-height: 1.55;
+  }
+
+  .date-band__history {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+
+  @media (min-width: 1024px) {
+    .date-band__grid {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+
+    .date-band__note {
+      justify-self: end;
+      padding-bottom: var(--space-2);
+    }
+  }
+}

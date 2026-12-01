@@ -1,0 +1,28 @@
+@layer components {
+  .section-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-5);
+    margin-bottom: clamp(2rem, 1.25rem + 3vw, 3.5rem);
+  }
+
+  .section-heading__main {
+    display: grid;
+    gap: var(--space-4);
+    max-width: 34rem;
+  }
+
+  .section-heading__title {
+    max-width: 20ch;
+    font-size: var(--fs-h2);
+    line-height: 1.04;
+  }
+
+  .section-heading__aside {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+}

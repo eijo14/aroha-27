@@ -1,0 +1,88 @@
+# TECHNICAL_ARCHITECTURE — AROHA 2027
+
+## 1. Verified stack (package.json @ `ebab4ab`)
+React ^19.3.1, react-dom ^19.3.1, react-router-dom ^7.18.7, lucide-react ^1.84.0; Vite ^8.4.0, @vitejs/plugin-react ^6.3.0, ESLint ^10.15 (+ react-hooks, react-refresh). JavaScript, plain CSS, `BrowserRouter`. Scripts: `dev`, `build`, `lint`, `preview`. Audit run 2026-12-01 in a clean clone: `npm ci` ok, `npm run lint` 0 errors, `npm run build` ok (JS 290.43 kB / 91.41 kB gzip, CSS 22.53 kB / 5.81 kB gzip), `npm audit --omit=dev`: 0 vulnerabilities. No new dependencies are proposed.
+
+## 2. Repository audit
+| Area | Finding |
+|---|---|
+| Working | 10 routes render; data files for events/schedule/gallery/nav; lint & build pass; empty states for schedule/sponsors |
+| Incomplete | Event detail has no fields beyond description; venue has no map/travel; no images for events; no sponsors/attractions data files; README is Vite boilerplate |
+| Design debt | Palette/typography mismatch with brief (DESIGN_SYSTEM §1); fixed 1126px `#root`; repeated gradient text and bordered cards |
+| Code debt | Nested `<main>`; undefined CSS variables; dead CSS in `Home.css`; attractions and contact copy hardcoded in `Home.jsx`/`Contact.jsx`/`Footer`; minified one-line CSS files; unused assets |
+| Router | No scroll restoration, no focus management, no per-route title/meta, no code splitting; event not-found handled inline |
+| Deployment | No `netlify.toml` or `public/_redirects` → deep links 404 on Netlify; no robots.txt/sitemap/OG image/canonical; `index.html` has an invalid `preload` link |
+| A11y | Mobile menu has no Esc/focus handling; active link uses exact path match; many text sizes 9–11px; low-contrast greys (#777187 on #080711 = 4.29:1 computed, below AA 4.5:1 for small text; used at 9–11px) |
+| Performance | No fonts loaded; gallery depends on Google Drive thumbnail hotlink; no image pipeline |
+| Git | `main` only, clean tree, 34 commits, many repeated commit messages |
+
+## 3. Folder structure (target)
+```
+public/  fonts/ images/{events,gallery,brand,og}/ favicon.svg _redirects robots.txt sitemap.xml
+src/
+  main.jsx  App.jsx  routes.jsx
+  styles/ tokens.css base.css layout.css utilities.css
+  components/ layout/ ui/ sections/ (each component: Name.jsx + Name.css)
+  pages/ (one folder per page: Page.jsx + Page.css)
+  data/ site.js navigation.js events.js eventCategories.js schedule.js gallery.js sponsors.js attractions.js contact.js venue.js
+  hooks/ useDocumentMeta.js useReducedMotion.js
+docs/
+```
+Moves happen per component task, not in one refactor.
+
+## 4. Routing
+Keep `BrowserRouter` (data router not required). Routes lazy-loaded via `React.lazy` for non-home pages (justified: JS 290 kB baseline). `AppShell` wraps `<Outlet/>`. `ScrollAndFocus` effect: on pathname change scroll to top (unless hash), focus the page `<h1>` (`tabIndex=-1`), set `document.title` via `useDocumentMeta`. Unknown `:id` → render `NotFoundPage`.
+
+## 5. Data architecture
+Plain ES modules exporting arrays/objects; each record has `confirmed` and `edition` (see §6). Components never contain festival copy except UI chrome. Helper `isConfirmed(record)` drives badges. Validation: a Node script `scripts/validate-data.mjs` (no deps) run in CI/pre-build checks required fields, unique ids, existing image files, valid category ids.
+
+## 6. Data models
+**Event** (`events.js`)
+| Field | Type | Req | Example | Validation | Source | Confirmed |
+|---|---|---|---|---|---|---|
+| id | string | Y | `phantom-tide` | kebab-case, unique | 2026 site | Historical |
+| title | string | Y | `Phantom Tide` | ≤ 40 chars | 2026 site | Historical |
+| categoryId | string | Y | `music` | exists in categories | repo | Proposal |
+| summary | string | Y | `The ultimate battle of the bands.` | ≤ 140 | 2026 site | Historical |
+| description | string | N | — | ≤ 800 | — | Unavailable |
+| image | `{src, alt, credit?}` | N | `/images/events/phantom-tide.webp` | file exists | 2026 (Drive) | Needs rights |
+| rules | string[] | N | — | — | — | Unavailable |
+| eligibility | string | N | — | — | — | Unavailable |
+| teamSize | `{min,max}` | N | — | min ≤ max | — | Unavailable |
+| prizes | string | N | — | — | — | Unavailable |
+| registration | `{url?, note?}` | N | — | https URL | — | Unavailable |
+| contacts | `{name,phone?,email?}[]` | N | — | — | — | Unavailable |
+| featured | boolean | N | true | ≤ 6 true | owner | — |
+| edition | `"2026"\|"2027"` | Y | `2026` | — | — | — |
+| confirmed | boolean | Y | false | true only with owner sign-off | — | — |
+
+**EventCategory**: `id` (kebab), `label`, `tone` (`amber\|violet\|mint\|coral`), `order`. Proposed 8: Dance, Music, Performance & Fashion, Technology & AI, Management & Marketing, Quiz & Adventure, Gaming & Sports, Digital Media & Photography (proposal; owner confirms).
+**ScheduleEntry**: `id`, `eventId` (ref), `date` (ISO `YYYY-MM-DD`), `start` (`HH:mm`), `end?`, `venueId`, `stage?`, `confirmed`. Required: all except `end`, `stage`. Currently `[]`.
+**GalleryImage**: `id`, `src`, `alt` (required), `caption?`, `credit?`, `edition`, `width`, `height`. Required: id, src, alt, edition, width, height.
+**Sponsor**: `id`, `name`, `tier`, `logo{src,alt}`, `url?` (https), `confirmed`. Currently none.
+**Attraction**: `id`, `name`, `description`, `edition`, `confirmed`. 3 historical.
+**Contact** (`contact.js`): `email`, `phone`, `socials[{platform,url,handle}]`, `organiser?`, `confirmed`, `edition`.
+**Venue** (`venue.js`): `name`, `address`, `mapUrl`, `travel[]`, `accessibility[]`, `edition`, `confirmed`.
+**Navigation**: `{label, to, primary:boolean, footer:boolean}`.
+**Festival** (`site.js`): `name`, `theme`, `tagline`, `dates{start,end,confirmed}`, `intro`, `siteUrl`.
+
+## 7. CSS architecture
+Plain CSS, token-first (`tokens.css`), one CSS file per component imported by that component, BEM-light class names prefixed by component (`.site-header__link`). No global element overrides beyond `base.css`. Mobile-first `min-width` queries only. No `!important`. Logical properties where convenient. `@layer base, layout, components, utilities` for predictable specificity (supported by target browsers: evergreen).
+
+## 8. Assets
+Images → WebP (AVIF optional) at 480/960/1600w with `srcset`/`sizes`; brand/logo → SVG; max 150 KB per above-fold image, 80 KB others; no Drive/third-party hotlinks; filenames kebab-case; each image has alt in data. Fonts self-hosted (≈ 2 weights display, 3 body, Latin subset).
+
+## 9. Error & loading
+`ErrorBoundary` at route level with branded fallback; `Suspense` fallback = skeleton block (no spinner); image error → typographic tile; external-link failure is not handled (links only).
+
+## 10. Performance strategy & targets
+LCP ≤ 2.5s, INP ≤ 200ms, CLS ≤ 0.1 (p75 targets); Lighthouse (mobile, throttled) Performance ≥ 90, A11y ≥ 95, SEO ≥ 95, Best Practices ≥ 95 on `/`, `/events`, `/events/:id`. Initial JS ≤ 120 kB gzip, CSS ≤ 25 kB gzip. Measured with `lighthouse` CLI via `npx` against `vite preview` (no dependency added) and Chrome DevTools. Lazy-load below-fold images; preload 2 fonts; hero image `fetchpriority="high"`. Hashed assets get immutable caching via `_headers`.
+
+## 11. SEO
+Per-route `title` (≤ 60), `description` (≤ 155), canonical, OG (`og:title/description/image/url/type`), Twitter `summary_large_image`, `theme-color`, favicon SVG + PNG 180. SPA caveat: client-set meta isn't visible to crawlers that don't run JS; static `index.html` carries site-level OG tags; per-route prerender is an open option (not in v1). `robots.txt` allow all + sitemap URL (needs T1 domain); `sitemap.xml` lists 9 static routes + event slugs (generated by `scripts/generate-sitemap.mjs`). JSON-LD `Event` only after date/venue confirmed. No invented social handles.
+
+## 12. Security & privacy
+No secrets/tokens in repo (`.env*` ignored, none required); external links `target="_blank" rel="noopener noreferrer"`; no analytics/cookies in v1; contact via `mailto:`/`tel:` only; no personal data collected; third-party assets avoided (self-host fonts/images; Google Maps = outbound link, not iframe, until needed); `Content-Security-Policy` and `X-Content-Type-Options`, `Referrer-Policy` via Netlify `_headers` (CSP allow-list `'self'` only after confirming no third-party embeds).
+
+## 13. Deployment (Netlify) — none performed
+`netlify.toml`: `[build] command="npm run build" publish="dist"`; `[[redirects]] from="/*" to="/index.html" status=200`; Node version pinned via `.nvmrc`. GitHub-connected site; branch deploys + Deploy Previews on PRs; production = `main`. Env vars: none. Verification: preview URL passes route/deep-link checks (TESTING_AND_ACCEPTANCE §6). Rollback: Netlify "Publish deploy" on prior deploy, or `git revert`. Status: not deployed by this task.

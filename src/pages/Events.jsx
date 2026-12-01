@@ -1,12 +1,95 @@
-import { Link } from 'react-router-dom';
-import { ArrowUpRight, CalendarDays, Sparkles } from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { EVENT_CATEGORIES } from '../data/eventCategories.js';
 import { EVENTS } from '../data/events.js';
-import './SharedPages.css';
+import { EVENT_COUNT, filterEventsByCategory } from '../lib/events.js';
+import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
+import { PageHeader } from '../components/ui/PageHeader.jsx';
+import { Badge } from '../components/ui/Badge.jsx';
+import { StatusNotice } from '../components/ui/StatusNotice.jsx';
+import { EmptyState } from '../components/ui/EmptyState.jsx';
+import { Button } from '../components/ui/Button.jsx';
+import { CategoryFilter } from '../components/events/CategoryFilter.jsx';
+import { EventTile } from '../components/events/EventTile.jsx';
+import './Events.css';
 
-export default function Events() {
-  return <main className="inner-page">
-    <div className="page-hero"><p className="eyebrow"><Sparkles size={14} /> THE LINEUP</p><h1>Made to be<br /><span className="gradient-word">experienced.</span></h1><p>From dance and music to gaming, photography and creative challenges, explore the competitions featured in the previous AROHA edition.</p></div>
-    <div className="archive-note"><CalendarDays size={18} /><p><strong>Previous edition programme</strong><br />These 15 event names and descriptions are carried over from the AROHA 2026 reference website. The final AROHA 2027 lineup, registrations and event rules will be announced separately.</p></div>
-    {EVENTS.length ? <div className="event-grid">{EVENTS.map(event => <Link className="info-card event-card" key={event.id} to={'/events/' + event.id}><span className="card-kicker">{event.category || 'AROHA EVENT'}</span><h2>{event.title}</h2><p>{event.description}</p><span className="card-link">Explore event <ArrowUpRight size={15} /></span></Link>)}</div> : <section className="empty-state"><div className="empty-icon"><CalendarDays size={26} /></div><p className="eyebrow">THE STAGE IS BEING SET</p><h2>The lineup is<br /><span className="gradient-word">taking shape.</span></h2><p>Confirmed event announcements will appear here. Check back soon for the full AROHA 2027 lineup.</p></section>}
-  </main>;
+const COUNTS = {
+  all: EVENT_COUNT,
+  ...Object.fromEntries(
+    EVENT_CATEGORIES.map((category) => [
+      category.id,
+      EVENTS.filter((event) => event.categoryId === category.id).length,
+    ]),
+  ),
+};
+
+const DESCRIPTION =
+  'Fifteen events from the AROHA 2026 edition across eight categories. The 2027 lineup, rules and registration are announced as they are confirmed.';
+
+export default function EventsPage() {
+  useDocumentMeta({ title: 'Events', description: DESCRIPTION });
+
+  const [params, setParams] = useSearchParams();
+  const requested = params.get('category') ?? 'all';
+  const active = requested === 'all' || EVENT_CATEGORIES.some((item) => item.id === requested) ? requested : 'all';
+  const events = filterEventsByCategory(active);
+
+  const setCategory = (categoryId) => {
+    const next = new URLSearchParams(params);
+    if (categoryId === 'all') {
+      next.delete('category');
+    } else {
+      next.set('category', categoryId);
+    }
+    setParams(next, { replace: true });
+  };
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="The lineup"
+        title="Events"
+        intro="Every competition published for the 2026 edition, grouped into eight categories. Rules, team sizes and registration are added as they are confirmed for 2027."
+        meta={
+          <>
+            <Badge tone="violet">2026 edition</Badge>
+            <span className="page-header__note">{EVENT_COUNT} events</span>
+          </>
+        }
+      />
+
+      <section className="section events-page" aria-label="Events">
+        <div className="container">
+          <StatusNotice>
+            These events are from the 2026 edition. The 2027 lineup, rules, eligibility and registration are
+            announced separately — nothing here is presented as a 2027 programme.
+          </StatusNotice>
+
+          <CategoryFilter active={active} counts={COUNTS} onChange={setCategory} />
+
+          <p className="events-page__count" aria-live="polite">
+            {events.length} of {EVENT_COUNT} events
+          </p>
+
+          {events.length > 0 ? (
+            <ul className="events-page__grid">
+              {events.map((event) => (
+                <li key={event.id}>
+                  <EventTile event={event} />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <EmptyState
+              eyebrow="No match"
+              title="Nothing in this category yet."
+              action={<Button onClick={() => setCategory('all')}>Clear filter</Button>}
+            >
+              No published event sits in this category. Clear the filter to see all {EVENT_COUNT} events from
+              the 2026 edition.
+            </EmptyState>
+          )}
+        </div>
+      </section>
+    </>
+  );
 }

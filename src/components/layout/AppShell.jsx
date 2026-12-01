@@ -1,0 +1,81 @@
+import { Suspense, useEffect } from 'react';
+import { Outlet, useLocation } from 'react-router-dom';
+import { AnnouncementStrip } from './AnnouncementStrip.jsx';
+import { SiteHeader } from './SiteHeader.jsx';
+import { SiteFooter } from './SiteFooter.jsx';
+import { ErrorBoundary } from './ErrorBoundary.jsx';
+import './AppShell.css';
+
+function RouteEffects() {
+  const { pathname, hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const target = document.getElementById(hash.slice(1));
+      if (target) {
+        target.scrollIntoView();
+        return undefined;
+      }
+    }
+
+    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+
+    // Lazy routes mount their heading after this effect runs, so retry briefly.
+    let cancelled = false;
+    let attempts = 0;
+    let timer = 0;
+
+    const focusHeading = () => {
+      if (cancelled) return;
+      const heading = document.querySelector('#main h1');
+      if (heading) {
+        if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+        heading.focus({ preventScroll: true });
+        return;
+      }
+      attempts += 1;
+      if (attempts < 20) timer = window.setTimeout(focusHeading, 50);
+    };
+
+    timer = window.setTimeout(focusHeading, 0);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [pathname, hash]);
+
+  return null;
+}
+
+function RouteLoading() {
+  return (
+    <div className="route-loading">
+      <span className="visually-hidden">Loading page</span>
+      <div className="container" aria-hidden="true">
+        <span className="route-loading__block" />
+      </div>
+    </div>
+  );
+}
+
+export function AppShell() {
+  return (
+    <div className="site">
+      <a className="skip-link" href="#main">
+        Skip to main content
+      </a>
+      <AnnouncementStrip />
+      <SiteHeader />
+      <main id="main" className="site-main" tabIndex={-1}>
+        <ErrorBoundary>
+          <Suspense fallback={<RouteLoading />}>
+            <Outlet />
+          </Suspense>
+        </ErrorBoundary>
+      </main>
+      <SiteFooter />
+      <RouteEffects />
+    </div>
+  );
+}

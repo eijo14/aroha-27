@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# A sitemap is generated once the production domain is confirmed (open question T1).

@@ -1,0 +1,26 @@
+@layer components {
+  .empty-state {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-4);
+    max-width: 44rem;
+    padding: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--ink-900);
+  }
+
+  .empty-state__title {
+    max-width: 24ch;
+    font-size: var(--fs-h2);
+  }
+
+  .empty-state__text {
+    max-width: 52ch;
+    color: var(--text-2);
+  }
+
+  .empty-state__action {
+    margin-top: var(--space-2);
+  } 
+}

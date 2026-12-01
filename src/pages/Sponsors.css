@@ -1,6 +1,61 @@
-/* Sponsors page styles — placeholder */
-.sponsors {
-  padding: 40px 20px;
-  max-width: 1126px;
-  margin: 0 auto;
+@layer components {
+  .sponsors-page__tiers {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .sponsor-tier {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .sponsor-tier__title {
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--line);
+    color: var(--text-3);
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+  }
+
+  .sponsor-tier__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .sponsor-tier__item {
+    display: grid;
+    place-items: center;
+    gap: var(--space-2);
+    aspect-ratio: 3 / 2;
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    color: var(--text-1);
+  }
+
+  .sponsor-tier__logo {
+    max-width: 80%;
+    max-height: 70%;
+    object-fit: contain;
+  }
+
+  .sponsor-tier__name {
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 768px) {
+    .sponsor-tier__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .sponsor-tier__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
 }

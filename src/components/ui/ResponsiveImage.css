@@ -1,0 +1,44 @@
+@layer components {
+  .media {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-md);
+    background: var(--ink-800);
+  }
+
+  .media--4x5 {
+    aspect-ratio: 4 / 5;
+  }
+
+  .media--16x9 {
+    aspect-ratio: 16 / 9;
+  }
+
+  .media--3x2 {
+    aspect-ratio: 3 / 2;
+  }
+
+  .media--1x1 {
+    aspect-ratio: 1 / 1;
+  }
+
+  .media__img {
+    object-fit: cover;
+  }
+
+  .media--fallback {
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--rule);
+    color: var(--tone);
+  }
+
+  .media__initial {
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+}

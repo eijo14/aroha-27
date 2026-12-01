@@ -1,0 +1,52 @@
+@layer components {
+  .event-facts {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+
+  .event-facts__row {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .event-facts__label {
+    color: var(--text-3);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .event-facts__value {
+    color: var(--text-1);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .event-facts__awaiting {
+    color: var(--coral);
+    font-size: 0.875rem;
+    font-style: normal;
+  }
+
+  .event-facts__link {
+    color: var(--text-1);
+    text-decoration: underline;
+    text-decoration-color: var(--amber);
+    text-underline-offset: 4px;
+  }
+
+  .event-facts__link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 479px) {
+    .event-facts__row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+  }
+}

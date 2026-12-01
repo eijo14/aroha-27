@@ -1,10 +1,18 @@
-// One gallery image is linked from the previous AROHA website.
-// Replace or expand this with approved AROHA 2027 media when available.
-export const GALLERY = [
-  {
-    id: 'aroha-previous-edition',
-    title: 'Memories of AROHA — previous edition',
-    image: 'https://drive.google.com/thumbnail?id=1QIRddk0tof6rTNHZaCds2VRNJDsI8z_h&sz=w1000',
-    alt: 'AROHA previous edition gallery image',
-  },
-];
+// Gallery images. Empty on purpose: no 2026 media could be verified for reuse
+// (Q6), and the site must not hotlink third-party files. The gallery page and
+// lightbox render from this array as soon as approved photos are added.
+//
+// Shape:
+// {
+//   id: string,
+//   src: '/images/gallery/<file>.webp',
+//   alt: string,            // required, describes the photo
+//   caption?: string,
+//   credit?: string,
+//   edition: '2026' | '2027',
+//   width: number,          // intrinsic pixels, prevents layout shift
+//   height: number,
+//   confirmed: boolean,
+// }
+
+export const GALLERY = [];

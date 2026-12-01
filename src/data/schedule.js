@@ -1,16 +1,16 @@
-// Schedule data file for AROHA 2027 — KALEIDOSCOPE.
-// Keep all festival content in separate data files.
-// Do NOT invent event times, dates, venues, or slots.
-// Populate this array with real schedule details only when they are confirmed.
-export const SCHEDULE = [];
-
-// Shape of a single schedule entry (for reference when content is added):
+// Schedule entries. No 2027 timetable exists and none may be invented (Q1).
+// The schedule page renders an honest empty state while this is empty.
+//
+// Shape:
 // {
 //   id: string,
-//   day: string,           // do not invent; use confirmed day only
-//   date: string,
-//   time: string,
-//   eventId: string,       // references EVENTS[id]
-//   venue: string,
-//   category: string,
+//   eventId: string,    // must exist in EVENTS
+//   date: string,       // 'YYYY-MM-DD'
+//   start: string,      // 'HH:mm' 24-hour
+//   end?: string,
+//   venueId: string,    // must exist in VENUE.areas (or 'main')
+//   stage?: string,
+//   confirmed: boolean,
 // }
+
+export const SCHEDULE = [];

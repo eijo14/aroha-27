@@ -1,0 +1,35 @@
+@layer components {
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    color: var(--amber);
+    font-family: var(--font-body);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .eyebrow--ink {
+    color: var(--ink-950);
+  }
+
+  .eyebrow--ink .kaleido-bar span {
+    background: var(--ink-950);
+  }
+
+  .eyebrow--ink .kaleido-bar span:nth-child(2) {
+    background: rgba(10, 9, 16, 0.6);
+  }
+
+  .eyebrow--ink .kaleido-bar span:nth-child(3),
+  .eyebrow--ink .kaleido-bar span:nth-child(4) {
+    background: var(--ink-950);
+  }
+
+  .eyebrow__text {
+    display: inline-block;
+  }
+}

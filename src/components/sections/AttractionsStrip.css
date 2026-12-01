@@ -1,0 +1,68 @@
+@layer components {
+  .attractions__list {
+    display: grid;
+    gap: 0;
+  }
+
+  .attraction {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-5);
+    border-top: 1px solid var(--line);
+  }
+
+  .attraction:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .attraction__index {
+    color: var(--amber);
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+  }
+
+  .attraction__name {
+    font-size: var(--fs-h3);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .attraction__text {
+    max-width: 34ch;
+    color: var(--text-2);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+
+  .attractions__note {
+    margin-top: var(--space-5);
+    max-width: var(--measure);
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+
+  @media (min-width: 768px) {
+    .attractions__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .attraction {
+      padding: var(--space-5) var(--space-5) var(--space-6);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .attraction + .attraction {
+      border-left: 1px solid var(--line);
+    }
+
+    .attraction:first-child {
+      padding-left: 0;
+    }
+
+    .attraction:last-child {
+      padding-right: 0;
+    }
+  }
+}

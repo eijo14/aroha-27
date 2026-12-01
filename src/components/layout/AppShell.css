@@ -1,0 +1,46 @@
+@layer components {
+  .site {
+    display: flex;
+    min-height: 100vh;
+    flex-direction: column;
+  }
+
+  .site-main {
+    flex: 1;
+    display: block;
+    background: var(--ink-950);
+  }
+
+  .route-loading {
+    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+  }
+
+  .route-loading__block {
+    display: block;
+    height: clamp(12rem, 30vw, 20rem);
+    border-radius: var(--radius-md);
+    background: var(--ink-800);
+  }
+
+  .route-error {
+    padding-block: clamp(4rem, 3rem + 6vw, 8rem);
+  }
+
+  .route-error__title {
+    max-width: 22ch;
+    font-size: var(--fs-h1);
+  }
+
+  .route-error__text {
+    margin-top: var(--space-4);
+    max-width: var(--measure);
+    color: var(--text-2);
+  }
+
+  .route-error__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-5);
+  }
+}

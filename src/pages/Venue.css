@@ -1,6 +1,88 @@
-/* Venue page styles — placeholder */
-.venue {
-  padding: 40px 20px;
-  max-width: 1126px;
-  margin: 0 auto;
+@layer components {
+  .venue-page__grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .venue-page__card {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .venue-page__name {
+    font-size: var(--fs-h2);
+    max-width: 22ch;
+  }
+
+  .venue-page__address {
+    display: grid;
+    gap: 0.125rem;
+    color: var(--text-2);
+    font-style: normal;
+    font-size: var(--fs-body-lg);
+    line-height: 1.5;
+  }
+
+  .venue-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: var(--space-2);
+  }
+
+  .venue-page__note {
+    max-width: 46ch;
+    color: var(--text-3);
+    font-size: var(--fs-caption);
+  }
+
+  .venue-page__details {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .venue-page__details-title {
+    font-size: var(--fs-h3);
+    font-weight: 500;
+  }
+
+  .venue-page__facts {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+
+  .venue-page__fact {
+    display: grid;
+    gap: var(--space-2);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .venue-page__fact dt {
+    color: var(--text-3);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .venue-page__fact dd {
+    color: var(--text-1);
+    font-size: 0.9375rem;
+  }
+
+  .venue-page__awaiting {
+    color: var(--coral);
+    font-size: 0.875rem;
+  }
+
+  @media (min-width: 768px) {
+    .venue-page__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-8);
+    }
+  }
 }

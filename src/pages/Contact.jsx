@@ -1,15 +1,81 @@
-import { Mail, MapPin, MessageCircle, Phone, Camera } from 'lucide-react';
-import './SharedPages.css';
+import { ArrowUpRight } from 'lucide-react';
+import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
+import { CONTACT, CONTACT_NOTE } from '../data/contact.js';
+import { AWAITING } from '../data/site.js';
+import { PageHeader } from '../components/ui/PageHeader.jsx';
+import { StatusNotice } from '../components/ui/StatusNotice.jsx';
+import { TextLink } from '../components/ui/TextLink.jsx';
+import './Contact.css';
 
-export default function Contact() {
-  return <main className="inner-page">
-    <div className="page-hero"><p className="eyebrow"><MessageCircle size={14} /> LET'S CONNECT</p><h1>Every great thing<br /><span className="gradient-word">starts with a hello.</span></h1><p>Need help with an event or want to know more about AROHA? Reach out through the contact channels below.</p></div>
-    <div className="contact-grid">
-      <a className="info-card contact-card" href="mailto:aroha@scmsgroup.org"><Mail /><span className="card-kicker">EMAIL US</span><h2>aroha@scmsgroup.org</h2><p>Send your questions to the AROHA team.</p></a>
-      <a className="info-card contact-card" href="tel:+919072702398"><Phone /><span className="card-kicker">CALL US</span><h2>+91 9072702398</h2><p>Get in touch by phone.</p></a>
-      <a className="info-card contact-card" href="https://www.instagram.com/aroha_2k26/" target="_blank" rel="noreferrer"><Camera /><span className="card-kicker">FOLLOW THE MAGIC</span><h2>Instagram</h2><p>Follow the previous AROHA account for festival updates.</p></a>
-      <a className="info-card contact-card" href="https://discord.gg/WTA3xUtHwT" target="_blank" rel="noreferrer"><MessageCircle /><span className="card-kicker">JOIN THE COMMUNITY</span><h2>Discord</h2><p>Join the AROHA community server.</p></a>
-    </div>
-    <section className="contact-location"><MapPin /><div><p className="eyebrow">REFERENCE VENUE ADDRESS</p><h2>SCMS School of Technology and Management</h2><p>Prathap Nagar, Muttom, Kochi</p><small>Address shown on the previous edition website; confirm the 2027 venue before publishing travel information.</small></div></section>
-  </main>;
+const DESCRIPTION =
+  'Contact the AROHA team by email or phone, or via the festival social accounts. There is no form on this site and nothing is submitted here.';
+
+export default function ContactPage() {
+  useDocumentMeta({ title: 'Contact', description: DESCRIPTION });
+
+  return (
+    <>
+      <PageHeader
+        eyebrow="Talk to us"
+        title="Contact"
+        intro="Questions about an event, a partnership or the 2027 edition? Reach the team directly. This site has no form and collects nothing."
+      />
+
+      <section className="section contact-page" aria-label="Contact details">
+        <div className="container contact-page__grid">
+          <div className="contact-page__primary">
+            <StatusNotice>
+              These channels were published for the 2026 edition and are awaiting confirmation for 2027.
+              Please introduce yourself clearly if you write.
+            </StatusNotice>
+
+            <ul className="contact-list">
+              <li className="contact-list__item">
+                <span className="contact-list__label">Email</span>
+                <a className="contact-list__value" href={`mailto:${CONTACT.email}`}>
+                  {CONTACT.email}
+                </a>
+                <span className="contact-list__note">Opens your email app.</span>
+              </li>
+              <li className="contact-list__item">
+                <span className="contact-list__label">Phone</span>
+                <a className="contact-list__value" href={`tel:${CONTACT.phoneHref}`}>
+                  {CONTACT.phone}
+                </a>
+                <span className="contact-list__note">Opens your phone app.</span>
+              </li>
+              {CONTACT.socials.map((social) => (
+                <li className="contact-list__item" key={social.id}>
+                  <span className="contact-list__label">{social.platform}</span>
+                  <a
+                    className="contact-list__value contact-list__value--external"
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {social.handle}
+                    <ArrowUpRight size={15} aria-hidden="true" />
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                  <span className="contact-list__note">{social.note}</span>
+                </li>
+              ))}
+            </ul>
+
+            <p className="contact-page__note">{CONTACT_NOTE}</p>
+          </div>
+
+          <aside className="contact-page__aside">
+            <h2 className="contact-page__aside-title">Organisers</h2>
+            <p className="contact-page__awaiting">{AWAITING}</p>
+            <p className="contact-page__aside-text">
+              The organising committee, faculty contacts and festival office hours have not been published
+              for 2027. They will be listed here once confirmed.
+            </p>
+            <TextLink to="/venue">Venue and location</TextLink>
+          </aside>
+        </div>
+      </section>
+    </>
+  );
 }
