@@ -31,8 +31,9 @@ export function filterEventsByCategory(categoryId) {
 }
 
 export function getEventInitials(title) {
+  // Skip separators such as the en dash in "Gaming – Team Event".
   const words = title.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  if (words.length <= 1) return (words[0] ?? title).slice(0, 2).toUpperCase();
   return words
     .slice(0, 2)
     .map((word) => word[0])
@@ -41,3 +42,4 @@ export function getEventInitials(title) {
 }
 
 export const EVENT_COUNT = EVENTS.length;
+export const CATEGORY_COUNT = EVENT_CATEGORIES.length;

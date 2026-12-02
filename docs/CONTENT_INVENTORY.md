@@ -10,7 +10,7 @@ Status labels: **Verified** · **Historical** · **Awaiting confirmation** · **
 | Festival date | 2026 site: "JANUARY 21, 2026". Repo: "TO BE ANNOUNCED" | Historical (2026) / 2027 Awaiting confirmation | 2026 | Owner supplies 2027 date(s). Never reuse Jan 21. |
 | Festival venue | 2026 site: SCMS School of Technology and Management, Prathap Nagar, Muttom, Kochi. Repo Venue/Contact/Home use it with a "previous edition" note | Historical | 2026 | Owner confirms 2027 venue + areas/stages. |
 | Event lineup | Project owner supplied the confirmed 16-event AROHA 2027 lineup (below) | Confirmed | 2027 | Keep `src/data/events.js` as the source of truth. |
-| Event coordinators, rules, eligibility, team size, registration fees, prizes and links | Not supplied in project context or documentation | Unavailable | 2027 | Omit unavailable fields until official details are supplied. |
+| Event departments, fees, prizes and supplied coordinators | Committee listing and supplied coordinator updates in project context | Confirmed where supplied | 2027 | Show supplied facts only; omit unavailable rules, eligibility, team-size details and registration links. |
 | Schedule | None. `schedule.js` = `[]` | Unavailable | — | Owner supplies after planning. |
 | Sponsors | 2026 nav "Sponsors" links to `#`; no content | Unavailable | — | Owner supplies names, tiers, logos, links, usage permission. |
 | Email `aroha@scmsgroup.org` | 2026 `/` and `/contact` | Historical (appears current-organisation address) | 2026 | Owner confirms still monitored for 2027. |

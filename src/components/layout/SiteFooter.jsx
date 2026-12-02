@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { FOOTER_COLUMNS } from '../../data/navigation.js';
+import { EVENTS } from '../../data/events.js';
 import { SITE } from '../../data/site.js';
 import { CONTACT } from '../../data/contact.js';
-import { EVENTS } from '../../data/events.js';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { Marquee } from '../ui/Marquee.jsx';
 import './SiteFooter.css';
@@ -29,8 +29,8 @@ export function SiteFooter() {
             {SITE.theme} <span aria-hidden="true">·</span> {SITE.tagline}
           </p>
           <p className="site-footer__note">
-            Explore the confirmed AROHA 2027 event lineup. Festival dates and venue will be updated when
-            officially announced.
+            Explore the confirmed AROHA 2027 lineup, with supplied fees, prizes and coordinators. Festival
+            dates and venue will be updated when officially announced.
           </p>
         </div>
 

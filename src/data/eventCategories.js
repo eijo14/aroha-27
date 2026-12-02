@@ -1,4 +1,4 @@
-// The confirmed 2027 events are grouped into the eight existing categories.
+// Eight display categories used to filter the confirmed 2027 event lineup.
 
 export const EVENT_CATEGORIES = [
   { id: 'dance', label: 'Dance', tone: 'orchid', order: 1 },

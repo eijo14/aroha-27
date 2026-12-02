@@ -7,22 +7,24 @@ import { EventFacts } from '../components/events/EventFacts.jsx';
 import NotFoundPage from './NotFound.jsx';
 import './EventDetails.css';
 
+const DESCRIPTION_SUFFIX = 'AROHA 2027, KALEIDOSCOPE.';
+
 export default function EventDetailPage() {
   const { id } = useParams();
   const event = getEvent(id);
-  const category = event ? getCategory(event.categoryId) : null;
 
   useDocumentMeta({
     title: event ? event.title : 'Event not found',
     description: event
-      ? `${event.title} — ${category.label}. AROHA 2027 event details.`
-      : 'This event does not exist. Browse the AROHA 2027 events.',
+      ? `${event.title} — ${getCategory(event.categoryId).label}. ${DESCRIPTION_SUFFIX}`
+      : 'This event is not part of the AROHA 2027 lineup. Browse all events.',
   });
 
   if (!event) {
     return <NotFoundPage />;
   }
 
+  const category = getCategory(event.categoryId);
   const related = getRelatedEvents(event, 3);
 
   return (
@@ -37,13 +39,18 @@ export default function EventDetailPage() {
       <header className={`container event-detail__header tone-${category.tone}`}>
         <Eyebrow>{category.label}</Eyebrow>
         <h1 className="event-detail__title">{event.title}</h1>
-        {event.subtitle ? <p className="event-detail__summary">{event.subtitle}</p> : null}
+        {event.description || event.subtitle ? (
+          <p className="event-detail__summary">{event.description ?? event.subtitle}</p>
+        ) : null}
       </header>
 
       <div className="container event-detail__grid">
         <div className={`event-detail__media tone-${category.tone}`}>
           <span className="event-detail__media-initial" aria-hidden="true">
             {getEventInitials(event.title)}
+          </span>
+          <span className="event-detail__media-caption">
+            {event.organisingDepartment ?? category.label} · AROHA 2027
           </span>
         </div>
 
@@ -64,7 +71,11 @@ export default function EventDetailPage() {
                 <li key={item.id}>
                   <Link to={`/events/${item.id}`} className="related-row">
                     <span className="related-row__title">{item.title}</span>
-                    {item.subtitle ? <span className="related-row__summary">{item.subtitle}</span> : null}
+                    {item.subtitle || item.description || item.fee ? (
+                      <span className="related-row__summary">
+                        {item.subtitle ?? item.description ?? item.fee}
+                      </span>
+                    ) : null}
                     <ArrowRight className="related-row__arrow" size={16} aria-hidden="true" />
                   </Link>
                 </li>

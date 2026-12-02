@@ -1,4 +1,4 @@
-# React + Vite
+#AROHA 2027 COLLEGE FEST WEBSITE 
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

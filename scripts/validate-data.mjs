@@ -68,12 +68,22 @@ for (const event of EVENTS) {
   if (event.title && event.title.length > 40) fail(`events/${event.id}: title over 40 characters`);
   if (!categoryIds.has(event.categoryId)) fail(`events/${event.id}: unknown category "${event.categoryId}"`);
   if (event.summary && event.summary.length > 140) fail(`events/${event.id}: summary over 140 characters`);
+  if (event.prize?.first && event.prize.first <= 0) fail(`events/${event.id}: first prize must be positive`);
+  if (event.prize?.second && (!event.prize.first || event.prize.second <= 0 || event.prize.second > event.prize.first)) {
+    fail(`events/${event.id}: second prize is larger than the first prize`);
+  }
   if (event.image) {
     checkImage(event.image.src, `events/${event.id}`);
     if (!event.image.alt) fail(`events/${event.id}: image without alt text`);
   }
   if (event.teamSize && event.teamSize.min > event.teamSize.max) {
     fail(`events/${event.id}: teamSize min is greater than max`);
+  }
+  for (const group of event.studentCoordinatorGroups ?? []) {
+    if (!group.members?.length) fail(`events/${event.id}: student coordinator group without members`);
+    for (const member of group.members ?? []) {
+      if (!member.name) fail(`events/${event.id}: student coordinator without a name`);
+    }
   }
   if (event.registration?.url && !/^https:\/\//.test(event.registration.url)) {
     fail(`events/${event.id}: registration url must be https`);
