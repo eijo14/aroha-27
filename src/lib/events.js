@@ -7,6 +7,9 @@ export function getCategory(categoryId) {
   return CATEGORY_BY_ID.get(categoryId) ?? { id: categoryId, label: 'AROHA event', tone: 'violet' };
 }
 
+// Event categories are the organising departments in the AROHA'27 lineup.
+export const getDepartment = getCategory;
+
 export function getCategoryTone(categoryId) {
   return getCategory(categoryId).tone;
 }
@@ -31,8 +34,10 @@ export function filterEventsByCategory(categoryId) {
 }
 
 export function getEventInitials(title) {
-  const words = title.split(/\s+/).filter(Boolean);
-  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  // Skip separators such as the en dash in "Gaming – Team Event" so the
+  // monogram reads GI/GT rather than G–.
+  const words = title.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
+  if (words.length <= 1) return (words[0] ?? title).slice(0, 2).toUpperCase();
   return words
     .slice(0, 2)
     .map((word) => word[0])
@@ -42,4 +47,4 @@ export function getEventInitials(title) {
 
 export const EVENT_COUNT = EVENTS.length;
 
-export const HAS_HISTORICAL_EVENTS = EVENTS.some((event) => !event.confirmed);
+export const DEPARTMENT_COUNT = EVENT_CATEGORIES.length;

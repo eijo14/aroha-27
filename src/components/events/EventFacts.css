@@ -1,12 +1,17 @@
 @layer components {
   .event-facts {
     display: grid;
+    gap: var(--space-6);
+  }
+
+  .event-facts__table {
+    display: grid;
     border-top: 1px solid var(--line);
   }
 
   .event-facts__row {
     display: grid;
-    grid-template-columns: 8.5rem minmax(0, 1fr);
+    grid-template-columns: 10rem minmax(0, 1fr);
     gap: var(--space-4);
     padding-block: var(--space-4);
     border-bottom: 1px solid var(--line);
@@ -26,21 +31,74 @@
     line-height: 1.5;
   }
 
-  .event-facts__awaiting {
-    color: var(--orchid);
-    font-size: 0.875rem;
-    font-style: normal;
+  .event-facts__group {
+    display: grid;
+    gap: var(--space-3);
   }
 
-  .event-facts__link {
+  .event-facts__group-title {
+    color: var(--text-3);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .event-facts__subgroup {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .event-facts__subgroup-title {
+    color: var(--tone);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .event-facts__people {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .event-facts__person {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.25rem 0.5rem;
+    padding-block: 0.125rem;
     color: var(--text-1);
-    text-decoration: underline;
-    text-decoration-color: var(--accent);
-    text-underline-offset: 4px;
+    font-size: 0.9375rem;
+    line-height: 1.4;
   }
 
-  .event-facts__link:hover {
-    text-decoration-thickness: 2px;
+  .event-facts__person + .event-facts__person {
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--line);
+  }
+
+  .event-facts__person-detail {
+    color: var(--text-3);
+    font-size: 0.8125rem;
+  }
+
+  .event-facts__register {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding-inline: var(--space-5);
+    border: 1px solid var(--tone);
+    border-radius: var(--radius-pill, 999px);
+    color: var(--text-1);
+    font-size: var(--fs-caption);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .event-facts__register:hover {
+    background: color-mix(in srgb, var(--tone) 16%, transparent);
   }
 
   @media (max-width: 479px) {

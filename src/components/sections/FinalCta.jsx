@@ -19,8 +19,8 @@ export function FinalCta() {
           See you in the kaleidoscope.
         </h2>
         <p className="final-cta__text">
-          The 2027 dates, venue and lineup are announced as they are confirmed. The festival programme is
-          already here to explore.
+          The 2027 lineup is published, with each event's fee, prizes and coordinators. Dates and venue
+          follow as the committee confirms them.
         </p>
         <ButtonLink to="/events" variant="ink">
           Explore events

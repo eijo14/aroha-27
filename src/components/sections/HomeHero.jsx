@@ -1,28 +1,13 @@
 import { SITE } from '../../data/site.js';
-import { EVENT_COUNT } from '../../lib/events.js';
+import { EVENTS } from '../../data/events.js';
+import { DEPARTMENT_COUNT, EVENT_COUNT } from '../../lib/events.js';
 import { Eyebrow } from '../ui/Eyebrow.jsx';
 import { ButtonLink } from '../ui/Button.jsx';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { Marquee } from '../ui/Marquee.jsx';
 import './HomeHero.css';
 
-const TICKER = [
-  'Groove Carnivale',
-  'Obscura',
-  'Phantom Tide',
-  'Mivra',
-  'QR NIVAL',
-  'Imaginate',
-  'Apex Manager',
-  'Mystic Quest',
-  'Pragya Quiz',
-  'Valorant',
-  'Futbal Arte',
-  'Reel Rush',
-  'Enchanted Frames',
-  'Brand Mania',
-  'Soccer Bash',
-];
+const TICKER = EVENTS.map((event) => event.title);
 
 export function HomeHero() {
   return (
@@ -61,16 +46,16 @@ export function HomeHero() {
 
         <dl className="hero__meta">
           <div className="hero__meta-item">
-            <dt>Dates</dt>
-            <dd>To be announced</dd>
+            <dt>Edition</dt>
+            <dd>AROHA 2027</dd>
           </div>
           <div className="hero__meta-item">
             <dt>Lineup</dt>
-            <dd>{EVENT_COUNT} events · 2026 edition</dd>
+            <dd>{EVENT_COUNT} events</dd>
           </div>
           <div className="hero__meta-item">
-            <dt>Venue</dt>
-            <dd>Awaiting confirmation</dd>
+            <dt>Departments</dt>
+            <dd>{DEPARTMENT_COUNT} organising departments</dd>
           </div>
         </dl>
       </div>

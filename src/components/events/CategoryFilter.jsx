@@ -7,7 +7,7 @@ export function CategoryFilter({ active, counts, onChange }) {
   return (
     <div className="category-filter">
       <p className="category-filter__label" id="category-filter-label">
-        Filter by category
+        Filter by department
       </p>
       <div className="category-filter__group" role="group" aria-labelledby="category-filter-label">
         {OPTIONS.map((option) => (

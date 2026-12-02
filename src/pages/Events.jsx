@@ -5,7 +5,6 @@ import { EVENT_COUNT, filterEventsByCategory } from '../lib/events.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
-import { StatusNotice } from '../components/ui/StatusNotice.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Reveal } from '../components/ui/Reveal.jsx';
@@ -24,7 +23,7 @@ const COUNTS = {
 };
 
 const DESCRIPTION =
-  'Fifteen events from the AROHA 2026 edition across eight categories. The 2027 lineup, rules and registration are announced as they are confirmed.';
+  'The sixteen AROHA 2027 events across six organising departments, with registration fees, prize money and coordinators.';
 
 export default function EventsPage() {
   useDocumentMeta({ title: 'Events', description: DESCRIPTION });
@@ -49,10 +48,10 @@ export default function EventsPage() {
       <PageHeader
         eyebrow="The lineup"
         title="Events"
-        intro="Every competition published for the 2026 edition, grouped into eight categories. Rules, team sizes and registration are added as they are confirmed for 2027."
+        intro="The official AROHA 2027 competitions, grouped by the department organising each one. Fees, prize money and coordinators come from the committee listing and supplied arena updates."
         meta={
           <>
-            <Badge tone="violet">2026 edition</Badge>
+            <Badge tone="violet">2027 lineup</Badge>
             <span className="page-header__note">{EVENT_COUNT} events</span>
           </>
         }
@@ -60,11 +59,6 @@ export default function EventsPage() {
 
       <section className="section events-page" aria-label="Events">
         <div className="container">
-          <StatusNotice>
-            These events are from the 2026 edition. The 2027 lineup, rules, eligibility and registration are
-            announced separately — nothing here is presented as a 2027 programme.
-          </StatusNotice>
-
           <CategoryFilter active={active} counts={COUNTS} onChange={setCategory} />
 
           <p className="events-page__count" aria-live="polite">
@@ -85,8 +79,8 @@ export default function EventsPage() {
               title="Nothing in this category yet."
               action={<Button onClick={() => setCategory('all')}>Clear filter</Button>}
             >
-              No published event sits in this category. Clear the filter to see all {EVENT_COUNT} events from
-              the 2026 edition.
+              No event sits in this department. Clear the filter to see all {EVENT_COUNT} events in the
+              2027 lineup.
             </EmptyState>
           )}
         </div>

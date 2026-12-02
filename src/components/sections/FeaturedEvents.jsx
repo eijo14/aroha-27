@@ -19,7 +19,7 @@ export function FeaturedEvents() {
         <SectionHeading
           id="featured-title"
           eyebrow="Programme"
-          title="Six from the 2026 lineup."
+          title="Six from the 2027 lineup."
           aside={<TextLink to="/events">All {EVENT_COUNT} events</TextLink>}
         />
 
@@ -60,8 +60,8 @@ export function FeaturedEvents() {
         </Reveal>
 
         <p className="featured__note">
-          Every event listed is from the 2026 edition and awaits confirmation for 2027. Rules, team sizes
-          and prizes were not published and are shown as awaiting information on each event page.
+          The full 2027 lineup is published with each event's organising department, registration fee,
+          prize money, team limits and coordinators.
         </p>
       </div>
     </section>
