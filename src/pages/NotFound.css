@@ -33,9 +33,12 @@
     margin-bottom: var(--space-2);
   }
 
-  .not-found__mark svg {
+  .not-found__mark .kaleido-emblem {
     width: 100%;
-    height: auto;
+  }
+
+  .not-found__mark .kaleido-emblem__image {
+    width: 100%;
   }
 
   .not-found__code {

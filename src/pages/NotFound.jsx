@@ -13,7 +13,7 @@ export default function NotFoundPage() {
     <section className="not-found" aria-labelledby="not-found-title">
       <div className="container not-found__inner">
         <div className="not-found__mark">
-          <KaleidoMark size={200} animated={false} />
+          <KaleidoMark size={200} />
         </div>
         <p className="not-found__code">Error 404</p>
         <h1 className="not-found__title" id="not-found-title">

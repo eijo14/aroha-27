@@ -1,85 +1,95 @@
 @layer components {
-  .kaleido,
-  .kaleido-glyph {
-    overflow: visible;
-  }
-
-  .kaleido__ring {
-    fill: none;
-    stroke: var(--line-strong);
-    stroke-width: 0.6;
-  }
-
-  .kaleido-wedge {
-    fill: var(--accent);
-    stroke: var(--ink-950);
-    stroke-width: 1.2;
-  }
-
-  .kaleido-wedge--violet {
-    fill: var(--accent);
-  }
-
-  .kaleido-wedge--purple {
-    fill: var(--purple);
-  }
-
-  .kaleido-wedge--periwinkle {
-    fill: var(--periwinkle);
-  }
-
-  .kaleido-wedge--orchid {
-    fill: var(--orchid);
-  }
-
-  .kaleido-wedge--soft {
-    opacity: 0.55;
-  }
-
-  .kaleido-wedge--inner {
-    fill: var(--ink-950);
-    opacity: 0.55;
-  }
-
-  .kaleido__hub {
-    fill: var(--ink-950);
-    stroke: var(--accent);
-    stroke-width: 1.5;
-  }
-
-  .kaleido__core {
-    fill: var(--accent-hi);
-  }
-
-  .kaleido-glyph__ring {
-    fill: var(--ink-950);
-    stroke: var(--line-strong);
-    stroke-width: 1;
-  }
-
-  .kaleido-glyph .kaleido-wedge {
-    opacity: 0.95;
-  }
-
-  .kaleido__star {
-    transform-box: view-box;
+  .kaleido-emblem {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: var(--kaleido-emblem-size);
     transform-origin: center;
+    transition: transform 360ms var(--ease-out-expo);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    .kaleido--animated .kaleido__star {
-      animation: kaleido-turn var(--dur-slow) var(--ease-out-expo) both;
+  .kaleido-emblem__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    opacity: 0.74;
+    filter:
+      brightness(0)
+      saturate(100%)
+      invert(79%)
+      sepia(16%)
+      saturate(1140%)
+      hue-rotate(207deg)
+      brightness(105%)
+      contrast(96%)
+      drop-shadow(0 0 0.8rem rgba(167, 139, 250, 0.3));
+    transition: opacity 240ms var(--ease-out);
+  }
+
+  .kaleido-emblem--glyph .kaleido-emblem__image {
+    filter:
+      brightness(0)
+      saturate(100%)
+      invert(79%)
+      sepia(16%)
+      saturate(1140%)
+      hue-rotate(207deg)
+      brightness(105%)
+      contrast(96%)
+      drop-shadow(0 0 0.35rem rgba(167, 139, 250, 0.28));
+  }
+
+  .kaleido-emblem::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      120deg,
+      transparent 29%,
+      rgba(255, 255, 255, 0.76) 46%,
+      rgba(196, 181, 253, 0.28) 51%,
+      transparent 67%
+    );
+    content: '';
+    opacity: 0.22;
+    pointer-events: none;
+    -webkit-mask-image: url('../../images/monochrome_emblem.svg');
+    mask-image: url('../../images/monochrome_emblem.svg');
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    mix-blend-mode: screen;
+    transition: opacity 240ms var(--ease-out);
+  }
+
+  .kaleido-emblem:hover::after,
+  .kaleido-emblem:focus-within::after {
+    opacity: 0.52;
+  }
+
+  .kaleido-emblem[data-hover-variant='0'] {
+    transform: rotate(-1.1deg) scale(1.025);
+  }
+
+  .kaleido-emblem[data-hover-variant='1'] {
+    transform: rotate(0.9deg) scale(1.02);
+  }
+
+  .kaleido-emblem[data-hover-variant='2'] {
+    transform: rotate(-0.45deg) translateX(1px) scale(1.018);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .kaleido-emblem,
+    .kaleido-emblem__image,
+    .kaleido-emblem::after {
+      transition: none;
     }
 
-    @keyframes kaleido-turn {
-      from {
-        opacity: 0.35;
-        transform: rotate(-22deg) scale(0.9);
-      }
-      to {
-        opacity: 1;
-        transform: rotate(0deg) scale(1);
-      }
+    .kaleido-emblem[data-hover-variant] {
+      transform: none;
     }
   }
 }

@@ -12,11 +12,6 @@ const TICKER = EVENTS.map((event) => event.title);
 export function HomeHero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="aurora" aria-hidden="true">
-        <span className="aurora__orb aurora__orb--a" />
-        <span className="aurora__orb aurora__orb--b" />
-        <span className="aurora__orb aurora__orb--c" />
-      </div>
       <div className="container container--wide hero__inner">
         <div className="hero__copy">  
           <Eyebrow>SSTM Presents</Eyebrow>
@@ -40,7 +35,7 @@ export function HomeHero() {
           </div>
         </div>
 
-        <div className="hero__mark kaleido-spin">
+        <div className="hero__mark">
           <KaleidoMark size={520} />
         </div>
 

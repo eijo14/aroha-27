@@ -65,11 +65,12 @@ export function AppShell() {
     <div className="site">
       <div className="site__shader" aria-hidden="true">
         <DarkVeil
-          color="#4f03ae"
+          color="#7c3aed"
           speed={0.16}
           variation={13}
-          brightness={0.3}
-          glow={0.25}
+          brightness={0.65}
+          sheen={0.45}
+          glow={0.4}
           quality={0.35}
           dpr={1}
           mouseInteraction={false}

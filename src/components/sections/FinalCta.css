@@ -18,7 +18,7 @@
     position: absolute;
     border-radius: 50%;
     filter: blur(70px);
-    animation: aurora-drift 30s var(--ease-in-out) infinite alternate;
+    animation: cta-orb-drift 30s var(--ease-in-out) infinite alternate;
   }
 
   .final-cta__orb--a {
@@ -36,6 +36,12 @@
     height: min(34rem, 76vw);
     background: radial-gradient(circle, rgba(109, 40, 217, 0.35) 0%, rgba(109, 40, 217, 0) 70%);
     animation-direction: alternate-reverse;
+  }
+
+  @keyframes cta-orb-drift {
+    to {
+      transform: translate3d(4%, 6%, 0) scale(1.12);
+    }
   }
 
   .final-cta__inner {

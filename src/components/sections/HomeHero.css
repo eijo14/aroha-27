@@ -112,19 +112,12 @@
     width: clamp(10rem, 46vw, 15rem);
   }
 
-  .hero__mark svg {
+  .hero__mark .kaleido-emblem {
     width: 100%;
-    height: auto;
   }
 
-  .hero__mark::before {
-    content: '';
-    position: absolute;
-    inset: -16%;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(139, 92, 246, 0.45) 0%, rgba(139, 92, 246, 0) 68%);
-    filter: blur(28px);
-    pointer-events: none;
+  .hero__mark .kaleido-emblem__image {
+    width: 100%;
   }
 
   .hero__meta {

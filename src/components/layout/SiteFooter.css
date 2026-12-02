@@ -108,14 +108,6 @@
     text-underline-offset: 4px;
   }
 
-  .site-footer__brand-link .kaleido-glyph {
-    transition: transform var(--dur-slow) var(--ease-out-expo);
-  }
-
-  .site-footer__brand-link:hover .kaleido-glyph {
-    transform: rotate(90deg);
-  }
-
   .site-footer__caption {
     margin-top: var(--space-4);
     max-width: 30ch;

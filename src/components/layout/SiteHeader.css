@@ -62,14 +62,6 @@
     color: var(--text-1);
   }
 
-  .site-header__mark {
-    transition: transform var(--dur-slow) var(--ease-out-expo);
-  }
-
-  .site-header__brand:hover .site-header__mark {
-    transform: rotate(90deg);
-  }
-
   .site-header__nav,
   .site-header__actions {
     display: none;

@@ -63,7 +63,7 @@ Composed tokens (a single gradient may combine the violet family):
 **Colour rules**
 - Violet is the only hue family. No warm accents, no green success colour, no red error colour: state is carried by text plus the violet family (orchid for emphasis, periwinkle for informational).
 - Ink is ≥70% of any viewport. At most one `--paper-surface` section per page (home: AboutPreview).
-- Glow, blur and aurora are background decoration only: `aria-hidden`, `pointer-events:none`, always behind text, orb opacity ≤0.55.
+- The shared shader and any remaining glow/blur are background decoration only: `aria-hidden`, `pointer-events:none`, always behind text.
 - Gradient text is allowed only on display-scale type: hero wordmark, hero year, date-band value, AboutPreview wordmark, footer wordmark. Never on body copy, captions or buttons.
 - `--gradient-spectrum` is the identity mark (header hairline, eyebrow bar, footer wordmark, category stack). Do not use it as a paragraph or card background.
 - Body text ≥4.5:1, large text and UI boundaries ≥3:1. All tokens above pass on every ink step; the slowest is `--periwinkle` at 6.13:1 on `ink-800`.
@@ -125,8 +125,8 @@ Breakpoints actually used: **400** (events grid 2-up), **480** (hero meta 3-up, 
 - Alternate `--ink-950` and `--ink-900`; at most one `--paper-surface` section per page.
 - Each home section keeps a distinct archetype (see PRD §6); no two adjacent sections share one.
 - Image-free by default: where no approved photograph exists, use typographic tiles (event initials + tone), never stock or placeholder photography, and never hotlink Drive.
-- Brand motif: `KaleidoMark` — a 12-petal star (4 tones, alternating full/soft wedges) with a 6-wedge inner ring, or the 4-wedge glyph for small sizes. Spins once per 54s in the hero and header brand; static under reduced motion.
-- Atmospheric layers: `.aurora` orbs, `.grid-veil`, drifting CTA orbs. Background only, clipped by the section's `overflow:hidden`.
+- Brand mark: `KaleidoMark` uses `monochrome_emblem.svg` with a translucent violet glass tint and masked sheen. On hover it gets a small randomized tilt; it does not spin or bob vertically.
+- Atmospheric layers: the shared DarkVeil shader and drifting CTA orbs. Background only, clipped by the section's `overflow:hidden`.
 - Marquee strips carry theme words and category names in the hero and above the footer; duplicated track is `aria-hidden`.
 
 ## 7. Motion tokens
@@ -137,9 +137,9 @@ Breakpoints actually used: **400** (events grid 2-up), **480** (hero meta 3-up, 
 |---|---|
 | Scroll reveal | 820ms opacity + 28px rise, stagger `--reveal-delay` 80ms steps (`reveal--d1`…`d6`), observer threshold 0 with `-10%` bottom margin, disconnects after firing |
 | Page-in | `.site-main > *` 640ms rise, once per route |
-| Aurora | 26s / 32s / 38s alternate drift-translate-scale, blurred orbs |
+| Shader | Slow full-page color-field animation, kept beneath page content |
 | Marquee | 46s linear; `--slow` 64s, `--fast` 32s; translate −50% |
-| Mark spin | 54s linear |
+| Featured preview glow | 22s linear |
 | Flicker | Step-end 900ms, one word under the hero display |
 | Primary button | Gradient position 620ms expo; lift/scale 280ms |
 
@@ -150,7 +150,7 @@ Every animation is disabled under `prefers-reduced-motion: reduce`; `Reveal` ini
 - No amber, coral, mint or any warm accent; no second hue family.
 - No gradient text on headings below display scale, on body copy, or on buttons.
 - No more than one light paper section per page.
-- No unlabelled glow behind body text; no full-bleed text over aurora without an ink backing.
+- No unlabelled glow behind body text; keep the shared shader beneath text with sufficient contrast.
 - No identical bordered card repeated across consecutive sections.
 - No stock or placeholder photography, no Drive hotlinks.
 - No motion without a reduced-motion fallback; no scroll-jacking or parallax on content.
@@ -163,7 +163,7 @@ Fetched text/structure only; no colour, type or spacing values were measured fro
 
 **Observed (verifiable from page structure):** skip link + dismissible announcement strip above nav; nav with two dropdown groups and a link/button pair; single-sentence hero with one CTA over video; duplicated logo strip implying a looping marquee; numbered problem/section headings (“17,000 alerts per week”); duplicated stats strip; five numbered features (`.01`–`.05`); quote wall; three dated articles; partner logo loop; closing CTA over looping video; multi-column footer with a design credit.
 
-**Adopted (structure and motion only):** announcement strip above a full-width sticky nav; one idea and one primary CTA in the hero; marquee strips for proof and rhythm (hero ticker, footer ticker); numbered editorial sequences (attractions `01`–`03`, event rows); oversized display type with gradient fill; slow aurora/glow atmosphere; giant footer wordmark; single closing CTA on a light gradient panel.
+**Adopted (structure and motion only):** announcement strip above a full-width sticky nav; one idea and one primary CTA in the hero; marquee strips for proof and rhythm (hero ticker, footer ticker); numbered editorial sequences (attractions `01`–`03`, event rows); oversized display type with gradient fill; subtle shared shader atmosphere; giant footer wordmark; single closing CTA on a light gradient panel.
 
 **Not adopted:** the red/enterprise tone, copy structure, robot/cloud imagery, logo walls, testimonials, dropdown mega-nav, video backgrounds, any asset or exact layout geometry. Our palette, type, spacing and components are the violet system above.
 
