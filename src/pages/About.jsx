@@ -93,9 +93,8 @@ export default function AboutPage() {
       <section className="section about-status" aria-label="Programme status">
         <div className="container">
           <StatusNotice variant="awaiting">
-            Organiser names, the 2027 dates, venue and programme details are published once the committee
-            confirms them. This page describes the festival's identity only — no dates, results or figures are
-            claimed here.
+            The 2027 dates and venue are published once the committee confirms them. Event fees, prizes and
+            coordinators are already listed on each event page.
           </StatusNotice>
         </div>
       </section>
