@@ -167,20 +167,6 @@
     }
   }
 
-  /* Faint blueprint grid, masked so it fades at the edges. */
-  .grid-veil {
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(to right, var(--line) 0 1px, transparent 1px),
-      linear-gradient(to bottom, var(--line) 0 1px, transparent 1px);
-    background-size: clamp(3.5rem, 6vw, 5.5rem) clamp(3.5rem, 6vw, 5.5rem);
-    -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 0%, transparent 78%);
-    mask-image: radial-gradient(ellipse 85% 70% at 50% 20%, #000 0%, transparent 78%);
-    opacity: 0.65;
-    pointer-events: none;
-  }
-
   /* Letter flicker for a single word, once, on load. */
   .flicker-in {
     animation: flicker-in 900ms step-end var(--flicker-delay, 220ms) both;

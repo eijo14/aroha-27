@@ -1,7 +1,7 @@
 @layer components {
   .site-footer {
     border-top: 1px solid var(--line);
-    background: var(--ink-950);
+    background: rgba(8, 6, 15, 0.84);
   }
 
   .site-footer__top {

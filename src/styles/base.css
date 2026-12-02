@@ -4,7 +4,7 @@
   *::after {
     box-sizing: border-box;
   }
-
+  
   html {
     min-width: 320px;
     background: var(--ink-950);

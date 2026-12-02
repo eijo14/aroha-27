@@ -4,6 +4,7 @@ import { AnnouncementStrip } from './AnnouncementStrip.jsx';
 import { SiteHeader } from './SiteHeader.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 import { ErrorBoundary } from './ErrorBoundary.jsx';
+import DarkVeil from '../sections/DarkVeil.jsx';
 import './AppShell.css';
 
 function RouteEffects() {
@@ -62,6 +63,18 @@ function RouteLoading() {
 export function AppShell() {
   return (
     <div className="site">
+      <div className="site__shader" aria-hidden="true">
+        <DarkVeil
+          color="#4f03ae"
+          speed={0.16}
+          variation={13}
+          brightness={0.3}
+          glow={0.25}
+          quality={0.35}
+          dpr={1}
+          mouseInteraction={false}
+        />
+      </div>
       <a className="skip-link" href="#main">
         Skip to main content
       </a>

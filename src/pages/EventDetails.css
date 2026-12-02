@@ -1,6 +1,6 @@
 @layer components {
   .event-detail {
-    background: var(--ink-950);
+    background: transparent;
   }
 
   .event-detail__back {

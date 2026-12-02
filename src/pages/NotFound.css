@@ -6,7 +6,7 @@
     place-items: center;
     min-height: min(78svh, 760px);
     padding-block: clamp(4rem, 3rem + 6vw, 8rem);
-    background: var(--ink-950);
+    background: transparent;
   }
 
   .not-found::before {

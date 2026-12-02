@@ -13,12 +13,12 @@
   .section {
     position: relative;
     padding-block: var(--section-space);
-    background: var(--ink-950);
+    background: transparent;
     color: var(--text-1);
   }
 
   .section--ink-900 {
-    background: var(--ink-900);
+    background: rgba(15, 11, 28, 0.72);
   }
 
   .section--paper {

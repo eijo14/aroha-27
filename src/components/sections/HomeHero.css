@@ -3,7 +3,7 @@
     position: relative;
     overflow: hidden;
     border-bottom: 1px solid var(--line);
-    background: var(--ink-950);
+    background: transparent;
   }
 
   .hero__inner {

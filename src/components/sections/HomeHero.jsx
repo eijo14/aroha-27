@@ -32,8 +32,6 @@ export function HomeHero() {
         <span className="aurora__orb aurora__orb--b" />
         <span className="aurora__orb aurora__orb--c" />
       </div>
-      <div className="grid-veil" aria-hidden="true" />
-
       <div className="container container--wide hero__inner">
         <div className="hero__copy">  
           <Eyebrow>SSTM Presents</Eyebrow>
