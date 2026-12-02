@@ -20,11 +20,6 @@ export const SITE = {
     confirmed: false,
     label: 'To be announced',
   },
-  previousEdition: {
-    year: '2026',
-    dateISO: '2026-01-21',
-    dateLabel: '21 January 2026',
-  },
 };
 
 export const AWAITING = 'Awaiting official information';

@@ -7,10 +7,10 @@ Priority: **B** = blocks build of a component, **C** = needed before launch, **N
 |---|---|---|---|
 | Q1 | AROHA 2027 date(s)? | B | `DateAnnouncement`, `/schedule`, SEO, countdown |
 | Q2 | 2027 venue, stages/areas, address, map pin? | B | `/venue`, footer, schema |
-| Q3 | Final event lineup, categories, per-event rules/eligibility/team size/prizes/contacts? | B | `/events`, `/events/:id` |
-| Q4 | Registration method (external form, offline, none)? Links? | C | Event CTA |
+| Q3 | Per-event rules, eligibility, team size, coordinators and prize money? | B | `/events/:id` |
+| Q4 | Registration fees, method (external form/offline/none) and links for each event? | C | Event details |
 | Q5 | Is the Drive brochure the 2027 brochure? | C | Hero CTA |
-| Q6 | Which 2026 images may be reused (logo, 15 event images, gallery photos)? Credits? | B | Events, Gallery, OG image |
+| Q6 | Which historical logo and gallery images may be reused? Are approved event images available for the 2027 lineup? Credits? | B | Gallery, OG image |
 | Q7 | 2027 logo files and brand marks? | B | Navbar, favicon, OG |
 | Q8 | Sponsor list, tiers, logos, usage permission? Is a sponsorship enquiry email available? | C | `/sponsors` |
 | Q9 | Contact email/phone/Instagram/Discord: still valid for 2027? Instagram handle? | C | Contact, footer |

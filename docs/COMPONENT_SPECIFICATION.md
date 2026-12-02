@@ -41,8 +41,8 @@ Process (mandatory): Research → Design proposal → Approval → Implement →
 ### Inner pages
 | Component | Parts | Notes |
 |---|---|---|
-| `EventsPage` | `PageHeader`, `StatusNotice`, `CategoryFilter` (only if ≥12 events), `EventTile` grid, empty state | |
-| `EventDetailPage` | `PageHeader`, `ResponsiveImage`, `EventFacts` (definition list: Category, Eligibility, Team size, Registration, Prizes, Contact — each "Awaiting official information" until set), `RelatedEvents` (same category, max 3), back link | |
+| `EventsPage` | `PageHeader`, `CategoryFilter`, filtered `EventCarousel`, dynamic count, empty state | Confirmed 2027 lineup only |
+| `EventDetailPage` | Event heading, optional supplied event facts, `RelatedEvents` (same category, max 3), back link | Omit unavailable fields |
 | `SchedulePage` | `PageHeader`, `ScheduleDay` list (grouped by date; time, event, venue), empty state | no data → empty state |
 | `GalleryPage` | `PageHeader`, `StatusNotice`, `GalleryGrid`, `Lightbox` | |
 | `AboutPage` | `PageHeader`, narrative sections, concept explainer | uses approved copy |
@@ -51,7 +51,7 @@ Process (mandatory): Research → Design proposal → Approval → Implement →
 | `ContactPage` | `PageHeader`, `ContactList` (email, phone, socials), organiser block | no form |
 
 ### Data-driven
-`EventTile`, `EventFacts`, `ScheduleDay`, `GalleryGrid`, `SponsorTier`, `ContactList`, `FeaturedEvents`, `AttractionsStrip` read from `src/data/*` only; no copy inline.
+`EventTile`, `EventFacts`, `EventCarousel`, `ScheduleDay`, `GalleryGrid`, `SponsorTier`, `ContactList`, `FeaturedEvents`, `AttractionsStrip` read from `src/data/*` only; event artwork is generated from event initials and category palette.
 
 ## 2. Per-component spec template (required at proposal stage)
 Responsibilities · props · data · visual states · desktop/mobile layout · interactions · a11y · acceptance criteria (testable, from TESTING_AND_ACCEPTANCE) · mock/screenshot at 1440 and 390.
@@ -61,8 +61,9 @@ Responsibilities · props · data · visual states · desktop/mobile layout · i
 **SiteHeader** — Desktop: brand left, 7 links, CTA right, 72px. Mobile: brand + 48×48 toggle; menu is a full-screen dialog-like panel (`aria-modal` not used; implemented as disclosure with focus management: focus moves to first link on open, returns to toggle on close, Esc closes, body scroll locked). Scrolled state adds bottom border only.
 **ResponsiveImage** — Always sets `width`/`height` or ratio to prevent CLS; `loading="lazy"` except hero; `decoding="async"`; on error shows typographic tile with event initial and `alt` retained; no broken-image icon.
 **Lightbox** — Native `<dialog>` modal; opens from gallery button; ←/→ navigate, Esc closes, focus returns to trigger; caption + credit; image preloads neighbours; swipe on touch; wraps `prefers-reduced-motion` (no transitions).
-**EventFacts** — `<dl>`; each missing value renders `Awaiting official information` with `StatusNotice` tone, never hidden.
+**EventFacts** — `<dl>`; render only available category, coordinator, eligibility, team size, registration fee/link, and prize money fields.
 **CategoryFilter** — Button group (`aria-pressed`), "All" default, updates list without route change; URL `?category=` for shareability; empty-result state with "Clear filter".
+**EventCarousel** — Circular WebGL carousel for the currently filtered events; card artwork uses the KALEIDOSCOPE palette and event initials, never stock photos. Mouse drag on desktop, swipe/drag on touch, arrow-key navigation, and event activation navigate to `/events/:id`; show grab/grabbing cursors for mouse input and preserve vertical page scrolling. Show each event only once for filters with five or fewer results. A horizontal image-card fallback is shown when WebGL2 is unavailable.
 
 ## 4. Existing-code issues to resolve per component
 Duplicate `<main>` (all pages) → AppShell; undefined CSS vars; 2 "empty-state" patterns; `.hero` prism art and `.gradient-word` (palette violation); dead CSS (`.intro-section`, `.pillar-*`, `.home-cta`, `.cta-orbit`, `.pass-*` if pass removed); `Navbar.css`/`Footer.css` minified on one line; unused `hero.png`, `react.svg`, `vite.svg`; `<link rel="preload" as="font" />` with no href.

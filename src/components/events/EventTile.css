@@ -45,17 +45,6 @@
     }
   }
 
-  .event-tile__edition {
-    position: absolute;
-    top: 0.625rem;
-    right: 0.75rem;
-    z-index: 1;
-    color: var(--text-3);
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-  }
-
   .event-tile__body {
     display: grid;
     gap: 0.25rem;
@@ -89,6 +78,11 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 5px;
     transition: text-decoration-color var(--dur-base) var(--ease-out);
+  }
+
+  .event-tile__subtitle {
+    color: var(--text-3);
+    font-size: var(--fs-caption);
   }
 
   .event-tile:hover .event-tile__title,

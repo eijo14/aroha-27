@@ -91,21 +91,10 @@
     }
   }
 
-  .event-detail__media-caption {
-    max-width: 30ch;
-    color: var(--text-3);
-    font-size: 0.75rem;
-    line-height: 1.5;
-  }
-
   .event-detail__panel-title {
     margin-bottom: var(--space-4);
     font-size: var(--fs-h3);
     font-weight: 500;
-  }
-
-  .event-detail__notice {
-    margin-top: var(--space-5);
   }
 
   .event-detail__related-title {

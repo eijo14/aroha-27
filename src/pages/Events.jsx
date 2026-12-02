@@ -4,13 +4,10 @@ import { EVENTS } from '../data/events.js';
 import { EVENT_COUNT, filterEventsByCategory } from '../lib/events.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
-import { Badge } from '../components/ui/Badge.jsx';
-import { StatusNotice } from '../components/ui/StatusNotice.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { Button } from '../components/ui/Button.jsx';
-import { Reveal } from '../components/ui/Reveal.jsx';
 import { CategoryFilter } from '../components/events/CategoryFilter.jsx';
-import { EventTile } from '../components/events/EventTile.jsx';
+import { EventCarousel } from '../components/events/EventCarousel.jsx';
 import './Events.css';
 
 const COUNTS = {
@@ -24,7 +21,7 @@ const COUNTS = {
 };
 
 const DESCRIPTION =
-  'Fifteen events from the AROHA 2026 edition across eight categories. The 2027 lineup, rules and registration are announced as they are confirmed.';
+  'Every competition at AROHA 2027, across eight categories. Explore the events, coordinators, registration fees and prize money.';
 
 export default function EventsPage() {
   useDocumentMeta({ title: 'Events', description: DESCRIPTION });
@@ -47,24 +44,14 @@ export default function EventsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="The lineup"
+        eyebrow="THE LINEUP"
         title="Events"
-        intro="Every competition published for the 2026 edition, grouped into eight categories. Rules, team sizes and registration are added as they are confirmed for 2027."
-        meta={
-          <>
-            <Badge tone="violet">2026 edition</Badge>
-            <span className="page-header__note">{EVENT_COUNT} events</span>
-          </>
-        }
+        intro={DESCRIPTION}
+        meta={<span className="page-header__note">{EVENT_COUNT} events</span>}
       />
 
       <section className="section events-page" aria-label="Events">
         <div className="container">
-          <StatusNotice>
-            These events are from the 2026 edition. The 2027 lineup, rules, eligibility and registration are
-            announced separately — nothing here is presented as a 2027 programme.
-          </StatusNotice>
-
           <CategoryFilter active={active} counts={COUNTS} onChange={setCategory} />
 
           <p className="events-page__count" aria-live="polite">
@@ -72,21 +59,21 @@ export default function EventsPage() {
           </p>
 
           {events.length > 0 ? (
-            <Reveal as="ul" className="events-page__grid" delay={1}>
-              {events.map((event) => (
-                <li key={event.id}>
-                  <EventTile event={event} />
-                </li>
-              ))}
-            </Reveal>
+            <>
+              <p className="events-page__hint">
+                Swipe or drag through the lineup. Select an event to view its details.
+              </p>
+              <div className="events-page__stage">
+                <EventCarousel events={events} />
+              </div>
+            </>
           ) : (
             <EmptyState
               eyebrow="No match"
-              title="Nothing in this category yet."
+              title="No events in this category."
               action={<Button onClick={() => setCategory('all')}>Clear filter</Button>}
             >
-              No published event sits in this category. Clear the filter to see all {EVENT_COUNT} events from
-              the 2026 edition.
+              Clear the filter to see all {EVENT_COUNT} events in the AROHA 2027 lineup.
             </EmptyState>
           )}
         </div>

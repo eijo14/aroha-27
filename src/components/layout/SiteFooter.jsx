@@ -3,27 +3,12 @@ import { ArrowUpRight } from 'lucide-react';
 import { FOOTER_COLUMNS } from '../../data/navigation.js';
 import { SITE } from '../../data/site.js';
 import { CONTACT } from '../../data/contact.js';
+import { EVENTS } from '../../data/events.js';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { Marquee } from '../ui/Marquee.jsx';
 import './SiteFooter.css';
 
-const FOOTER_TICKER = [
-  'Groove Carnivale',
-  'Obscura',
-  'Phantom Tide',
-  'Mivra',
-  'QR NIVAL',
-  'Imaginate',
-  'Apex Manager',
-  'Mystic Quest',
-  'Pragya Quiz',
-  'Valorant',
-  'Futbal Arte',
-  'Reel Rush',
-  'Enchanted Frames',
-  'Brand Mania',
-  'Soccer Bash',
-];
+const FOOTER_TICKER = EVENTS.map((event) => event.title);
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -44,8 +29,8 @@ export function SiteFooter() {
             {SITE.theme} <span aria-hidden="true">·</span> {SITE.tagline}
           </p>
           <p className="site-footer__note">
-            A college cultural festival. Dates, venue and lineup are published as they are officially
-            confirmed.
+            Explore the confirmed AROHA 2027 event lineup. Festival dates and venue will be updated when
+            officially announced.
           </p>
         </div>
 
@@ -92,7 +77,7 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <p className="site-footer__caption">Channels from the previous edition; awaiting confirmation for 2027.</p>
+          <p className="site-footer__caption">Contact channels are awaiting confirmation for 2027.</p>
         </div>
       </div>
 
@@ -101,7 +86,7 @@ export function SiteFooter() {
       </div>
 
       <div className="container container--wide site-footer__bottom">
-        <p>© {year} AROHA. Previous-edition content is labelled throughout.</p>
+        <p>© {year} AROHA.</p>
         <p className="site-footer__sig">KALEIDOSCOPE — every shade of you</p>
       </div>
     </footer>

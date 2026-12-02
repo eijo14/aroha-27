@@ -9,9 +9,8 @@ Status labels: **Verified** · **Historical** · **Awaiting confirmation** · **
 |---|---|---|---|---|
 | Festival date | 2026 site: "JANUARY 21, 2026". Repo: "TO BE ANNOUNCED" | Historical (2026) / 2027 Awaiting confirmation | 2026 | Owner supplies 2027 date(s). Never reuse Jan 21. |
 | Festival venue | 2026 site: SCMS School of Technology and Management, Prathap Nagar, Muttom, Kochi. Repo Venue/Contact/Home use it with a "previous edition" note | Historical | 2026 | Owner confirms 2027 venue + areas/stages. |
-| Event lineup | 2026 `/events`: 15 events (below). Repo `events.js` = same 15 | Historical | 2026 | Owner confirms 2027 lineup, additions, removals. |
-| Event rules / eligibility / team size / prizes / contacts | None on 2026 site (cards say "View Details" only; detail page not captured) | Unavailable | — | Owner supplies per event. Show "Awaiting official information". |
-| Registration links | None found | Unavailable | — | Owner supplies link(s) or states none. |
+| Event lineup | Project owner supplied the confirmed 16-event AROHA 2027 lineup (below) | Confirmed | 2027 | Keep `src/data/events.js` as the source of truth. |
+| Event coordinators, rules, eligibility, team size, registration fees, prizes and links | Not supplied in project context or documentation | Unavailable | 2027 | Omit unavailable fields until official details are supplied. |
 | Schedule | None. `schedule.js` = `[]` | Unavailable | — | Owner supplies after planning. |
 | Sponsors | 2026 nav "Sponsors" links to `#`; no content | Unavailable | — | Owner supplies names, tiers, logos, links, usage permission. |
 | Email `aroha@scmsgroup.org` | 2026 `/` and `/contact` | Historical (appears current-organisation address) | 2026 | Owner confirms still monitored for 2027. |
@@ -21,7 +20,7 @@ Status labels: **Verified** · **Historical** · **Awaiting confirmation** · **
 | Brochure | Drive link `…/file/d/1j2VPlR7Fvd2dPiph8XWNa4-BMPfuu10U/view` on 2026 hero; repo Home links it | Historical (labelled "View Brochure" on a 2026 page) | 2026 (presumed) | Owner confirms whether this is the 2027 brochure. Not verified: file content was not opened. |
 | Gallery images | 2026 `/gallery`: heading only, no images in fetched HTML (likely JS-loaded). Repo has 1 Drive thumbnail (id `1QIRddk0…`) which the 2026 site uses as its logo/header image on `/events` and `/gallery` | Historical / Unverified | 2026 | Owner supplies approved photos, credits, permission. The one existing image is probably a logo, not a photo — confirm. |
 | Logo | Drive thumbnail id `1wfu_GkSh…` on 2026 home | Historical | 2026 | Owner supplies 2027 logo files (SVG/PNG). |
-| Event images | 15 Drive thumbnails on 2026 `/events` (not in repo) | Historical | 2026 | Owner confirms reuse; copy into repo or replace. Do not hotlink Drive. |
+| Event images | Images appeared on the previous `/events` site but are not stored in the repo | Historical | 2026 | Do not reuse for the 2027 lineup without approval. Do not hotlink Drive. |
 | Theme "KALEIDOSCOPE — every shade of you" | Repo Home/About. Not on 2026 site | Awaiting confirmation (source = project owner brief) | 2027 | Owner confirms tagline wording. |
 | "The Grand Carnival at SCMS" framing, Carnival Pass | 2026 site title/hero | Historical | 2026 | Owner decides whether 2027 keeps carnival framing alongside KALEIDOSCOPE. |
 | Attractions: Neon Midway, Under the Big Top, Food Court | 2026 home | Historical | 2026 | Owner confirms which exist in 2027. |
@@ -31,27 +30,28 @@ Status labels: **Verified** · **Historical** · **Awaiting confirmation** · **
 | Organising team / faculty names | None | Unavailable | — | Owner supplies if wanted. |
 | College affiliation text | Profile context only (SCMS School of Technology and Management) | Awaiting confirmation | — | Owner confirms official name for footer/about. |
 
-## 2. Previous-edition event list (15) — Historical, 2026
+## 2. Confirmed AROHA 2027 event list (16)
 
-| id (repo) | Title | Category (repo-assigned) | 2026 description |
+| id | Official title | Display category |
 |---|---|---|---|
-| groove-carnivale | Groove Carnivale | Dance | High-energy group dance competition. |
-| obscura | Obscura | Fashion & Theme Walk | Theme walk blending fashion & mystery. |
-| phantom-tide | Phantom Tide | Music | The ultimate battle of the bands. |
-| mivra | Mivra | Performance | Silent storytelling through expressions. |
-| qr-nival | QR NIVAL | Technology | Strategic tech-based challenge. |
-| imaginate | Imaginate | AI & Creativity | AI image & video prompting competition. |
-| apex-manager | Apex Manager | Management | Testing leadership and corporate grit. |
-| mystic-quest | Mystic Quest | Adventure | Clue-based adventure treasure hunt. |
-| pragya-quiz | Pragya Quiz | Quiz | Knowledge & current affairs quiz. |
-| valorant | Valorant | Gaming | PC FPS competitive gaming. |
-| futbal-arte | Futbal Arte | Sports | High-paced 3's football tournament. |
-| reel-rush | Reel Rush | Digital Media | Short-form video & Instagram reel creation. |
-| enchanted-frames | Enchanted Frames | Photography | Creative photography contest. |
-| brand-mania | Brand Mania | Marketing | Brand awareness and marketing challenge. |
-| soccer-bash | Soccer Bash | Gaming | PES Football Tournament on Console/PC. |
+| group-dance | Group Dance | Dance |
+| band | Band | Music |
+| theme-walk | Theme Walk | Performance & Fashion |
+| 3s-football | 3's Football | Gaming & Sports |
+| tech-hunt | Tech Hunt | Technology & AI |
+| gaming-individual-event | Gaming – Individual Event | Gaming & Sports |
+| gaming-team-event | Gaming – Team Event (Soccer Bash/PES) | Gaming & Sports |
+| imaginate | Imaginate | Technology & AI |
+| reel-rush | Reel Rush | Digital Media & Photography |
+| best-manager | Best Manager | Management & Marketing |
+| marketing-game | Marketing Game | Management & Marketing |
+| quiz | Quiz | Quiz & Adventure |
+| mime | Mime | Performance & Fashion |
+| photography | Photography | Digital Media & Photography |
+| treasure-hunt | Treasure Hunt | Quiz & Adventure |
+| observation-accuracy | Observation Accuracy | Quiz & Adventure |
 
-Note: categories are repo-assigned; the 2026 site shows only image alt text (Dance, Fashion, Band, Mime, Tech, AI, Manager, Hunt, Quiz, Gaming, Football, Reels, Photography, Marketing, PES). Category taxonomy is a proposal (see INFORMATION_ARCHITECTURE).
+Category assignments use the existing eight-category site taxonomy and are chosen to fit each event; they are not additional event facts. Gaming – Team Event is the Soccer Bash/PES event and remains separate from 3's Football.
 
 ## 3. Repo copy that is not sourced from the 2026 site
 
@@ -63,7 +63,7 @@ Note: categories are repo-assigned; the 2026 site shows only image alt text (Dan
 | "KOCHI · INDIA", "SCMS CAMPUS" on pass | Home | Historical venue stated without "previous edition" label in the pass graphic. |
 
 ## 4. Not accessible / not verified
-- 2026 event detail pages (the "View Details" target) were not retrievable from the fetched HTML.
+- Previous-site event detail pages (the "View Details" target) were not retrievable; no per-event facts were migrated.
 - Gallery contents on the 2026 site (likely client-rendered).
 - Drive-hosted assets were not downloaded; reuse rights unknown.
 - ULTRA RED: only text/structure fetched; no rendering, computed styles or motion observed (see DESIGN_SYSTEM §9).

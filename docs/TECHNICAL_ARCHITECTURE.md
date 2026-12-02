@@ -34,29 +34,27 @@ Moves happen per component task, not in one refactor.
 Keep `BrowserRouter` (data router not required). Routes lazy-loaded via `React.lazy` for non-home pages (justified: JS 290 kB baseline). `AppShell` wraps `<Outlet/>`. `ScrollAndFocus` effect: on pathname change scroll to top (unless hash), focus the page `<h1>` (`tabIndex=-1`), set `document.title` via `useDocumentMeta`. Unknown `:id` → render `NotFoundPage`.
 
 ## 5. Data architecture
-Plain ES modules exporting arrays/objects; each record has `confirmed` and `edition` (see §6). Components never contain festival copy except UI chrome. Helper `isConfirmed(record)` drives badges. Validation: a Node script `scripts/validate-data.mjs` (no deps) run in CI/pre-build checks required fields, unique ids, existing image files, valid category ids.
+Plain ES modules export arrays/objects. Historical collections may retain `confirmed` and `edition`; the event collection contains only the confirmed AROHA 2027 lineup. Components never contain event facts absent from data. Validation: `scripts/validate-data.mjs` checks event count, unique ids, valid category ids, existing image files and related constraints.
 
 ## 6. Data models
 **Event** (`events.js`)
 | Field | Type | Req | Example | Validation | Source | Confirmed |
 |---|---|---|---|---|---|---|
-| id | string | Y | `phantom-tide` | kebab-case, unique | 2026 site | Historical |
-| title | string | Y | `Phantom Tide` | ≤ 40 chars | 2026 site | Historical |
-| categoryId | string | Y | `music` | exists in categories | repo | Proposal |
-| summary | string | Y | `The ultimate battle of the bands.` | ≤ 140 | 2026 site | Historical |
-| description | string | N | — | ≤ 800 | — | Unavailable |
-| image | `{src, alt, credit?}` | N | `/images/events/phantom-tide.webp` | file exists | 2026 (Drive) | Needs rights |
-| rules | string[] | N | — | — | — | Unavailable |
-| eligibility | string | N | — | — | — | Unavailable |
-| teamSize | `{min,max}` | N | — | min ≤ max | — | Unavailable |
-| prizes | string | N | — | — | — | Unavailable |
-| registration | `{url?, note?}` | N | — | https URL | — | Unavailable |
-| contacts | `{name,phone?,email?}[]` | N | — | — | — | Unavailable |
-| featured | boolean | N | true | ≤ 6 true | owner | — |
-| edition | `"2026"\|"2027"` | Y | `2026` | — | — | — |
-| confirmed | boolean | Y | false | true only with owner sign-off | — | — |
+| id | string | Y | `group-dance` | kebab-case, unique | 2027 event title | Confirmed |
+| title | string | Y | `Group Dance` | ≤ 40 chars | Project owner | Confirmed |
+| categoryId | string | Y | `dance` | exists in categories | repo mapping | Assigned |
+| subtitle | string | N | `Soccer Bash/PES` | — | Project owner | Confirmed |
+| summary | string | N | — | ≤ 140 if set | — | Unavailable |
+| image | `{src, alt, credit?}` | N | — | file exists | — | Unavailable |
+| coordinators | string[] | N | — | — | — | Not supplied |
+| eligibility | string | N | — | — | — | Not supplied |
+| teamSize | `{min,max}` | N | — | min ≤ max | — | Not supplied |
+| registrationFee | string | N | — | — | — | Not supplied |
+| prizeMoney | string | N | — | — | — | Not supplied |
+| registration | `{url?, note?}` | N | — | https URL | — | Not supplied |
+| featured | boolean | N | true | ≤ 6 true | repo | — |
 
-**EventCategory**: `id` (kebab), `label`, `tone` (`amber\|violet\|mint\|coral`), `order`. Proposed 8: Dance, Music, Performance & Fashion, Technology & AI, Management & Marketing, Quiz & Adventure, Gaming & Sports, Digital Media & Photography (proposal; owner confirms).
+**EventCategory**: `id` (kebab), `label`, `tone` (`amber\|violet\|mint\|coral`), `order`. Eight existing display categories group the confirmed 2027 event titles; categories are presentation groupings, not additional official event facts.
 **ScheduleEntry**: `id`, `eventId` (ref), `date` (ISO `YYYY-MM-DD`), `start` (`HH:mm`), `end?`, `venueId`, `stage?`, `confirmed`. Required: all except `end`, `stage`. Currently `[]`.
 **GalleryImage**: `id`, `src`, `alt` (required), `caption?`, `credit?`, `edition`, `width`, `height`. Required: id, src, alt, edition, width, height.
 **Sponsor**: `id`, `name`, `tier`, `logo{src,alt}`, `url?` (https), `confirmed`. Currently none.

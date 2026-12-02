@@ -1,5 +1,4 @@
-// Proposed taxonomy (owner confirms in Q3). Tones map to design-system accents.
-// Eight categories cover the 15 previous-edition events.
+// The confirmed 2027 events are grouped into the eight existing categories.
 
 export const EVENT_CATEGORIES = [
   { id: 'dance', label: 'Dance', tone: 'orchid', order: 1 },

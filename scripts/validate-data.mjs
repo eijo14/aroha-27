@@ -61,15 +61,13 @@ const categoryIds = new Set(EVENT_CATEGORIES.map((category) => category.id));
 // Events
 uniqueIds(EVENTS, 'events');
 if (EVENTS.length === 0) fail('events: list is empty');
+if (EVENTS.length !== 16) fail(`events: expected 16 confirmed 2027 events, found ${EVENTS.length}`);
 if (EVENTS.filter((event) => event.featured).length > 6) fail('events: more than 6 featured events');
 for (const event of EVENTS) {
   if (!event.title) fail(`events/${event.id}: missing title`);
   if (event.title && event.title.length > 40) fail(`events/${event.id}: title over 40 characters`);
   if (!categoryIds.has(event.categoryId)) fail(`events/${event.id}: unknown category "${event.categoryId}"`);
-  if (!event.summary) fail(`events/${event.id}: missing summary`);
   if (event.summary && event.summary.length > 140) fail(`events/${event.id}: summary over 140 characters`);
-  if (!['2026', '2027'].includes(event.edition)) fail(`events/${event.id}: edition must be 2026 or 2027`);
-  if (typeof event.confirmed !== 'boolean') fail(`events/${event.id}: confirmed must be a boolean`);
   if (event.image) {
     checkImage(event.image.src, `events/${event.id}`);
     if (!event.image.alt) fail(`events/${event.id}: image without alt text`);

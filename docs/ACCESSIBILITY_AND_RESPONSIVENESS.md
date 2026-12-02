@@ -10,7 +10,7 @@
 | Contrast | Text ≥ 4.5:1 (≥3:1 for ≥24px/19px bold); UI components/borders ≥ 3:1; tokens in DESIGN_SYSTEM §2 | computed + axe |
 | Targets | Interactive ≥ 44×44 CSS px (target 48); WCAG 2.2 SC 2.5.8 minimum 24px | manual/devtools |
 | Images | Meaningful `alt` from data; decorative `alt=""`; no text baked into images unless duplicated in alt | data validator |
-| Links | Distinguishable not by colour alone; external links announced "opens in new tab"; link text meaningful ("View Phantom Tide", not "More") | manual |
+| Links | Distinguishable not by colour alone; external links announced "opens in new tab"; link text meaningful ("View Group Dance", not "More") | manual |
 | Motion | Reduced-motion honoured; no flashing > 3/s; no auto-playing media | manual |
 | Forms | (future) visible labels, `aria-describedby` errors, no placeholder-only labels, autocomplete tokens | n/a v1 |
 | Dialogs | Native `<dialog>`, labelled, Esc closes, focus restored | manual |
@@ -42,8 +42,9 @@ Mobile-first. Breakpoints (min-width): 480, 768, 1024, 1280, 1680.
 | `FeaturedEvents` | list rows, no preview | list + static image | list + hover preview |
 | `AboutPreview` | stacked | 2 cols | 2 cols |
 | `GalleryPreview` | 2-col grid | 3-col | asymmetric mosaic |
-| `EventsPage` grid | 1 col (2 at ≥480) | 3 col | 4 col |
+| `EventsPage` carousel | 22rem+ stage; swipe horizontally while page scrolls vertically | responsive circular track | larger curved track |
 | `EventDetailPage` | image → title → facts → related | 2 cols | 7/5 split, facts sticky |
+| `EventCarousel` | swipe + mouse drag, keyboard-accessible event controls, no page-level horizontal overflow | responsive canvas | responsive canvas |
 | `SchedulePage` | day accordion-less stacked list; time above title | row layout | row layout, time column |
 | `GalleryGrid` | 2 col | 3 col | 4 col mixed ratios |
 | `SponsorsPage` | 2-up logos | 3-up | 4-up per tier |

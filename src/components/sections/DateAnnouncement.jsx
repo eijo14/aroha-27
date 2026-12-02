@@ -1,11 +1,10 @@
 import { SITE } from '../../data/site.js';
-import { Badge } from '../ui/Badge.jsx';
 import { Eyebrow } from '../ui/Eyebrow.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
 import './DateAnnouncement.css';
 
 export function DateAnnouncement() {
-  const { dates, previousEdition } = SITE;
+  const { dates } = SITE;
 
   return (
     <section className="section section--ink-900 date-band" aria-labelledby="date-title">
@@ -21,12 +20,6 @@ export function DateAnnouncement() {
           <p className="date-band__copy">
             The 2027 dates have not been confirmed. When the organisers announce them, they will appear
             here first. No countdown runs until then.
-          </p>
-          <p className="date-band__history">
-            <Badge tone="violet">Previous edition</Badge>
-            <span>
-              AROHA {previousEdition.year} took place on {previousEdition.dateLabel}.
-            </span>
           </p>
         </Reveal>
       </div>

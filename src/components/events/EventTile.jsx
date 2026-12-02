@@ -24,13 +24,11 @@ export function EventTile({ event }) {
             {getEventInitials(event.title)}
           </span>
         )}
-        <span className="event-tile__edition" aria-hidden="true">
-          {event.edition}
-        </span>
       </span>
       <span className="event-tile__body">
         <span className="event-tile__category">{category.label}</span>
         <span className="event-tile__title">{event.title}</span>
+        {event.subtitle ? <span className="event-tile__subtitle">{event.subtitle}</span> : null}
       </span>
     </Link>
   );

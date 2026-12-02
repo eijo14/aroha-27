@@ -1,6 +1,7 @@
 import { Eyebrow } from '../ui/Eyebrow.jsx';
 import { ButtonLink } from '../ui/Button.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
+import { EVENT_COUNT } from '../../lib/events.js';
 import './FinalCta.css';
 
 export function FinalCta() {
@@ -19,8 +20,8 @@ export function FinalCta() {
           See you in the kaleidoscope.
         </h2>
         <p className="final-cta__text">
-          The 2027 dates, venue and lineup are announced as they are confirmed. The festival programme is
-          already here to explore.
+          The 2027 dates and venue will be shared when confirmed. In the meantime, explore all {EVENT_COUNT}{' '}
+          events in the announced lineup.
         </p>
         <ButtonLink to="/events" variant="ink">
           Explore events

@@ -30,7 +30,7 @@ export function AttractionsStrip() {
         </Reveal>
 
         <p className="attractions__note">
-          These attractions ran at the 2026 edition. The 2027 programme is awaiting confirmation.
+          These attractions ran at the 2026 edition. The 2027 attractions have not been confirmed.
         </p>
       </div>
     </section>

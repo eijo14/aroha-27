@@ -26,12 +26,6 @@
     line-height: 1.5;
   }
 
-  .event-facts__awaiting {
-    color: var(--orchid);
-    font-size: 0.875rem;
-    font-style: normal;
-  }
-
   .event-facts__link {
     color: var(--text-1);
     text-decoration: underline;

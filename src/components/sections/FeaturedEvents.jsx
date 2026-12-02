@@ -19,7 +19,7 @@ export function FeaturedEvents() {
         <SectionHeading
           id="featured-title"
           eyebrow="Programme"
-          title="Six from the 2026 lineup."
+          title="Featured events from AROHA 2027."
           aside={<TextLink to="/events">All {EVENT_COUNT} events</TextLink>}
         />
 
@@ -55,13 +55,12 @@ export function FeaturedEvents() {
           >
             <span className="featured__preview-initial">{getEventInitials(active.title)}</span>
             <span className="featured__preview-category">{activeCategory.label}</span>
-            <span className="featured__preview-edition">Edition {active.edition}</span>
+            {active.subtitle ? <span className="featured__preview-subtitle">{active.subtitle}</span> : null}
           </div>
         </Reveal>
 
         <p className="featured__note">
-          Every event listed is from the 2026 edition and awaits confirmation for 2027. Rules, team sizes
-          and prizes were not published and are shown as awaiting information on each event page.
+          Explore the confirmed 2027 lineup, grouped into eight categories.
         </p>
       </div>
     </section>
