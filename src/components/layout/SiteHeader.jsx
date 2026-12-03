@@ -60,31 +60,28 @@ export function SiteHeader() {
     return () => document.body.classList.remove('is-locked');
   }, [open]);
 
-  // Fit the panel to the space below the bar however tall the viewport is.
   useEffect(() => {
     if (!open) return undefined;
 
-    const fit = () => {
-      const header = headerRef.current;
-      if (!header) return;
+    const header = headerRef.current;
+    if (!header) return undefined;
 
-      const bottom = header.getBoundingClientRect().bottom;
-      const height = Math.min(window.innerHeight, document.documentElement.clientHeight);
-      header.style.setProperty(
-        '--panel-max',
-        `${Math.max(240, Math.round(height - bottom - 12))}px`,
-      );
+    const fitPanel = () => {
+      const viewportHeight = Math.min(window.innerHeight, document.documentElement.clientHeight);
+      const availableHeight = viewportHeight - header.getBoundingClientRect().bottom;
+      header.style.setProperty('--panel-height', `${Math.max(0, Math.round(availableHeight))}px`);
     };
 
-    const frame = window.requestAnimationFrame(fit);
-    window.addEventListener('resize', fit);
-    window.addEventListener('scroll', fit, { passive: true });
-    window.addEventListener('orientationchange', fit);
+    const frame = window.requestAnimationFrame(fitPanel);
+    window.addEventListener('resize', fitPanel);
+    window.addEventListener('scroll', fitPanel, { passive: true });
+    window.addEventListener('orientationchange', fitPanel);
     return () => {
       window.cancelAnimationFrame(frame);
-      window.removeEventListener('resize', fit);
-      window.removeEventListener('scroll', fit);
-      window.removeEventListener('orientationchange', fit);
+      window.removeEventListener('resize', fitPanel);
+      window.removeEventListener('scroll', fitPanel);
+      window.removeEventListener('orientationchange', fitPanel);
+      header.style.removeProperty('--panel-height');
     };
   }, [open]);
 

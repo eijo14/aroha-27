@@ -143,6 +143,53 @@
     line-height: 1.4;
   }
 
+  @media (max-width: 767px) {
+    .hero__inner {
+      grid-template-areas:
+        'eyebrow'
+        'title'
+        'mark'
+        'theme'
+        'lede'
+        'actions'
+        'meta';
+      row-gap: var(--space-4);
+    }
+
+    .hero__copy {
+      display: contents;
+    }
+
+    .hero__copy > .eyebrow {
+      grid-area: eyebrow;
+    }
+
+    .hero__title {
+      grid-area: title;
+    }
+
+    .hero__mark {
+      grid-area: mark;
+    }
+
+    .hero__theme {
+      grid-area: theme;
+    }
+
+    .hero__lede {
+      grid-area: lede;
+    }
+
+    .hero__actions {
+      grid-area: actions;
+    }
+
+    .hero__meta {
+      grid-area: meta;
+      margin-top: var(--space-4);
+    }
+  }
+
   @media (min-width: 480px) {
     .hero__actions .btn {
       width: auto;

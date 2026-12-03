@@ -169,15 +169,15 @@
 
   .site-header__panel {
     position: fixed;
-    inset: var(--header-h) 0 0;
+    inset: var(--header-h) 0 auto;
     z-index: 49;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     gap: clamp(1.5rem, 5vh, 3rem);
     min-height: 0;
-    height: calc(100vh - var(--header-h));
-    height: calc(100dvh - var(--header-h));
+    height: var(--panel-height, calc(100vh - var(--header-h)));
+    height: var(--panel-height, calc(100dvh - var(--header-h)));
     padding: clamp(1.25rem, 4vw, 2.5rem) var(--gutter)
       max(1.5rem, env(safe-area-inset-bottom));
     overflow-x: hidden;
@@ -214,44 +214,6 @@
   .site-header__panel-nav {
     width: min(100%, 42rem);
     margin-inline: auto;
-  }
-
-  .site-header__panel-nav {
-    width: min(100%, 42rem);
-    margin-inline: auto;
-    position: absolute;
-    top: 100%;
-    inset-inline: 0;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    max-height: var(--panel-max, calc(100svh - var(--header-h) - 1rem));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    border-bottom: 1px solid var(--line-strong);
-    background:
-      radial-gradient(ellipse 130% 80% at 88% 0%, rgba(124, 58, 237, 0.34) 0%, transparent 70%),
-      linear-gradient(180deg, rgba(16, 12, 32, 0.985) 0%, rgba(8, 6, 15, 0.995) 100%);
-    box-shadow: 0 1.75rem 3rem rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(8px) saturate(130%);
-    opacity: 0;
-    visibility: hidden;
-    transform: translate3d(0, -0.75rem, 0);
-    transition:
-      opacity var(--dur-base) var(--ease-out),
-      transform var(--dur-base) var(--ease-out-expo),
-      visibility 0s linear var(--dur-base);
-  }
-
-  .site-header__panel.is-open {
-    opacity: 1;
-    transform: none;
-    visibility: visible;
-    transition:
-      opacity var(--dur-base) var(--ease-out),
-      transform var(--dur-base) var(--ease-out-expo),
-      visibility 0s;
   }
 
   .site-header__panel-nav {
