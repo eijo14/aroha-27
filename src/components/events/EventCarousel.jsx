@@ -60,10 +60,11 @@ export function EventCarousel({ events }) {
 
         return {
           id: event.id,
-          image: artworkForEvent(event),
+          image: event.image?.src ?? artworkForEvent(event),
           text: event.title,
+          category: category.label,
           description: [category.label, event.subtitle].filter(Boolean).join(' · '),
-          alt: `KALEIDOSCOPE artwork for ${event.title}`,
+          alt: event.image?.alt ?? `${event.title} event image`,
         };
       }),
     [events],
@@ -75,17 +76,18 @@ export function EventCarousel({ events }) {
       className="events-page__carousel"
       aria-label="AROHA 2027 events"
       textColor="#f4f0ff"
-      font={'700 24px "Poppins"'}
-      bend={-1.6}
-      borderRadius={0.06}
-      itemSize={0.94}
-      itemAspect={0.82}
+      font={'600 24px "Cormorant Garamond"'}
+      bend={0}
+      borderRadius={0}
+      itemSize={1.1}
+      itemAspect={0.94}
       gap={0.1}
-      wave={0.8}
+      wave={0}
       fadeEdges={0.04}
       shadow={0.28}
       scrollSpeed={1.4}
       scrollEase={0.07}
+      autoScroll={0.22}
       openOnClick={false}
       snap
       onItemClick={(item) => navigate(`/events/${item.id}`)}

@@ -9,6 +9,7 @@
     min-width: 320px;
     background: var(--ink-950);
     -webkit-text-size-adjust: 100%;
+    scrollbar-gutter: stable;
     scroll-padding-top: calc(var(--header-h) + 1.5rem);
   }
 

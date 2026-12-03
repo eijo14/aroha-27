@@ -7,6 +7,12 @@ export const EVENTS = [
   {
     id: 'group-dance',
     title: 'Group Dance',
+    image: {
+      src: '/images/events/group-dance.jpg',
+      alt: "Group Dance event image",
+      width: 540,
+      height: 360,
+    },
     categoryId: 'dance',
     organisingDepartment: 'Commerce',
     fee: '₹100 per member',
@@ -17,6 +23,12 @@ export const EVENTS = [
   {
     id: 'band',
     title: 'Band',
+    image: {
+      src: '/images/events/band.avif',
+      alt: "Band event image",
+      width: 740,
+      height: 493,
+    },
     categoryId: 'music',
     organisingDepartment: 'Commerce',
     fee: '₹750 per team',
@@ -28,6 +40,12 @@ export const EVENTS = [
   {
     id: 'theme-walk',
     title: 'Theme Walk',
+    image: {
+      src: '/images/events/theme-walk.jpg',
+      alt: "Theme Walk event image",
+      width: 672,
+      height: 384,
+    },
     categoryId: 'performance-fashion',
     organisingDepartment: 'Commerce',
     fee: '₹100 per team member',
@@ -52,6 +70,12 @@ export const EVENTS = [
   {
     id: '3s-football',
     title: "3's Football",
+    image: {
+      src: '/images/events/3s-football.webp',
+      alt: "3's Football event image",
+      width: 480,
+      height: 270,
+    },
     categoryId: 'gaming-sports',
     organisingDepartment: 'Commerce',
     fee: '₹500 per team',
@@ -62,6 +86,12 @@ export const EVENTS = [
   {
     id: 'tech-hunt',
     title: 'Tech Hunt',
+    image: {
+      src: '/images/events/tech-hunt.avif',
+      alt: "Tech Hunt event image",
+      width: 740,
+      height: 617,
+    },
     categoryId: 'technology-ai',
     organisingDepartment: 'Computer Applications',
     fee: '₹400 per team',
@@ -90,6 +120,12 @@ export const EVENTS = [
   {
     id: 'gaming-individual-event',
     title: 'Gaming – Individual Event',
+    image: {
+      src: '/images/events/gaming-individual.jpg',
+      alt: "Gaming Individual Event image",
+      width: 612,
+      height: 408,
+    },
     categoryId: 'gaming-sports',
     organisingDepartment: 'Computer Applications',
     fee: '₹250',
@@ -99,6 +135,12 @@ export const EVENTS = [
   {
     id: 'gaming-team-event',
     title: 'Gaming – Team Event',
+    image: {
+      src: '/images/events/gaming-team.jpg',
+      alt: "Gaming Team Event image",
+      width: 740,
+      height: 416,
+    },
     subtitle: 'Soccer Bash/PES',
     description: 'Soccer Bash — PES Competition.',
     categoryId: 'gaming-sports',
@@ -122,6 +164,12 @@ export const EVENTS = [
   {
     id: 'imaginate',
     title: 'Imaginate',
+    image: {
+      src: '/images/events/imaginate.webp',
+      alt: "Imaginate event image",
+      width: 756,
+      height: 599,
+    },
     categoryId: 'technology-ai',
     organisingDepartment: 'Computer Applications',
     fee: '₹250',
@@ -131,6 +179,12 @@ export const EVENTS = [
   {
     id: 'reel-rush',
     title: 'Reel Rush',
+    image: {
+      src: '/images/events/reel-rush.jpg',
+      alt: "Reel Rush event image",
+      width: 256,
+      height: 256,
+    },
     categoryId: 'digital-media-photography',
     organisingDepartment: 'Computer Applications',
     fee: '₹300 per team',
@@ -149,6 +203,12 @@ export const EVENTS = [
   {
     id: 'best-manager',
     title: 'Best Manager',
+    image: {
+      src: '/images/events/best-manager.jpg',
+      alt: "Best Manager event image",
+      width: 832,
+      height: 1248,
+    },
     categoryId: 'management-marketing',
     organisingDepartment: 'Business Administration',
     fee: '₹750',
@@ -165,6 +225,12 @@ export const EVENTS = [
   {
     id: 'marketing-game',
     title: 'Marketing Game',
+    image: {
+      src: '/images/events/marketing-game.jpg',
+      alt: "Marketing Game event image",
+      width: 3308,
+      height: 4135,
+    },
     categoryId: 'management-marketing',
     organisingDepartment: 'Business Administration',
     fee: '₹500 per team',
@@ -183,6 +249,12 @@ export const EVENTS = [
   {
     id: 'quiz',
     title: 'Quiz',
+    image: {
+      src: '/images/events/quiz.jpg',
+      alt: "Quiz event image",
+      width: 4625,
+      height: 3070,
+    },
     categoryId: 'quiz-adventure',
     organisingDepartment: 'Biotechnology',
     fee: '₹200 per team',
@@ -192,6 +264,12 @@ export const EVENTS = [
   {
     id: 'mime',
     title: 'Mime',
+    image: {
+      src: '/images/events/mime.webp',
+      alt: "Mime event image",
+      width: 800,
+      height: 534,
+    },
     categoryId: 'performance-fashion',
     organisingDepartment: 'Psychology',
     fee: '₹500',
@@ -209,6 +287,12 @@ export const EVENTS = [
   {
     id: 'photography',
     title: 'Photography',
+    image: {
+      src: '/images/events/photography.jpg',
+      alt: "Photography event image",
+      width: 4487,
+      height: 5807,
+    },
     categoryId: 'digital-media-photography',
     organisingDepartment: 'IMBA',
     fee: '₹200',
@@ -218,6 +302,12 @@ export const EVENTS = [
   {
     id: 'treasure-hunt',
     title: 'Treasure Hunt',
+    image: {
+      src: '/images/events/treasure-hunt.jpg',
+      alt: "Treasure Hunt event image",
+      width: 476,
+      height: 612,
+    },
     categoryId: 'quiz-adventure',
     organisingDepartment: 'Psychology',
     fee: '₹500',
@@ -236,6 +326,12 @@ export const EVENTS = [
   {
     id: 'observation-accuracy',
     title: 'Observation Accuracy',
+    image: {
+      src: '/images/events/observation-accuracy.jpg',
+      alt: "Observation Accuracy event image",
+      width: 3168,
+      height: 4752,
+    },
     categoryId: 'quiz-adventure',
     organisingDepartment: 'Psychology',
     fee: '₹300',

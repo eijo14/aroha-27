@@ -82,6 +82,45 @@
     animation: kaleido-spin 22s linear infinite;
   }
 
+  .featured__preview-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: inherit;
+  }
+
+  .featured__preview--photo {
+    padding: var(--space-5);
+    place-content: end center;
+  }
+
+  .featured__preview--photo::before {
+    display: none;
+  }
+
+  .featured__preview--photo::after {
+    content: '';
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(
+      180deg,
+      transparent 0%,
+      rgba(8, 6, 15, 0.68) 55%,
+      rgba(8, 6, 15, 0.92) 100%
+    );
+    pointer-events: none;
+  }
+
+  .featured__preview-labels {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 0.35rem;
+    justify-items: center;
+  }
+
   .featured__preview-initial {
     position: relative;
     z-index: 1;

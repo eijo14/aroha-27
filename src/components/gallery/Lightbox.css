@@ -97,4 +97,25 @@
     letter-spacing: 0.08em;
     font-variant-numeric: tabular-nums;
   }
+
+  .lightbox__image {
+    background-color: var(--ink-800);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .lightbox[open] .lightbox__inner {
+      animation: lightbox-in 320ms var(--ease-out) both;
+    }
+
+    @keyframes lightbox-in {
+      from {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  }
 }

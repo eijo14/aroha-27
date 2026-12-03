@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import './ResponsiveImage.css';
 
 const RATIOS = {
@@ -22,7 +22,14 @@ export function ResponsiveImage({
   className = '',
 }) {
   const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const imageRef = useRef(null);
   const ratioClass = RATIOS[ratio] ?? RATIOS['4x5'];
+
+  // A cached image can finish before React attaches its load handler.
+  useEffect(() => {
+    if (imageRef.current?.complete) setLoaded(true);
+  }, [src]);
 
   if (!src || failed) {
     const label = initial || (alt ? alt.slice(0, 2) : 'AR');
@@ -42,7 +49,8 @@ export function ResponsiveImage({
 
   return (
     <img
-      className={`media ${ratioClass} media__img ${className}`.trim()}
+      ref={imageRef}
+      className={`media ${ratioClass} media__img${loaded ? ' is-loaded' : ''} ${className}`.trim()}
       src={src}
       alt={alt}
       sizes={sizes}
@@ -51,6 +59,7 @@ export function ResponsiveImage({
       loading={loading}
       decoding="async"
       fetchPriority={fetchPriority}
+      onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}
     />
   );

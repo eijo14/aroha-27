@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { EVENT_COUNT, getCategory, getEventInitials, getFeaturedEvents } from '../../lib/events.js';
 import { SectionHeading } from '../ui/SectionHeading.jsx';
+import { ResponsiveImage } from '../ui/ResponsiveImage.jsx';
 import { TextLink } from '../ui/TextLink.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
 import './FeaturedEvents.css';
@@ -49,13 +50,28 @@ export function FeaturedEvents() {
           </ol>
 
           <div
-            className={`featured__preview tone-${activeCategory.tone}`}
+            className={`featured__preview${active.image ? ' featured__preview--photo' : ''} tone-${activeCategory.tone}`}
             aria-hidden="true"
             key={active.id}
           >
-            <span className="featured__preview-initial">{getEventInitials(active.title)}</span>
-            <span className="featured__preview-category">{activeCategory.label}</span>
-            {active.subtitle ? <span className="featured__preview-subtitle">{active.subtitle}</span> : null}
+            {active.image ? (
+              <ResponsiveImage
+                src={active.image.src}
+                alt=""
+                ratio="4x5"
+                sizes="20rem"
+                width={active.image.width}
+                height={active.image.height}
+                tone={activeCategory.tone}
+                className="featured__preview-media"
+              />
+            ) : (
+              <span className="featured__preview-initial">{getEventInitials(active.title)}</span>
+            )}
+            <span className="featured__preview-labels">
+              <span className="featured__preview-category">{activeCategory.label}</span>
+              {active.subtitle ? <span className="featured__preview-subtitle">{active.subtitle}</span> : null}
+            </span>
           </div>
         </Reveal>
 

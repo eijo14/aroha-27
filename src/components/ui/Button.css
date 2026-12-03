@@ -64,6 +64,10 @@
     outline-color: var(--ink-950);
   }
 
+  .btn--primary:focus-visible {
+    outline-color: var(--paper);
+  }
+
   .btn__icon {
     flex-shrink: 0;
   }

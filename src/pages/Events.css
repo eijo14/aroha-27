@@ -21,7 +21,7 @@
     margin-top: var(--space-4);
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: var(--radius-xl);
+    border-radius: 0;
     background:
       radial-gradient(ellipse at 50% 52%, rgba(139, 92, 246, 0.16), transparent 68%),
       linear-gradient(155deg, rgba(22, 17, 42, 0.9), rgba(8, 6, 15, 0.96));
@@ -33,10 +33,6 @@
   }
 
   @media (max-width: 600px) {
-    .events-page__stage {
-      border-radius: var(--radius-lg);
-    }
-
     .events-page__carousel {
       height: clamp(22rem, 54vh, 30rem);
       height: clamp(22rem, 54svh, 30rem);

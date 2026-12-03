@@ -61,7 +61,7 @@ export default function EventsPage() {
           {events.length > 0 ? (
             <>
               <p className="events-page__hint">
-                Swipe or drag through the lineup. Select an event to view its details.
+                Hover to pause. Swipe or drag through the lineup. Select an event to view its details.
               </p>
               <div className="events-page__stage">
                 <EventCarousel events={events} />

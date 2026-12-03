@@ -50,6 +50,11 @@
     gap: 0.25rem;
   }
 
+  .event-tile:focus-visible {
+    outline-offset: 6px;
+    border-radius: var(--radius-lg);
+  }
+
   .event-tile__category {
     color: var(--text-3);
     font-size: 0.75rem;
@@ -102,6 +107,17 @@
 
     .event-tile:hover .event-tile__initial {
       transform: translateY(-6px) rotate(-3deg);
+    }
+  }
+
+  .event-tile__media .media {
+    transition: transform var(--dur-slow) var(--ease-out-expo);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .event-tile:hover .event-tile__media .media,
+    .event-tile:focus-visible .event-tile__media .media {
+      transform: scale(1.035);
     }
   }
 }

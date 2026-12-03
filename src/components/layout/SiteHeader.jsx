@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS, PRIMARY_CTA } from '../../data/navigation.js';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { ButtonLink } from '../ui/Button.jsx';
 import './SiteHeader.css';
+
+const DESKTOP_QUERY = '(min-width: 1024px)';
 
 export function SiteHeader() {
   const [menuPath, setMenuPath] = useState(null);
@@ -13,10 +15,16 @@ export function SiteHeader() {
   // The menu is tied to the route it was opened on, so navigation closes it
   // without a state-syncing effect.
   const open = menuPath === pathname;
-  const setOpen = (next) => setMenuPath(next ? pathname : null);
   const headerRef = useRef(null);
   const toggleRef = useRef(null);
   const panelRef = useRef(null);
+
+  const closeMenu = useCallback(() => {
+    if (panelRef.current?.contains(document.activeElement)) {
+      toggleRef.current?.focus();
+    }
+    setMenuPath(null);
+  }, []);
 
   useEffect(() => {
     let frame = 0;
@@ -49,15 +57,50 @@ export function SiteHeader() {
     if (!open) return undefined;
 
     document.body.classList.add('is-locked');
+    return () => document.body.classList.remove('is-locked');
+  }, [open]);
+
+  // Fit the panel to the space below the bar however tall the viewport is.
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const fit = () => {
+      const header = headerRef.current;
+      if (!header) return;
+
+      const bottom = header.getBoundingClientRect().bottom;
+      const height = Math.min(window.innerHeight, document.documentElement.clientHeight);
+      header.style.setProperty(
+        '--panel-max',
+        `${Math.max(240, Math.round(height - bottom - 12))}px`,
+      );
+    };
+
+    const frame = window.requestAnimationFrame(fit);
+    window.addEventListener('resize', fit);
+    window.addEventListener('scroll', fit, { passive: true });
+    window.addEventListener('orientationchange', fit);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', fit);
+      window.removeEventListener('scroll', fit);
+      window.removeEventListener('orientationchange', fit);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return undefined;
+
     const panel = panelRef.current;
-    const focusable = panel ? Array.from(panel.querySelectorAll('a[href], button:not([disabled])')) : [];
+    const focusable = panel
+      ? Array.from(panel.querySelectorAll('a[href], button:not([disabled])'))
+      : [];
     focusable[0]?.focus();
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
         event.preventDefault();
-        setMenuPath(null);
-        toggleRef.current?.focus();
+        closeMenu();
         return;
       }
       if (event.key !== 'Tab' || focusable.length === 0) return;
@@ -75,18 +118,30 @@ export function SiteHeader() {
     };
 
     document.addEventListener('keydown', onKeyDown);
-    return () => {
-      document.body.classList.remove('is-locked');
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }, [open]);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [open, closeMenu]);
 
-  const closeMenu = () => setMenuPath(null);
+  // Growing past the breakpoint switches to the desktop nav; drop the panel.
+  useEffect(() => {
+    if (!open) return undefined;
+
+    const query = window.matchMedia(DESKTOP_QUERY);
+    const onChange = (event) => {
+      if (event.matches) setMenuPath(null);
+    };
+
+    query.addEventListener('change', onChange);
+    return () => query.removeEventListener('change', onChange);
+  }, [open]);
 
   const isActive = (to) => pathname === to || pathname.startsWith(`${to}/`);
 
   return (
-    <header ref={headerRef} className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
+    <>
+    <header
+      ref={headerRef}
+      className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}
+    >
       <div className="container container--wide site-header__inner">
         <Link to="/" className="site-header__brand" aria-label="AROHA 2027 — home">
           <KaleidoMark variant="glyph" size={26} className="site-header__mark" />
@@ -124,40 +179,55 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="site-menu"
           aria-label={open ? 'Close menu' : 'Open menu'}
-          onClick={() => setOpen(!open)}
+          onClick={() => (open ? closeMenu() : setMenuPath(pathname))}
         >
           {open ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
       </div>
 
-      {open ? (
-        <div className="site-header__panel" id="site-menu" ref={panelRef}>
-          <nav className="site-header__panel-nav" aria-label="Main menu">
-            <ul className="site-header__panel-links">
-              {NAV_LINKS.map((link) => (
-                <li key={link.to}>
-                  <Link
-                    to={link.to}
-                    className="site-header__panel-link"
-                    aria-current={isActive(link.to) ? 'page' : undefined}
-                    onClick={closeMenu}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div className="site-header__panel-foot">
-            <ButtonLink to={PRIMARY_CTA.to} onClick={closeMenu} className="site-header__panel-cta">
-              {PRIMARY_CTA.label}
-            </ButtonLink>
-            <p className="site-header__panel-note">
-              AROHA 2027 — KALEIDOSCOPE. Dates and venue await official confirmation.
-            </p>
-          </div>
+      <div
+        ref={panelRef}
+        id="site-menu"
+        className={`site-header__panel${open ? ' is-open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Site menu"
+        inert={!open}
+      >
+        <nav className="site-header__panel-nav" aria-label="Main menu">
+          <ul className="site-header__panel-links">
+            {NAV_LINKS.map((link, index) => (
+              <li key={link.to}>
+                <Link
+                  to={link.to}
+                  className="site-header__panel-link"
+                  aria-current={isActive(link.to) ? 'page' : undefined}
+                  onClick={closeMenu}
+                >
+                  <span className="site-header__panel-link-label">{link.label}</span>
+                  <span className="site-header__panel-link-index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <div className="site-header__panel-foot">
+          <ButtonLink to={PRIMARY_CTA.to} onClick={closeMenu} className="site-header__panel-cta">
+            {PRIMARY_CTA.label}
+          </ButtonLink>
+          <p className="site-header__panel-note">
+            AROHA 2027 — KALEIDOSCOPE. Dates and venue await official confirmation.
+          </p>
         </div>
-      ) : null}
+      </div>
     </header>
+      <div
+        className={`site-header__scrim${open ? ' is-open' : ''}`}
+        aria-hidden="true"
+        onClick={closeMenu}
+      />
+    </>
   );
 }

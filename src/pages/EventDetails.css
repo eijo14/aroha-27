@@ -72,6 +72,34 @@
     text-align: center;
   }
 
+  .event-detail__media--photo {
+    display: block;
+    padding: 0;
+    align-content: start;
+  }
+
+  .event-detail__media--photo .media {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .event-detail__media--photo .event-detail__media-caption {
+    position: absolute;
+    bottom: var(--space-4);
+    left: var(--space-4);
+    max-width: calc(100% - var(--space-6));
+    padding: 0.4375rem 0.875rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    background: rgba(8, 6, 15, 0.78);
+    color: var(--text-2);
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    backdrop-filter: blur(8px);
+  }
+
   .event-detail__media-initial {
     color: var(--accent-hi);
     font-family: var(--font-display);

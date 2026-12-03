@@ -24,7 +24,21 @@
   }
 
   .media__img {
+    background-color: var(--ink-800);
     object-fit: cover;
+    opacity: 0;
+    transition: opacity var(--dur-slow) var(--ease-out);
+  }
+
+  .media__img.is-loaded {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .media__img {
+      opacity: 1;
+      transition: none;
+    }
   }
 
   .media--fallback {

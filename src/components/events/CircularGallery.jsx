@@ -12,6 +12,8 @@ const CLASSES = {
   canvas: 'circular-gallery-canvas',
   labels: 'circular-gallery-labels',
   label: 'circular-gallery-label',
+  labelTitle: 'circular-gallery-label__title',
+  labelCategory: 'circular-gallery-label__category',
   caption: 'circular-gallery-caption',
   captionText: 'circular-gallery-caption-text',
   close: 'circular-gallery-close',
@@ -302,6 +304,10 @@ const CircularGallery = ({
     const showFallback = () => {
       container.setAttribute('data-fallback', '');
       accessibleList?.setAttribute('aria-hidden', 'true');
+      // Only now request the fallback images; the canvas path never needs them.
+      container.querySelectorAll('.circular-gallery-fallback img[data-src]').forEach(img => {
+        if (!img.src) img.src = img.dataset.src;
+      });
     };
     const gl = canvas.getContext('webgl2', {
       alpha: true,
@@ -386,6 +392,7 @@ const CircularGallery = ({
       ring: 0,
       keyboard: false,
       hovered: null,
+      mouseInside: false,
       hover: new Map(),
       focus: new Map(),
       drag: null,
@@ -397,8 +404,7 @@ const CircularGallery = ({
     let pool = [];
     let raf = 0;
     let last = 0;
-    let visible = true;
-    let snapTimer = 0;
+    let visible = false;
     let lastItems = null;
     let typing = false;
 
@@ -472,10 +478,15 @@ const CircularGallery = ({
       labelLayer.replaceChildren();
       pool = Array.from({ length: size }, () => {
         const el = document.createElement('span');
+        const title = document.createElement('span');
+        const category = document.createElement('span');
         el.className = CLASSES.label;
+        title.className = CLASSES.labelTitle;
+        category.className = CLASSES.labelCategory;
+        el.append(title, category);
         el.style.opacity = '0';
         labelLayer.appendChild(el);
-        return { el, slot: null, font: '', text: '' };
+        return { el, title, category, slot: null, font: '', text: '', categoryText: '' };
       });
     };
 
@@ -627,7 +638,13 @@ const CircularGallery = ({
           if (entry.slot !== card.slot || entry.text !== card.item.text) {
             entry.slot = card.slot;
             entry.text = card.item.text;
-            entry.el.textContent = card.item.text;
+            entry.title.textContent = card.item.text;
+          }
+          const category = card.item.category || '';
+          if (entry.categoryText !== category) {
+            entry.categoryText = category;
+            entry.category.textContent = category;
+            entry.category.hidden = !category;
           }
           if (entry.font !== font) {
             entry.font = font;
@@ -702,7 +719,6 @@ const CircularGallery = ({
       if (s.items !== lastItems) {
         lastItems = s.items;
         prune(s.items);
-        s.items.forEach(item => textureFor(item.image));
       }
       const idle = now - state.lastInput > 1800;
       const auto =
@@ -710,6 +726,7 @@ const CircularGallery = ({
         !reduce &&
         !state.drag &&
         state.open < 0.01 &&
+        !state.mouseInside &&
         state.hovered === null &&
         !state.keyboard &&
         idle;
@@ -926,19 +943,16 @@ const CircularGallery = ({
       }
     };
 
-    const onPointerLeave = () => {
-      setPointer(null);
+    const onPointerEnter = event => {
+      if (event.pointerType === 'mouse') {
+        state.mouseInside = true;
+        wake();
+      }
     };
 
-    const onWheel = event => {
-      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? view.height : 1;
-      const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
-      if (!delta) return;
-      event.preventDefault();
-      state.target += delta * unit * (settingsRef.current.scrollSpeed / 2);
-      state.lastInput = performance.now();
-      clearTimeout(snapTimer);
-      snapTimer = setTimeout(snapNow, 140);
+    const onPointerLeave = event => {
+      if (event.pointerType === 'mouse') state.mouseInside = false;
+      setPointer(null);
       wake();
     };
 
@@ -1005,8 +1019,8 @@ const CircularGallery = ({
     container.addEventListener('pointermove', onPointerMove);
     container.addEventListener('pointerup', onPointerUp);
     container.addEventListener('pointercancel', onPointerCancel);
+    container.addEventListener('pointerenter', onPointerEnter);
     container.addEventListener('pointerleave', onPointerLeave);
-    container.addEventListener('wheel', onWheel, { passive: false });
     container.addEventListener('keydown', onKeyDown);
     container.addEventListener('focusin', onFocusIn);
     container.addEventListener('focusout', onFocusOut);
@@ -1014,7 +1028,6 @@ const CircularGallery = ({
     document.addEventListener('keydown', onAnyKey, true);
     document.addEventListener('pointerdown', onAnyPointer, true);
     lastItems = settingsRef.current.items;
-    lastItems.forEach(item => textureFor(item.image));
     resize();
 
     const slotFor = index => {
@@ -1035,7 +1048,6 @@ const CircularGallery = ({
 
     return () => {
       cancelAnimationFrame(raf);
-      clearTimeout(snapTimer);
       engineRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
@@ -1043,8 +1055,8 @@ const CircularGallery = ({
       container.removeEventListener('pointermove', onPointerMove);
       container.removeEventListener('pointerup', onPointerUp);
       container.removeEventListener('pointercancel', onPointerCancel);
+      container.removeEventListener('pointerenter', onPointerEnter);
       container.removeEventListener('pointerleave', onPointerLeave);
-      container.removeEventListener('wheel', onWheel);
       container.removeEventListener('keydown', onKeyDown);
       container.removeEventListener('focusin', onFocusIn);
       container.removeEventListener('focusout', onFocusOut);
@@ -1095,11 +1107,19 @@ const CircularGallery = ({
             >
               <figure>
                 <img
-                  src={item.image}
+                  data-src={item.image}
                   alt={item.alt || item.text || `Gallery item ${index + 1}`}
                   loading="lazy"
+                  decoding="async"
                 />
-                {item.text ? <figcaption>{item.text}</figcaption> : null}
+                {item.text ? (
+                  <figcaption>
+                    <span className="circular-gallery-fallback__title">{item.text}</span>
+                    {item.category ? (
+                      <span className="circular-gallery-fallback__category">{item.category}</span>
+                    ) : null}
+                  </figcaption>
+                ) : null}
               </figure>
             </button>
           </li>

@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { getCategory, getEvent, getEventInitials, getRelatedEvents } from '../lib/events.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { Eyebrow } from '../components/ui/Eyebrow.jsx';
+import { ResponsiveImage } from '../components/ui/ResponsiveImage.jsx';
 import { EventFacts } from '../components/events/EventFacts.jsx';
 import NotFoundPage from './NotFound.jsx';
 import './EventDetails.css';
@@ -45,12 +46,26 @@ export default function EventDetailPage() {
       </header>
 
       <div className="container event-detail__grid">
-        <div className={`event-detail__media tone-${category.tone}`}>
-          <span className="event-detail__media-initial" aria-hidden="true">
-            {getEventInitials(event.title)}
-          </span>
+        <div
+          className={`event-detail__media${event.image ? ' event-detail__media--photo' : ''} tone-${category.tone}`}
+        >
+          {event.image ? (
+            <ResponsiveImage
+              src={event.image.src}
+              alt={event.image.alt}
+              ratio="16x9"
+              sizes="(min-width: 1024px) 58vw, 100vw"
+              width={event.image.width}
+              height={event.image.height}
+              tone={category.tone}
+            />
+          ) : (
+            <span className="event-detail__media-initial" aria-hidden="true">
+              {getEventInitials(event.title)}
+            </span>
+          )}
           <span className="event-detail__media-caption">
-            {event.organisingDepartment ?? category.label} · AROHA 2027
+            {event.organisingDepartment ?? category.label}
           </span>
         </div>
 
