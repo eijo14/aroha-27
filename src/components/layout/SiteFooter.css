@@ -19,7 +19,7 @@
   .site-footer__wordmark span {
     display: block;
     color: rgba(167, 139, 250, 0.22);
-    font-family: var(--font-display);
+    font-family: var(--font-brand);
     font-size: clamp(4rem, 19vw, 17rem);
     font-weight: 700;
     letter-spacing: -0.07em;
@@ -54,7 +54,7 @@
     align-items: center;
     gap: var(--space-3);
     color: var(--text-1);
-    font-family: var(--font-display);
+    font-family: var(--font-brand);
     font-size: 1.0625rem;
     font-weight: 700;
     letter-spacing: 0.04em;

@@ -7,7 +7,7 @@ Token names here are canonical across all docs. CSS lives in `src/styles/tokens.
 ## 1. Build state (verified)
 
 - **Palette**: `src/styles/tokens.css` is the source of colour and components reference tokens. The remaining literals are the violet gradient stops in `FinalCta.css` and `AboutPreview.css`, the header glass tint, and the paper-surface remap in `layout.css`. No amber/mint/coral values remain in `src/`.
-- **Fonts**: Space Grotesk (500, 700) and DM Sans (400, 500, 700), self-hosted WOFF2 Latin subsets in `public/fonts`, `font-display: swap`. Space Grotesk 700 and DM Sans 400 are preloaded in `index.html`.
+- **Fonts**: Cinzel, Poppins, Cormorant Garamond and Trajan Pro are self-hosted in `src/components/fonts` and declared in `src/components/typography.css` with `font-display: swap`.
 - **Cascade**: `@layer tokens, base, layout, components, utilities`. Utilities beat components regardless of specificity — put component styling in `components`, not `utilities` (the eyebrow's four-colour bar lives in `Eyebrow.css` for this reason). No `!important` anywhere in `src/`.
 - **CSP**: `style-src 'self'`. No inline `style` attributes; motion variables are set through classes (`reveal--d1`…`reveal--d6`).
 - **Layout**: one container system (`.container` / `.container--wide`), not per-page widths.
@@ -70,20 +70,20 @@ Composed tokens (a single gradient may combine the violet family):
 
 ## 3. Typography
 
-Fonts: **Space Grotesk** for display/headings; **DM Sans** for body/UI. Fallbacks `system-ui, "Segoe UI", sans-serif`.
+Fonts: **Cinzel** for the AROHA wordmark; **Poppins** for body and UI; **Cormorant Garamond** for prominent headings; **Trajan Pro** for sparse secondary headings. Font files are local; no external font service is used.
 
 | Token | Value | Effective range | Weight | Line height | Tracking |
 |---|---|---|---|---|---|
 | `--fs-display` | `clamp(2.9rem, 1rem + 9.2vw, 10rem)` | 46px → 160px | 700 | 0.78 (hero) | `--tracking-display` −0.055em |
-| `--fs-h1` | `clamp(2.25rem, 1.3rem + 4vw, 4.75rem)` | 36 → 76px | 700 | 0.98 | −0.045em |
-| `--fs-h2` | `clamp(1.875rem, 1.25rem + 2.4vw, 3.25rem)` | 30 → 52px | 700 | 0.98–1.04 | −0.04em |
+| `--fs-h1` | `clamp(2.25rem, 1.3rem + 4vw, 4.75rem)` | 36 → 76px | 600 | 0.98 | −0.045em |
+| `--fs-h2` | `clamp(1.875rem, 1.25rem + 2.4vw, 3.25rem)` | 30 → 52px | 600 | 0.98–1.04 | −0.04em |
 | `--fs-h3` | `clamp(1.25rem, 1.13rem + 0.6vw, 1.625rem)` | 20 → 26px | 500 | 1.04 | −0.015em |
 | `--fs-body-lg` | `clamp(1.125rem, 1.05rem + 0.4vw, 1.25rem)` | 18 → 20px | 400 | 1.55 | 0 |
 | `--fs-body` | `clamp(1rem, 0.96rem + 0.18vw, 1.0625rem)` | 16 → 17px | 400 | 1.6 | 0 |
 | `--fs-caption` | `clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem)` | 13 → 14px | 400 | 1.4–1.6 | 0.02em |
 | `--fs-label` | `clamp(0.75rem, 0.73rem + 0.1vw, 0.8125rem)` | 12 → 13px | 700 | 1.2 | `--tracking-label` 0.16em, uppercase |
 
-`--measure: 66ch`, `--measure-tight: 52ch`. Base headings are `font-weight:700`, `line-height:1.04`, `text-wrap:balance`. Minimum rendered text is 12px (labels and legal only); body never below 16px. Display type appears once per page.
+`--measure: 66ch`, `--measure-tight: 52ch`. The hero wordmark uses Cinzel; other base headings use Cormorant Garamond at weight 600, `line-height:1.04`, `text-wrap:balance`. Minimum rendered text is 12px (labels and legal only); body never below 16px. Display type appears once per page.
 
 ## 4. Layout
 
@@ -107,7 +107,7 @@ Breakpoints actually used: **400** (events grid 2-up), **480** (hero meta 3-up, 
 - **Button ink**: `--ink-950` fill with `--paper` label, for use on light gradient surfaces (final CTA); focus outline `--ink-950`.
 - **Text link**: underline 1px, offset 4px, accent decoration; hover thickens to 2px. External links add ↗ plus hidden “(opens in a new tab)” and `rel="noopener noreferrer"`.
 - **Navigation**: full-width sticky glass — `rgba(8,6,15,.82)` rising to `.92` when scrolled, `backdrop-filter: blur(14px) saturate(140%)`, 64px (72px ≥1024). A 1px `--gradient-spectrum` hairline scales in from the left on scroll. Active link: 2px `--accent` underline + `aria-current="page"`. Link hover is a violet pill wash, not an underline. Mobile: 48px square toggle, 56px panel rows, full-screen panel at `--ink-950` with a violet radial.
-- **Event tile**: 4:5 media, `--radius-lg`, 1px `--rule`, tone radial at 26% over `--ink-800`; typographic initials in a tone gradient when no image exists; edition year top-right in `--faint`. Category 12px uppercase above a Space Grotesk title with a transparent underline that colours in on hover. Hover: border `--tone`, tone glow, initial lifts 6px and rotates −3°.
+- **Event tile**: 4:5 media, `--radius-lg`, 1px `--rule`, tone radial at 26% over `--ink-800`; typographic initials in a tone gradient when no image exists; edition year top-right in `--faint`. Category 12px uppercase above a Cormorant Garamond title with a transparent underline that colours in on hover. Hover: border `--tone`, tone glow, initial lifts 6px and rotates −3°.
 - **Badge**: pill, 1px `currentColor`, `--tone` text, 12px 700 uppercase at 0.08em. Filled variant uses `--tone` with `--on-accent`. Text always present — colour never carries meaning alone.
 - **Eyebrow**: uppercase `--fs-label`, 0.16em, preceded by the four-segment bar (11×3px: accent, purple, orchid, periwinkle). `tone="ink"` swaps the label and all four segments to `--ink-950` for light surfaces.
 - **Section heading**: eyebrow, `--fs-h2` title capped at 20ch, optional aside (badge or text link) aligned to the baseline row; wraps instead of shrinking.

@@ -23,7 +23,7 @@ Priority: **B** = blocks build of a component, **C** = needed before launch, **N
 | # | Decision | Recommendation |
 |---|---|---|
 | D1 | Palette: repo is purple/pink/cyan gradient ("Dark Prismatic"); brief says ink + amber + violet + mint + coral | Adopt brief. Replace tokens (DESIGN_SYSTEM §2). Needs sign-off since it removes the current look. |
-| D2 | Fonts: repo uses Inter; brief says Space Grotesk + DM Sans | Adopt brief; self-host. |
+| D2 | Official typography | Adopted: Cinzel for the AROHA wordmark, Poppins for body/UI, Cormorant Garamond for prominent headings and Trajan Pro for secondary headings; all self-hosted. |
 | D3 | Remove fixed 1126px `#root` frame with side borders? | Yes — conflicts with full-bleed sections. |
 | D4 | Contact form? | No. mailto/tel links only until a backend exists. |
 | D5 | Events filter/search? | Category filter only if ≥ 12 events (15 now). Search: no. |

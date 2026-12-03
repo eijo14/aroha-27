@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import './CircularGallery.css';
 
-const DEFAULT_FONT = 'bold 30px "Space Grotesk"';
+const DEFAULT_FONT = 'bold 30px "Poppins"';
 const DEFAULT_FONT_URL = null;
 const SEGMENTS_X = 32;
 const SEGMENTS_Y = 24;

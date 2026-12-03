@@ -41,9 +41,9 @@ function artworkForEvent(event) {
         <circle r="148" fill="none" stroke="${accent}" stroke-opacity=".8" stroke-width="2"/>
       </g>
       <circle cx="320" cy="340" r="126" fill="#0d0a18" fill-opacity=".82"/>
-      <text x="320" y="394" fill="#f4f0ff" font-family="Space Grotesk, sans-serif"
+      <text x="320" y="394" fill="#f4f0ff" font-family="'Cormorant Garamond', serif"
         font-size="152" font-weight="700" letter-spacing="-8" text-anchor="middle">${initials}</text>
-      <text x="52" y="716" fill="#b9b0d0" font-family="DM Sans, sans-serif"
+      <text x="52" y="716" fill="#b9b0d0" font-family="Cinzel, serif"
         font-size="22" font-weight="700" letter-spacing="8">AROHA 2027</text>
     </svg>
   `;
@@ -75,7 +75,7 @@ export function EventCarousel({ events }) {
       className="events-page__carousel"
       aria-label="AROHA 2027 events"
       textColor="#f4f0ff"
-      font={'700 24px "Space Grotesk"'}
+      font={'700 24px "Poppins"'}
       bend={-1.6}
       borderRadius={0.06}
       itemSize={0.94}

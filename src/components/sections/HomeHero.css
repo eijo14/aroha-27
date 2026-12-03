@@ -25,6 +25,7 @@
   .hero__title {
     display: grid;
     margin-top: var(--space-2);
+    font-family: var(--font-brand);
     font-size: var(--fs-display);
     font-weight: 700;
     letter-spacing: var(--tracking-display);
@@ -74,7 +75,7 @@
 
   .hero__theme-word {
     color: var(--text-1);
-    font-family: var(--font-display);
+    font-family: var(--font-secondary);
     font-size: clamp(0.9375rem, 0.85rem + 0.5vw, 1.125rem);
     font-weight: 700;
     letter-spacing: 0.22em;

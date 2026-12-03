@@ -37,7 +37,7 @@
     width: fit-content;
     min-height: 44px;
     color: var(--text-1);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
     font-weight: 500;
     letter-spacing: -0.02em;

@@ -176,7 +176,7 @@
   .circular-gallery-fallback figcaption {
     flex: 0 0 auto;
     color: var(--text-1);
-    font-family: var(--font-display);
+    font-family: var(--font-body);
     font-size: var(--fs-caption);
     line-height: 1.4;
   }
