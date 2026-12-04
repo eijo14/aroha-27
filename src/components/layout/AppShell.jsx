@@ -80,6 +80,7 @@ export function AppShell() {
           quality={0.35}
           dpr={1}
           mouseInteraction={false}
+          scroll={1}
         />
       </div>
       <a className="skip-link" href="#main">

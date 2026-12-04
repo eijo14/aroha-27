@@ -87,8 +87,13 @@ export function useDragScroll(track, { loop = false, count = 0, resetKey } = {})
     /** Fold any offset back into the middle copy's range. */
     const wrapAround = (left) => {
       if (!period) return left;
-      const offset = (left - period) % period;
-      return period + (offset < 0 ? offset + period : offset);
+      return period + ((((left - period) % period) + period) % period);
+    };
+
+    /** `null` releases the track; a phase also turns snapping and smoothing off. */
+    const setPhase = (phase) => {
+      track.classList.toggle('is-dragging', phase === 'dragging');
+      track.classList.toggle('is-coasting', phase === 'coasting');
     };
 
     const recenter = () => {
@@ -120,7 +125,7 @@ export function useDragScroll(track, { loop = false, count = 0, resetKey } = {})
       // track away from the card it just landed on.
       recenter();
       dragging = false;
-      track.classList.remove('is-dragging');
+      setPhase(null);
     };
 
     const stopGlide = () => {
@@ -135,6 +140,8 @@ export function useDragScroll(track, { loop = false, count = 0, resetKey } = {})
     };
 
     const glideTo = (target) => {
+      // The pointer is already up, so the cards must stay clickable here.
+      setPhase('coasting');
       const start = track.scrollLeft;
       const distance = target - start;
 
@@ -211,7 +218,7 @@ export function useDragScroll(track, { loop = false, count = 0, resetKey } = {})
       if (!dragging) {
         if (Math.abs(delta) < DRAG_THRESHOLD_PX) return;
         dragging = true;
-        track.classList.add('is-dragging');
+        setPhase('dragging');
       }
 
       event.preventDefault();
@@ -320,7 +327,7 @@ export function useDragScroll(track, { loop = false, count = 0, resetKey } = {})
         pointerId = null;
       }
       observer.disconnect();
-      track.classList.remove('is-dragging');
+      setPhase(null);
       track.removeEventListener('pointerdown', onPointerDown);
       track.removeEventListener('click', onClick, true);
       track.removeEventListener('scroll', onScroll);

@@ -45,7 +45,6 @@
     scrollbar-width: none;
     -ms-overflow-style: none;
     overscroll-behavior-x: contain;
-    -webkit-overflow-scrolling: touch;
     cursor: grab;
   }
 
@@ -77,18 +76,26 @@
   }
 
   /*
-   * During a drag (and the flick that follows it) the browser must not fight the
-   * manual offset: snapping is off, no smoothing is applied, and the cards stop
-   * receiving pointer events so hovering across the track cannot repaint their
-   * shadows and scale on every frame.
+   * While the pointer is down (is-dragging) and while a flick is still coasting
+   * (is-coasting) the browser must not fight the manual offset: snapping is off
+   * and no smoothing is applied.
    */
-  .events-grid.is-dragging {
+  .events-grid.is-dragging,
+  .events-grid.is-coasting {
     scroll-behavior: auto;
     scroll-snap-type: none;
-    cursor: grabbing;
     user-select: none;
   }
 
+  .events-grid.is-dragging {
+    cursor: grabbing;
+  }
+
+  /*
+   * Only the drag itself blocks the cards, so hovering across the track cannot
+   * repaint their shadows and scale on every frame. The pointer is up during the
+   * coast, so the cards are clickable again the moment it is released.
+   */
   .events-grid.is-dragging > li {
     pointer-events: none;
   }
