@@ -12,7 +12,6 @@ Process (mandatory): Research → Design proposal → Approval → Implement →
 | `SiteHeader` | `Navbar.jsx` | Brand, primary nav, CTA, mobile menu | — | `navigation.js` | default, scrolled (border), menu-open | ≥1024 inline; <1024 menu | Toggle, Esc closes, link closes | `nav` label, `aria-expanded`, focus trap in open menu, `aria-current` | `NavLink`, `Button` |
 | `SiteFooter` | `Footer.jsx` | Nav, contact, disclaimers | — | `navigation.js`, `contact.js` | — | 4→2→1 columns | — | `footer` landmark, link labels | — |
 | `PageHeader` | inline `.page-hero` repeated | Eyebrow + H1 + intro for inner pages | `eyebrow`, `title`, `intro` | — | — | type scales | — | single H1 | — |
-| `StatusNotice` | inline `.archive-note` | "Previous edition / awaiting confirmation" notice | `variant`, `children` | — | historical, awaiting | full width | — | `role="note"` | — |
 | `NotFoundPage` | `NotFound.jsx` | Branded 404 + links | — | `navigation.js` | — | stack | — | focus H1 | `Button` |
 
 ### UI primitives
@@ -44,10 +43,10 @@ Process (mandatory): Research → Design proposal → Approval → Implement →
 | `EventsPage` | `PageHeader`, `CategoryFilter`, responsive event cards, dynamic count, empty state | Confirmed 2027 lineup only |
 | `EventDetailPage` | Event heading, optional supplied event facts, `RelatedEvents` (same category, max 3), back link | Omit unavailable fields |
 | `SchedulePage` | `PageHeader`, `ScheduleDay` list (grouped by date; time, event, venue), empty state | no data → empty state |
-| `GalleryPage` | `PageHeader`, `StatusNotice`, `GalleryGrid`, `Lightbox` | |
+| `GalleryPage` | `PageHeader`, `GalleryGrid`, `Lightbox` | |
 | `AboutPage` | `PageHeader`, narrative sections, concept explainer | uses approved copy |
 | `SponsorsPage` | `PageHeader`, `SponsorTier` lists, partnership contact CTA, empty state | no sponsors → empty state |
-| `VenuePage` | `PageHeader`, `StatusNotice`, address, map link (static link, no embed in v1), travel, accessibility | |
+| `VenuePage` | `PageHeader`, address, map link (static link, no embed in v1), travel, accessibility | |
 | `ContactPage` | `PageHeader`, `ContactList` (email, phone, socials), organiser block | no form |
 
 ### Data-driven

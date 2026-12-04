@@ -1,9 +1,8 @@
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
-import { VENUE, VENUE_NOTICE } from '../data/venue.js';
+import { VENUE } from '../data/venue.js';
 import { AWAITING } from '../data/site.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
-import { StatusNotice } from '../components/ui/StatusNotice.jsx';
 import { ButtonLink } from '../components/ui/Button.jsx';
 import { TextLink } from '../components/ui/TextLink.jsx';
 import './Venue.css';
@@ -26,8 +25,6 @@ export default function VenuePage() {
       <section className="section venue-page" aria-label="Venue details">
         <div className="container venue-page__grid">
           <div className="venue-page__card">
-            <StatusNotice variant="awaiting">{VENUE_NOTICE}</StatusNotice>
-
             <h2 className="venue-page__name">{VENUE.name}</h2>
             <address className="venue-page__address">
               {VENUE.addressLines.map((line) => (

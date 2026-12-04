@@ -23,7 +23,7 @@ Rule: one component per task; each task ends with browser review + owner approva
 | 3.2 `SiteHeader` | | 3.1, 2.3 | Component criteria | P0 | M | Menu a11y |
 | 3.3 `SiteFooter` | | 3.1 | links = nav subset | P1 | S | Unconfirmed contact data |
 | 3.4 `AnnouncementStrip` | | 2.3 | dismiss works | P2 | S | — |
-| 3.5 `NotFoundPage` + `StatusNotice` | | 3.1 | 404 criteria | P1 | S | — |
+| 3.5 `NotFoundPage` | | 3.1 | 404 criteria | P1 | S | — |
 
 ## Phase 4 — Homepage (one section per task, in order)
 | Task | Component | Deps | Pri | Cx | Risks |

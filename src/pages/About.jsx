@@ -3,7 +3,6 @@ import { SITE } from '../data/site.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { Eyebrow } from '../components/ui/Eyebrow.jsx';
 import { SectionHeading } from '../components/ui/SectionHeading.jsx';
-import { StatusNotice } from '../components/ui/StatusNotice.jsx';
 import './About.css';
 
 const DESCRIPTION =
@@ -87,15 +86,6 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="section about-status" aria-label="Programme status">
-        <div className="container">
-          <StatusNotice variant="awaiting">
-            The 2027 dates and venue are published once the committee confirms them. Event fees, prizes and
-            coordinators are already listed on each event page.
-          </StatusNotice>
         </div>
       </section>
     </>

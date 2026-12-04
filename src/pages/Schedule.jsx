@@ -3,7 +3,6 @@ import { EVENTS } from '../data/events.js';
 import { getEvent } from '../lib/events.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
-import { StatusNotice } from '../components/ui/StatusNotice.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { ButtonLink } from '../components/ui/Button.jsx';
 import './Schedule.css';
@@ -64,9 +63,6 @@ export default function SchedulePage() {
             </EmptyState>
           ) : (
             <>
-              <StatusNotice variant="awaiting">
-                Times are shown as published by the organisers. Check back for changes close to the festival.
-              </StatusNotice>
               <div className="schedule-page__days">
                 {groups.map((group) => (
                   <section className="schedule-day" key={group.date} aria-label={formatDay(group.date)}>

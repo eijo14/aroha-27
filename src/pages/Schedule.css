@@ -2,7 +2,6 @@
   .schedule-page__days {
     display: grid;
     gap: var(--space-7);
-    margin-top: var(--space-6);
   }
 
   .schedule-day {

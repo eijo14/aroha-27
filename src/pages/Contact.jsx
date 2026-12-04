@@ -3,7 +3,6 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { CONTACT, CONTACT_NOTE } from '../data/contact.js';
 import { AWAITING } from '../data/site.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
-import { StatusNotice } from '../components/ui/StatusNotice.jsx';
 import { TextLink } from '../components/ui/TextLink.jsx';
 import './Contact.css';
 
@@ -24,11 +23,6 @@ export default function ContactPage() {
       <section className="section contact-page" aria-label="Contact details">
         <div className="container contact-page__grid">
           <div className="contact-page__primary">
-            <StatusNotice>
-              These channels were published for the 2026 edition and are awaiting confirmation for 2027.
-              Please introduce yourself clearly if you write.
-            </StatusNotice>
-
             <ul className="contact-list">
               <li className="contact-list__item">
                 <span className="contact-list__label">Email</span>

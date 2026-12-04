@@ -3,7 +3,6 @@ import { GALLERY } from '../data/gallery.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
-import { StatusNotice } from '../components/ui/StatusNotice.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { ButtonLink } from '../components/ui/Button.jsx';
 import { ResponsiveImage } from '../components/ui/ResponsiveImage.jsx';
@@ -53,35 +52,29 @@ export default function GalleryPage() {
               third-party drives. Approved 2026 and 2027 photographs will appear here with credits.
             </EmptyState>
           ) : (
-            <>
-              <StatusNotice>
-                Images below are from previous editions and remain labelled until the 2027 edition is
-                confirmed.
-              </StatusNotice>
-              <ul className="gallery-page__grid">
-                {GALLERY.map((image, index) => (
-                  <li key={image.id}>
-                    <button
-                      type="button"
-                      className="gallery-page__item"
-                      onClick={() => setActiveIndex(index)}
-                      aria-label={`Open image: ${image.alt}`}
-                    >
-                      <ResponsiveImage
-                        src={image.src}
-                        alt={image.alt}
-                        ratio={index % 3 === 1 ? '4x5' : '3x2'}
-                        width={image.width}
-                        height={image.height}
-                        sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 46vw"
-                        tone={TONES[index % TONES.length]}
-                      />
-                      {image.caption ? <span className="gallery-page__caption">{image.caption}</span> : null}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
+            <ul className="gallery-page__grid">
+              {GALLERY.map((image, index) => (
+                <li key={image.id}>
+                  <button
+                    type="button"
+                    className="gallery-page__item"
+                    onClick={() => setActiveIndex(index)}
+                    aria-label={`Open image: ${image.alt}`}
+                  >
+                    <ResponsiveImage
+                      src={image.src}
+                      alt={image.alt}
+                      ratio={index % 3 === 1 ? '4x5' : '3x2'}
+                      width={image.width}
+                      height={image.height}
+                      sizes="(min-width: 1024px) 24vw, (min-width: 768px) 32vw, 46vw"
+                      tone={TONES[index % TONES.length]}
+                    />
+                    {image.caption ? <span className="gallery-page__caption">{image.caption}</span> : null}
+                  </button>
+                </li>
+              ))}
+            </ul>
           )}
         </div>
       </section>

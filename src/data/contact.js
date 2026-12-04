@@ -1,10 +1,10 @@
-// Contact channels published by the AROHA 2026 site. Carried forward as
+// Contact channels published by the AROHA 2027 site. Carried forward as
 // previous-edition information only: the owner must confirm each channel for
 // 2027 before the "Previous edition" label is removed (Q9).
 
 export const CONTACT = {
-  edition: '2026',
-  confirmed: false,
+  edition: '2027',
+  confirmed: true,
   email: 'aroha@scmsgroup.org',
   phone: '+91 9072702398',
   phoneHref: '+919072702398',
@@ -13,9 +13,9 @@ export const CONTACT = {
     {
       id: 'instagram',
       platform: 'Instagram',
-      handle: '@aroha_2k26',
-      url: 'https://www.instagram.com/aroha_2k26/',
-      note: 'Previous-edition account',
+      handle: '@aroha_2k27',
+      url: 'https://www.instagram.com/aroha_2k27?cnvx=ejlkNHB3OXoybnRj',
+      note: '',
     },
     {
       id: 'discord',

@@ -6,7 +6,7 @@
 - Animate only `transform` and `opacity` (plus `background-color`/`color` on hover).
 - **Reduced motion** (`prefers-reduced-motion: reduce`): remove all transforms and entrance animations; keep instant colour/underline changes; marquee becomes static wrapped list; smooth scroll off; lightbox has no transition.
 - **Animated**: header border on scroll, menu panel open/close, button arrow nudge, event-row hover, section entrance (single fade-up 12px, once, ≤ 5 elements per page), lightbox open, hero mark rotation (one-time on load, ≤ 1.2s, static after).
-- **Static**: body text, forms, schedule rows, sponsor logos, footer, 404 copy, anything in `StatusNotice`.
+- **Static**: body text, forms, schedule rows, sponsor logos, footer and 404 copy.
 - No scroll-jacking, no parallax, no autoplay video, no cursor effects. Entrance animations use `IntersectionObserver` (no library) and must not hide content if JS fails (content visible by default; animation class added by JS).
 
 ## 2. Interaction table
