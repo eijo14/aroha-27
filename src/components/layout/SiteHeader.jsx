@@ -215,7 +215,7 @@ export function SiteHeader() {
             {PRIMARY_CTA.label}
           </ButtonLink>
           <p className="site-header__panel-note">
-            AROHA 2027 — KALEIDOSCOPE. Dates and venue await official confirmation.
+            AROHA 2027. Dates and venue await official confirmation.
           </p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { AnnouncementStrip } from './AnnouncementStrip.jsx';
 import { SiteHeader } from './SiteHeader.jsx';
@@ -9,8 +9,13 @@ import './AppShell.css';
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
+  const previousLocation = useRef({ pathname, hash });
 
   useEffect(() => {
+    const isInitialLocation =
+      previousLocation.current.pathname === pathname && previousLocation.current.hash === hash;
+    previousLocation.current = { pathname, hash };
+
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
@@ -20,6 +25,7 @@ function RouteEffects() {
     }
 
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    if (isInitialLocation) return undefined;
 
     // Lazy routes mount their heading after this effect runs, so retry briefly.
     let cancelled = false;

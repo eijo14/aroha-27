@@ -9,7 +9,7 @@ import { GalleryPreview } from '../components/sections/GalleryPreview.jsx';
 import { FinalCta } from '../components/sections/FinalCta.jsx';
 
 const DESCRIPTION =
-  'AROHA 2027 — KALEIDOSCOPE. A college cultural festival of dance, music, image-making, technology and sport. 2027 details as confirmed.';
+  'AROHA 2027. A college cultural festival of dance, music, image-making, technology and sport. 2027 details as confirmed.';
 
 export default function Home() {
   useDocumentMeta({ title: '', description: DESCRIPTION });

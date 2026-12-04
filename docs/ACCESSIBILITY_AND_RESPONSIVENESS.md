@@ -42,9 +42,9 @@ Mobile-first. Breakpoints (min-width): 480, 768, 1024, 1280, 1680.
 | `FeaturedEvents` | list rows, no preview | list + static image | list + hover preview |
 | `AboutPreview` | stacked | 2 cols | 2 cols |
 | `GalleryPreview` | 2-col grid | 3-col | asymmetric mosaic |
-| `EventsPage` carousel | 22rem+ stage; swipe horizontally while page scrolls vertically | responsive circular track | larger curved track |
+| `EventsPage` event cards | Native horizontal track; all-events loops, category filters end naturally | 2-column grid | 3–4-column grid |
 | `EventDetailPage` | image → title → facts → related | 2 cols | 7/5 split, facts sticky |
-| `EventCarousel` | swipe + mouse drag, keyboard-accessible event controls, no page-level horizontal overflow | responsive canvas | responsive canvas |
+| `EventsPage` event cards | Native touch momentum and snapping; only one copy is keyboard/AT-accessible; no page-level horizontal overflow | Grid links remain keyboard-accessible | Grid links remain keyboard-accessible |
 | `SchedulePage` | day accordion-less stacked list; time above title | row layout | row layout, time column |
 | `GalleryGrid` | 2 col | 3 col | 4 col mixed ratios |
 | `SponsorsPage` | 2-up logos | 3-up | 4-up per tier |

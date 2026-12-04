@@ -40,6 +40,20 @@
     font-size: var(--fs-body-lg);
   }
 
+  .event-detail__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+  }
+
+  @media (min-width: 480px) {
+    .event-detail__actions .btn.btn--register {
+      width: auto;
+      min-width: 15rem;
+    }
+  }
+
   .event-detail__tags {
     display: flex;
     flex-wrap: wrap;

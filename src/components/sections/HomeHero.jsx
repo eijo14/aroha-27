@@ -20,7 +20,7 @@ export function HomeHero() {
             <span className="hero__title-line hero__year">2027</span>
           </h1>
           <p className="hero__theme">
-            <span className="hero__theme-word flicker-in">{SITE.theme}</span>
+            <span className="hero__theme-word flicker-in">College cultural festival</span>
             <span className="hero__tagline">{SITE.tagline}</span>
           </p>
           <p className="hero__lede">

@@ -17,7 +17,7 @@ export function FinalCta() {
       <Reveal className="container container--wide final-cta__inner">
         <Eyebrow tone="ink">The next chapter</Eyebrow>
         <h2 className="final-cta__title" id="final-cta-title">
-          See you in the kaleidoscope.
+          See you at AROHA 2027.
         </h2>
         <p className="final-cta__text">
           The 2027 dates and venue will be shared when confirmed. In the meantime, explore all {EVENT_COUNT}{' '}

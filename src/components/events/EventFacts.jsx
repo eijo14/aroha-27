@@ -86,18 +86,6 @@ export function EventFacts({ event }) {
           ))}
         </section>
       ) : null}
-
-      {event.registration?.url ? (
-        <a
-          className="event-facts__register"
-          href={event.registration.url}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Register for this event
-          <span className="visually-hidden"> (opens in a new tab)</span>
-        </a>
-      ) : null}
     </div>
   );
 }

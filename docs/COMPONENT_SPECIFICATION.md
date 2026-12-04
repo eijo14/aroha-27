@@ -41,7 +41,7 @@ Process (mandatory): Research → Design proposal → Approval → Implement →
 ### Inner pages
 | Component | Parts | Notes |
 |---|---|---|
-| `EventsPage` | `PageHeader`, `CategoryFilter`, filtered `EventCarousel`, dynamic count, empty state | Confirmed 2027 lineup only |
+| `EventsPage` | `PageHeader`, `CategoryFilter`, responsive event cards, dynamic count, empty state | Confirmed 2027 lineup only |
 | `EventDetailPage` | Event heading, optional supplied event facts, `RelatedEvents` (same category, max 3), back link | Omit unavailable fields |
 | `SchedulePage` | `PageHeader`, `ScheduleDay` list (grouped by date; time, event, venue), empty state | no data → empty state |
 | `GalleryPage` | `PageHeader`, `StatusNotice`, `GalleryGrid`, `Lightbox` | |
@@ -63,7 +63,7 @@ Responsibilities · props · data · visual states · desktop/mobile layout · i
 **Lightbox** — Native `<dialog>` modal; opens from gallery button; ←/→ navigate, Esc closes, focus returns to trigger; caption + credit; image preloads neighbours; swipe on touch; wraps `prefers-reduced-motion` (no transitions).
 **EventFacts** — `<dl>`; render only available category, coordinator, eligibility, team size, registration fee/link, and prize money fields.
 **CategoryFilter** — Button group (`aria-pressed`), "All" default, updates list without route change; URL `?category=` for shareability; empty-result state with "Clear filter".
-**EventCarousel** — Circular WebGL carousel for the currently filtered events; card artwork uses the KALEIDOSCOPE palette and event initials, never stock photos. Mouse drag on desktop, swipe/drag on touch, arrow-key navigation, and event activation navigate to `/events/:id`; show grab/grabbing cursors for mouse input and preserve vertical page scrolling. Show each event only once for filters with five or fewer results. A horizontal image-card fallback is shown when WebGL2 is unavailable.
+**EventsPage event cards** — At mobile widths, use a native horizontal scroller with touch momentum and snapping. Only "All events" repeats the complete event list in three visual copies and recentres by one copy after scrolling; repeated copies are hidden from assistive technology and keyboard focus. A selected category renders only its matching events once and ends naturally at the last card. Changing the category returns the track to its beginning. Mouse drag is supported without taking over touch scrolling. At tablet and desktop widths, show the existing non-scrolling grid.
 
 ## 4. Existing-code issues to resolve per component
 Duplicate `<main>` (all pages) → AppShell; undefined CSS vars; 2 "empty-state" patterns; `.hero` prism art and `.gradient-word` (palette violation); dead CSS (`.intro-section`, `.pillar-*`, `.home-cta`, `.cta-orbit`, `.pass-*` if pass removed); `Navbar.css`/`Footer.css` minified on one line; unused `hero.png`, `react.svg`, `vite.svg`; `<link rel="preload" as="font" />` with no href.

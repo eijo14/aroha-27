@@ -29,7 +29,7 @@ export function FestivalIntro() {
             The competitions, stages and rooms of AROHA sit side by side: a dance floor next to a
             console, a darkroom next to a debate. Walk between them and the pattern changes each time.
           </p>
-          <TextLink to="/about">Why KALEIDOSCOPE</TextLink>
+          <TextLink to="/about">Why AROHA</TextLink>
         </Reveal>
       </div>
     </section>

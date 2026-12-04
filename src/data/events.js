@@ -2,10 +2,17 @@
 // Committee data supplies the organising departments, fees, prizes, and faculty
 // coordinators; supplied updates provide additional student coordinators.
 // categoryId uses the site's eight-category display taxonomy.
+//
+// registrationUrl is the single place to add an event's registration form.
+// Paste the full https link (for example a Google Forms link) and the event's
+// Register now button starts opening it in a new tab. Leave it null until the
+// form exists; the card then shows a disabled "Registration opening soon".
+// Never invent a link.
 
 export const EVENTS = [
   {
     id: 'group-dance',
+    registrationUrl: null,
     title: 'Group Dance',
     image: {
       src: '/images/events/group-dance.jpg',
@@ -22,6 +29,7 @@ export const EVENTS = [
   },
   {
     id: 'band',
+    registrationUrl: null,
     title: 'Band',
     image: {
       src: '/images/events/band.avif',
@@ -39,6 +47,7 @@ export const EVENTS = [
   },
   {
     id: 'theme-walk',
+    registrationUrl: null,
     title: 'Theme Walk',
     image: {
       src: '/images/events/theme-walk.jpg',
@@ -69,6 +78,7 @@ export const EVENTS = [
   },
   {
     id: '3s-football',
+    registrationUrl: null,
     title: "3's Football",
     image: {
       src: '/images/events/3s-football.webp',
@@ -85,6 +95,7 @@ export const EVENTS = [
   },
   {
     id: 'tech-hunt',
+    registrationUrl: null,
     title: 'Tech Hunt',
     image: {
       src: '/images/events/tech-hunt.avif',
@@ -119,6 +130,7 @@ export const EVENTS = [
   },
   {
     id: 'gaming-individual-event',
+    registrationUrl: null,
     title: 'Gaming – Individual Event',
     image: {
       src: '/images/events/gaming-individual.jpg',
@@ -134,6 +146,7 @@ export const EVENTS = [
   },
   {
     id: 'gaming-team-event',
+    registrationUrl: null,
     title: 'Gaming – Team Event',
     image: {
       src: '/images/events/gaming-team.jpg',
@@ -163,6 +176,7 @@ export const EVENTS = [
   },
   {
     id: 'imaginate',
+    registrationUrl: null,
     title: 'Imaginate',
     image: {
       src: '/images/events/imaginate.webp',
@@ -178,6 +192,7 @@ export const EVENTS = [
   },
   {
     id: 'reel-rush',
+    registrationUrl: null,
     title: 'Reel Rush',
     image: {
       src: '/images/events/reel-rush.jpg',
@@ -202,6 +217,7 @@ export const EVENTS = [
   },
   {
     id: 'best-manager',
+    registrationUrl: null,
     title: 'Best Manager',
     image: {
       src: '/images/events/best-manager.jpg',
@@ -224,6 +240,7 @@ export const EVENTS = [
   },
   {
     id: 'marketing-game',
+    registrationUrl: null,
     title: 'Marketing Game',
     image: {
       src: '/images/events/marketing-game.jpg',
@@ -248,6 +265,7 @@ export const EVENTS = [
   },
   {
     id: 'quiz',
+    registrationUrl: null,
     title: 'Quiz',
     image: {
       src: '/images/events/quiz.jpg',
@@ -263,6 +281,7 @@ export const EVENTS = [
   },
   {
     id: 'mime',
+    registrationUrl: null,
     title: 'Mime',
     image: {
       src: '/images/events/mime.webp',
@@ -286,6 +305,7 @@ export const EVENTS = [
   },
   {
     id: 'photography',
+    registrationUrl: null,
     title: 'Photography',
     image: {
       src: '/images/events/photography.jpg',
@@ -301,6 +321,7 @@ export const EVENTS = [
   },
   {
     id: 'treasure-hunt',
+    registrationUrl: null,
     title: 'Treasure Hunt',
     image: {
       src: '/images/events/treasure-hunt.jpg',
@@ -325,6 +346,7 @@ export const EVENTS = [
   },
   {
     id: 'observation-accuracy',
+    registrationUrl: null,
     title: 'Observation Accuracy',
     image: {
       src: '/images/events/observation-accuracy.jpg',

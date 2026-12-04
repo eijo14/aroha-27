@@ -25,9 +25,7 @@ export function SiteFooter() {
             <KaleidoMark variant="glyph" size={28} />
             <span>AROHA 2027</span>
           </Link>
-          <p className="site-footer__theme">
-            {SITE.theme} <span aria-hidden="true">·</span> {SITE.tagline}
-          </p>
+          <p className="site-footer__theme">{SITE.tagline}</p>
           <p className="site-footer__note">
             Explore the confirmed AROHA 2027 lineup, with supplied fees, prizes and coordinators. Festival
             dates and venue will be updated when officially announced.
@@ -87,7 +85,7 @@ export function SiteFooter() {
 
       <div className="container container--wide site-footer__bottom">
         <p>© {year} AROHA.</p>
-        <p className="site-footer__sig">KALEIDOSCOPE — every shade of you</p>
+        <p className="site-footer__sig">AROHA 2027</p>
       </div>
     </footer>
   );

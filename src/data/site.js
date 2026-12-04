@@ -6,14 +6,14 @@ export const SITE = {
   name: 'AROHA',
   edition: '2027',
   fullName: 'AROHA 2027',
-  theme: 'KALEIDOSCOPE',
+  // The 2027 identity is AROHA itself; no separate theme word is published.
   tagline: 'Every shade of you',
   // Tagline wording comes from the project brief and is pending owner sign-off (Q11).
   taglineConfirmed: false,
   description:
-    'AROHA is a college cultural festival. The 2027 edition takes the KALEIDOSCOPE as its identity: dance, music, image-making, technology and sport, held up to the light together.',
+    'AROHA is a college cultural festival. The 2027 edition brings dance, music, image-making, technology and sport together on one campus.',
   intro:
-    'A kaleidoscope does not invent its colours. It rearranges them. AROHA 2027 borrows that idea: the same fragments — movement, sound, image, nerve — turned until a new pattern appears.',
+    'AROHA 2027 is assembled from fragments — movement, sound, image, nerve — arranged side by side until a new pattern appears.',
   dates: {
     start: null,
     end: null,

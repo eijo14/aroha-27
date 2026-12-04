@@ -88,25 +88,6 @@
     font-size: 0.8125rem;
   }
 
-  .event-facts__register {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 44px;
-    padding-inline: var(--space-5);
-    border: 1px solid var(--tone);
-    border-radius: var(--radius-pill, 999px);
-    color: var(--text-1);
-    font-size: var(--fs-caption);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .event-facts__register:hover {
-    background: color-mix(in srgb, var(--tone) 16%, transparent);
-  }
-
   @media (max-width: 479px) {
     .event-facts__row {
       grid-template-columns: minmax(0, 1fr);

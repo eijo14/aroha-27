@@ -5,10 +5,11 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { Eyebrow } from '../components/ui/Eyebrow.jsx';
 import { ResponsiveImage } from '../components/ui/ResponsiveImage.jsx';
 import { EventFacts } from '../components/events/EventFacts.jsx';
+import { RegisterButton } from '../components/events/RegisterButton.jsx';
 import NotFoundPage from './NotFound.jsx';
 import './EventDetails.css';
 
-const DESCRIPTION_SUFFIX = 'AROHA 2027, KALEIDOSCOPE.';
+const DESCRIPTION_SUFFIX = 'AROHA 2027.';
 
 export default function EventDetailPage() {
   const { id } = useParams();
@@ -43,6 +44,9 @@ export default function EventDetailPage() {
         {event.description || event.subtitle ? (
           <p className="event-detail__summary">{event.description ?? event.subtitle}</p>
         ) : null}
+        <div className="event-detail__actions">
+          <RegisterButton event={event} />
+        </div>
       </header>
 
       <div className="container event-detail__grid">

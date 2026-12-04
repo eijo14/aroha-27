@@ -38,7 +38,7 @@ All criteria are pass/fail. IDs referenced from DEVELOPMENT_ROADMAP.
 | `DateAnnouncement` | Renders "To be announced" when unconfirmed; unit test via data fixture flips to date |
 | `FeaturedEvents` | 5–6 rows, each ≥ 56px tall, link text includes event title |
 | `ResponsiveImage` | width/height or ratio set (CLS 0 contribution); fallback tile on 404 image |
-| `EventCarousel` | all filtered events are keyboard accessible; category filters show correct counts; selected event opens its detail route; mouse drag works at desktop width; touch swipe works at 390px without page-level horizontal overflow |
+| `EventsPage` event cards | At 390px, "All events" loops in both directions without gaps or blank space while native touch momentum and snapping remain active; a category filter shows only its matching events once and stops at the last card; changing filters resets to the first card; card and registration links retain the correct event; mouse drag and keyboard access work; desktop remains a non-scrolling grid |
 | `Lightbox` | ←/→ move; Esc closes; focus trap native; swipe works on touch emulation |
 | `EventFacts` | 6 `<dt>` present always |
 

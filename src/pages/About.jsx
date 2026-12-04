@@ -7,7 +7,7 @@ import { StatusNotice } from '../components/ui/StatusNotice.jsx';
 import './About.css';
 
 const DESCRIPTION =
-  'AROHA is a college cultural festival. The 2027 edition takes KALEIDOSCOPE as its identity: fragments of talent arranged into one pattern.';
+  'AROHA is a college cultural festival. The 2027 edition brings different fragments of campus talent together into one programme.';
 
 const PRINCIPLES = [
   {
@@ -35,7 +35,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="A festival of fragments."
-        intro="AROHA is a college cultural festival. The 2027 edition borrows its identity from the kaleidoscope: different pieces, held to the light, rearranged into something you have not seen before."
+        intro="AROHA is a college cultural festival. The 2027 edition brings different pieces together — movement, sound, image and nerve — into one programme."
       />
 
       <section className="section about-story" aria-labelledby="about-story-title">
@@ -43,7 +43,7 @@ export default function AboutPage() {
           <div className="about-story__aside">
             <Eyebrow>The idea</Eyebrow>
             <h2 className="about-story__title" id="about-story-title">
-              What a kaleidoscope actually does.
+              How the pieces fit together.
             </h2>
             <span className="about-story__stack" aria-hidden="true">
               <span />
@@ -55,8 +55,8 @@ export default function AboutPage() {
 
           <div className="about-story__prose">
             <p className="about-story__lede">
-              A kaleidoscope does not invent its colours. It rearranges them. Turn the tube and the same
-              fragments fall into a different pattern — familiar pieces, unrecognisable picture.
+              AROHA does not invent its colours; it gathers them. Move through the programme and the same
+              fragments fall into a different pattern — familiar pieces, a new picture.
             </p>
             <p>
               That is the idea behind {SITE.fullName}. The festival is made of separate things: a dance floor
@@ -64,11 +64,11 @@ export default function AboutPage() {
               own. Held up together, they become the festival.
             </p>
             <p>
-              {SITE.theme} is also a way of describing the people in it. Every participant brings a different
+              The festival is also a way of describing the people in it. Every participant brings a different
               shade of themselves — and the programme only works because those shades sit side by side.
             </p>
             <p className="about-story__quote">“{SITE.tagline}”</p>
-            <p className="about-story__attribution">{SITE.theme}, 2027</p>
+            <p className="about-story__attribution">AROHA 2027</p>
           </div>
         </div>
       </section>

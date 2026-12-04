@@ -1,35 +1,69 @@
 import { Link } from 'react-router-dom';
 import { getCategory, getEventInitials } from '../../lib/events.js';
 import { ResponsiveImage } from '../ui/ResponsiveImage.jsx';
+import { RegisterButton } from './RegisterButton.jsx';
 import './EventTile.css';
 
-export function EventTile({ event }) {
+const INR = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 0,
+});
+
+/**
+ * `decorative` marks the repeated copies that make the mobile carousel loop:
+ * they stay visible and clickable, but are kept out of the tab order and the
+ * accessibility tree so the real set of events is announced only once.
+ */
+export function EventTile({ event, decorative = false }) {
   const category = getCategory(event.categoryId);
+  const detailPath = `/events/${event.id}`;
 
   return (
-    <Link to={`/events/${event.id}`} className={`event-tile tone-${category.tone}`}>
-      <span className="event-tile__media">
+    <article className={`event-tile tone-${category.tone}`} aria-hidden={decorative || undefined}>
+      <Link to={detailPath} className="event-tile__media" tabIndex={-1} aria-hidden="true">
         {event.image ? (
           <ResponsiveImage
             src={event.image.src}
             alt={event.image.alt}
-            ratio="4x5"
-            sizes="(min-width: 1200px) 23vw, (min-width: 768px) 30vw, 45vw"
+            ratio="3x2"
+            sizes="(min-width: 1280px) 22vw, (min-width: 900px) 30vw, (min-width: 768px) 45vw, 80vw"
             tone={category.tone}
             width={event.image.width}
             height={event.image.height}
           />
         ) : (
-          <span className="event-tile__initial" aria-hidden="true">
-            {getEventInitials(event.title)}
-          </span>
+          <span className="event-tile__initial">{getEventInitials(event.title)}</span>
         )}
-      </span>
-      <span className="event-tile__body">
-        <span className="event-tile__category">{category.label}</span>
-        <span className="event-tile__title">{event.title}</span>
-        {event.subtitle ? <span className="event-tile__subtitle">{event.subtitle}</span> : null}
-      </span>
-    </Link>
+      </Link>
+
+      <div className="event-tile__body">
+        <p className="event-tile__category">{category.label}</p>
+        <h3 className="event-tile__title">
+          <Link to={detailPath} className="event-tile__title-link" tabIndex={decorative ? -1 : undefined}>
+            {event.title}
+          </Link>
+        </h3>
+        {event.subtitle ? <p className="event-tile__subtitle">{event.subtitle}</p> : null}
+        {event.description ? <p className="event-tile__description">{event.description}</p> : null}
+
+        <dl className="event-tile__facts">
+          {event.fee ? (
+            <div className="event-tile__fact">
+              <dt>Entry</dt>
+              <dd>{event.fee}</dd>
+            </div>
+          ) : null}
+          {event.prize?.first ? (
+            <div className="event-tile__fact">
+              <dt>First prize</dt>
+              <dd>{INR.format(event.prize.first)}</dd>
+            </div>
+          ) : null}
+        </dl>
+
+        <RegisterButton event={event} className="event-tile__register" tabIndex={decorative ? -1 : undefined} />
+      </div>
+    </article>
   );
 }

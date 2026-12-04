@@ -4,4 +4,11 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+      host : '0.0.0.0',
+      allowedHosts: [
+        'tennessee-hoping-disks-each.trycloudflare.com',
+        'jumping-atmosphere-pollution-bulk.trycloudflare.com'
+      ]
+  }
 })

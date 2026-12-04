@@ -1,0 +1,30 @@
+@layer components {
+  .btn.btn--register {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.75rem 1.25rem;
+    border-color: color-mix(in srgb, var(--accent) 48%, transparent);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--text-1);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    box-shadow: none;
+  }
+
+  .btn.btn--register:hover {
+    border-color: var(--accent-hi);
+    background: color-mix(in srgb, var(--accent) 24%, transparent);
+    color: var(--text-1);
+    box-shadow: 0 0 1.5rem color-mix(in srgb, var(--accent) 24%, transparent);
+  }
+
+  .btn.btn--register--pending,
+  .btn.btn--register:disabled {
+    opacity: 1;
+    border-color: var(--line);
+    background: rgba(244, 240, 255, 0.035);
+    color: var(--text-3);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+}

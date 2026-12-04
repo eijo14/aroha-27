@@ -9,9 +9,9 @@ export function AboutPreview() {
       <div className="container about-preview__grid">
         <Reveal className="about-preview__mark">
           <span className="about-preview__word" aria-hidden="true">
-            KALEIDO
+            EVERY
             <br />
-            SCOPE
+            SHADE
           </span>
           <span className="about-preview__stack" aria-hidden="true">
             <span />
@@ -28,7 +28,7 @@ export function AboutPreview() {
           </h2>
           <p>
             AROHA is a college cultural festival: a few days when the campus gives itself over to
-            competitions, stages, rooms and noise. The 2027 edition takes KALEIDOSCOPE as its identity.
+            competitions, stages, rooms and noise. The 2027 edition brings all of it together under one identity.
           </p>
           <p>
             No two perspectives are the same. No two creative journeys look alike. The festival is a space

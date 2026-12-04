@@ -1,14 +1,19 @@
+import { useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { EVENT_CATEGORIES } from '../data/eventCategories.js';
 import { EVENTS } from '../data/events.js';
 import { EVENT_COUNT, filterEventsByCategory } from '../lib/events.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
+import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { CategoryFilter } from '../components/events/CategoryFilter.jsx';
-import { EventCarousel } from '../components/events/EventCarousel.jsx';
+import { EventTile } from '../components/events/EventTile.jsx';
+import { useDragScroll } from '../components/events/useDragScroll.js';
 import './Events.css';
+
+const CAROUSEL_QUERY = '(max-width: 767.98px)';
 
 const COUNTS = {
   all: EVENT_COUNT,
@@ -23,6 +28,22 @@ const COUNTS = {
 const DESCRIPTION =
   'Every competition at AROHA 2027, across eight categories. Explore the events, coordinators, registration fees and prize money.';
 
+/**
+ * Below 768px the list becomes a native horizontal scroller, repeated three
+ * times so it can be dragged endlessly in both directions. The outer copies are
+ * visual only (`decorative`), so the keyboard and assistive technology still see
+ * a single set of events.
+ */
+function buildCards(events, loop) {
+  if (!loop) return events.map((event) => ({ event, key: event.id, decorative: false }));
+
+  return [...events, ...events, ...events].map((event, index) => ({
+    event,
+    key: `${event.id}-${index}`,
+    decorative: index < events.length || index >= events.length * 2,
+  }));
+}
+
 export default function EventsPage() {
   useDocumentMeta({ title: 'Events', description: DESCRIPTION });
 
@@ -30,6 +51,15 @@ export default function EventsPage() {
   const requested = params.get('category') ?? 'all';
   const active = requested === 'all' || EVENT_CATEGORIES.some((item) => item.id === requested) ? requested : 'all';
   const events = filterEventsByCategory(active);
+
+  // Below 768px the same list becomes a native horizontal scroller, so the
+  // track is focusable and mouse-draggable only there.
+  const isCarousel = useMediaQuery(CAROUSEL_QUERY);
+  const loop = isCarousel && active === 'all' && events.length > 1;
+  const cards = buildCards(events, loop);
+
+  const [track, setTrack] = useState(null);
+  useDragScroll(track, { loop, count: events.length, resetKey: active });
 
   const setCategory = (categoryId) => {
     const next = new URLSearchParams(params);
@@ -48,25 +78,37 @@ export default function EventsPage() {
         title="Events"
         intro={DESCRIPTION}
         meta={<span className="page-header__note">{EVENT_COUNT} events</span>}
+        wide
       />
 
       <section className="section events-page" aria-label="Events">
-        <div className="container">
+        <div className="container container--wide">
           <CategoryFilter active={active} counts={COUNTS} onChange={setCategory} />
 
-          <p className="events-page__count" aria-live="polite">
-            {events.length} of {EVENT_COUNT} events
-          </p>
+          <div className="events-page__bar">
+            <p className="events-page__count" aria-live="polite">
+              {events.length} of {EVENT_COUNT} events
+            </p>
+            <p className="events-page__hint">
+              {isCarousel
+                ? 'Swipe through the cards, then select one for coordinators and full details.'
+                : 'Select an event to see its coordinators and full details.'}
+            </p>
+          </div>
 
           {events.length > 0 ? (
-            <>
-              <p className="events-page__hint">
-                Hover to pause. Swipe or drag through the lineup. Select an event to view its details.
-              </p>
-              <div className="events-page__stage">
-                <EventCarousel events={events} />
-              </div>
-            </>
+            <ul
+              className="events-grid"
+              ref={setTrack}
+              tabIndex={isCarousel ? 0 : undefined}
+              aria-label={isCarousel ? 'Event cards, scroll horizontally' : undefined}
+            >
+              {cards.map(({ event, key, decorative }) => (
+                <li key={key}>
+                  <EventTile event={event} decorative={decorative} />
+                </li>
+              ))}
+            </ul>
           ) : (
             <EmptyState
               eyebrow="No match"

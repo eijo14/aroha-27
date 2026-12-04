@@ -1,6 +1,18 @@
 @layer components {
-  .events-page__count {
+  .events-page {
+    padding-top: clamp(2.5rem, 2rem + 2vw, 4rem);
+  }
+
+  .events-page__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-5);
     margin-bottom: var(--space-5);
+  }
+
+  .events-page__count {
     color: var(--text-3);
     font-size: var(--fs-caption);
     letter-spacing: 0.06em;
@@ -9,33 +21,108 @@
   }
 
   .events-page__hint {
-    margin-bottom: var(--space-4);
     color: var(--text-3);
     font-size: var(--fs-caption);
     line-height: 1.5;
-    text-align: center;
   }
 
-  .events-page__stage {
-    position: relative;
-    margin-top: var(--space-4);
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 0;
-    background:
-      radial-gradient(ellipse at 50% 52%, rgba(139, 92, 246, 0.16), transparent 68%),
-      linear-gradient(155deg, rgba(22, 17, 42, 0.9), rgba(8, 6, 15, 0.96));
-    box-shadow: inset 0 1px 0 rgba(244, 240, 255, 0.05), var(--glow-soft);
+  /*
+   * Mobile first: one native horizontal scroller. No carousel library, no
+   * touch handlers — the browser owns momentum, snapping and overscroll.
+   * Negative margins bleed the track to the viewport edge so a sliver of the
+   * next card stays visible, while the page itself never scrolls sideways.
+   */
+  .events-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-4);
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
   }
 
-  .events-page__carousel {
-    height: clamp(24rem, 55vw, 42rem);
+  @media (prefers-reduced-motion: no-preference) {
+    .events-grid {
+      scroll-behavior: smooth;
+    }
   }
 
-  @media (max-width: 600px) {
-    .events-page__carousel {
-      height: clamp(22rem, 54vh, 30rem);
-      height: clamp(22rem, 54svh, 30rem);
+  .events-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .events-grid > li {
+    display: flex;
+    flex: 0 0 min(78vw, 20rem);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .events-grid > li > .event-tile {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .events-grid img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  /*
+   * During a drag (and the flick that follows it) the browser must not fight the
+   * manual offset: snapping is off, no smoothing is applied, and the cards stop
+   * receiving pointer events so hovering across the track cannot repaint their
+   * shadows and scale on every frame.
+   */
+  .events-grid.is-dragging {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+
+  .events-grid.is-dragging > li {
+    pointer-events: none;
+  }
+
+  /* Tablet and up: the existing grid. */
+  @media (min-width: 768px) {
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-5) var(--space-4);
+      margin-inline: 0;
+      padding-inline: 0;
+      overflow: visible;
+      scroll-snap-type: none;
+      cursor: auto;
+    }
+
+    .events-grid > li {
+      flex: initial;
+      scroll-snap-align: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .events-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-6) var(--space-5);
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .events-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-6);
     }
   }
 }

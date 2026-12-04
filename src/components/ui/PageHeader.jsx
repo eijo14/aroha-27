@@ -1,10 +1,10 @@
 import { Eyebrow } from './Eyebrow.jsx';
 import './PageHeader.css';
 
-export function PageHeader({ eyebrow, title, intro, meta, children }) {
+export function PageHeader({ eyebrow, title, intro, meta, children, wide = false }) {
   return (
     <header className="page-header">
-      <div className="container">
+      <div className={wide ? 'container container--wide' : 'container'}>
         {eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
         <h1 className="page-header__title">{title}</h1>
         <div className="page-header__body">

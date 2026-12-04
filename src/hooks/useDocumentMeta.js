@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-const SITE_TITLE = 'AROHA 2027 — KALEIDOSCOPE';
+const SITE_TITLE = 'AROHA 2027 — College cultural festival';
 
 function upsertMeta(attribute, key, content) {
   if (!content) return;

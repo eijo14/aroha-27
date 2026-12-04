@@ -85,8 +85,13 @@ for (const event of EVENTS) {
       if (!member.name) fail(`events/${event.id}: student coordinator without a name`);
     }
   }
-  if (event.registration?.url && !/^https:\/\//.test(event.registration.url)) {
-    fail(`events/${event.id}: registration url must be https`);
+  if (!('registrationUrl' in event)) {
+    fail(`events/${event.id}: missing registrationUrl (use null until a form exists)`);
+  }
+  if (event.registrationUrl !== null && event.registrationUrl !== undefined) {
+    if (typeof event.registrationUrl !== 'string' || !/^https:\/\//.test(event.registrationUrl)) {
+      fail(`events/${event.id}: registrationUrl must be an https link or null`);
+    }
   }
 }
 
