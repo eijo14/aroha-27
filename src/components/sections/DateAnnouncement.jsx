@@ -4,6 +4,7 @@ import { useEventPhase } from '../../hooks/useEventPhase.js';
 import { Eyebrow } from '../ui/Eyebrow.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
 import { TextLink } from '../ui/TextLink.jsx';
+import { KaleidoField } from '../ui/KaleidoField.jsx';
 import { Countdown } from './Countdown.jsx';
 import './DateAnnouncement.css';
 
@@ -23,6 +24,7 @@ export function DateAnnouncement() {
 
   return (
     <section className="section section--ink-900 date-band" aria-labelledby="date-title">
+      <KaleidoField className="date-band__field" />
       <div className="container date-band__grid">
         <Reveal className="date-band__lead">
           <Eyebrow>Dates</Eyebrow>

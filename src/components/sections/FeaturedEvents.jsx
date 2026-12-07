@@ -13,6 +13,7 @@ import { SectionHeading } from '../ui/SectionHeading.jsx';
 import { ResponsiveImage } from '../ui/ResponsiveImage.jsx';
 import { TextLink } from '../ui/TextLink.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
+import { KaleidoField } from '../ui/KaleidoField.jsx';
 import './FeaturedEvents.css';
 
 export function FeaturedEvents() {
@@ -27,7 +28,7 @@ export function FeaturedEvents() {
         <SectionHeading
           id="featured-title"
           eyebrow="Programme"
-          title={`Featured events from ${eventInfo.fullName}.`}
+          title="Start here."
           aside={<TextLink to="/events">All {EVENT_COUNT} events</TextLink>}
         />
 
@@ -61,6 +62,7 @@ export function FeaturedEvents() {
             aria-hidden="true"
             key={active.id}
           >
+            <KaleidoField className="featured__preview-field" />
             {active.image ? (
               <ResponsiveImage
                 src={active.image.src}

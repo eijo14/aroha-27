@@ -1,7 +1,7 @@
 # TECHNICAL_ARCHITECTURE — AROHA 2027
 
 ## 1. Verified stack (package.json @ `ebab4ab`)
-React ^19.3.1, react-dom ^19.3.1, react-router-dom ^7.18.7, lucide-react ^1.84.0; Vite ^8.4.0, @vitejs/plugin-react ^6.3.0, ESLint ^10.15 (+ react-hooks, react-refresh). JavaScript, plain CSS, `BrowserRouter`. Scripts: `dev`, `build`, `lint`, `preview`. Audit run 2026-12-01 in a clean clone: `npm ci` ok, `npm run lint` 0 errors, `npm run build` ok (JS 290.43 kB / 91.41 kB gzip, CSS 22.53 kB / 5.81 kB gzip), `npm audit --omit=dev`: 0 vulnerabilities. No new dependencies are proposed.
+React ^19.3.1, react-dom ^19.3.1, react-router-dom ^7.18.7, lucide-react ^1.84.0, lenis ^1.3.30 (smooth scrolling), motion ^15.0.1 (frame loop, no animation components); Vite ^8.4.0, @vitejs/plugin-react ^6.3.0, ESLint ^10.15 (+ react-hooks, react-refresh). JavaScript, plain CSS, `BrowserRouter`. Scripts: `dev`, `build`, `lint`, `preview`. Audit run 2026-12-01 in a clean clone: `npm ci` ok, `npm run lint` 0 errors, `npm run build` ok (JS 290.43 kB / 91.41 kB gzip, CSS 22.53 kB / 5.81 kB gzip), `npm audit --omit=dev`: 0 vulnerabilities. Smooth scrolling was added after that audit with `lenis` and `motion` only (DESIGN_SYSTEM §7.1); no further dependencies are proposed.
 
 ## 2. Repository audit
 | Area | Finding |

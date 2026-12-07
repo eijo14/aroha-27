@@ -4,17 +4,23 @@
     border-block: 1px solid var(--line);
   }
 
-  .date-band::before {
-    content: '';
+  /* A clipped facet of the emblem sits at the band's edge instead of a glow. */
+  .date-band__field {
     position: absolute;
-    top: -40%;
-    right: -10%;
-    width: min(38rem, 80vw);
-    height: min(38rem, 80vw);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(232, 121, 249, 0.22) 0%, rgba(232, 121, 249, 0) 70%);
-    filter: blur(50px);
+    top: 50%;
+    right: -16%;
+    width: min(44rem, 90vw);
+    color: var(--accent);
+    opacity: 0.16;
+    transform: translateY(-50%);
     pointer-events: none;
+  }
+
+  @media (max-width: 767px) {
+    .date-band__field {
+      right: -46%;
+      opacity: 0.1;
+    }
   }
 
   .date-band__grid {
@@ -55,8 +61,8 @@
 
   .date-band__venue {
     color: var(--text-3);
+    font-family: var(--font-secondary);
     font-size: var(--fs-label);
-    font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }

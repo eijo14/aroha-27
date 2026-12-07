@@ -1,10 +1,11 @@
-import { SITE } from '../../data/site.js';
 import { EVENTS } from '../../data/events.js';
 import { CATEGORY_COUNT, EVENT_COUNT } from '../../lib/events.js';
+import { eventInfo } from '../../lib/eventConfig.js';
 import { Eyebrow } from '../ui/Eyebrow.jsx';
 import { ButtonLink } from '../ui/Button.jsx';
-import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { Marquee } from '../ui/Marquee.jsx';
+import { KaleidoField } from '../ui/KaleidoField.jsx';
+import arohaLogo from '../../images/aroha-2027.png';
 import './HomeHero.css';
 
 const TICKER = EVENTS.map((event) => event.title);
@@ -12,41 +13,35 @@ const TICKER = EVENTS.map((event) => event.title);
 export function HomeHero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <div className="container container--wide hero__inner">
-        <div className="hero__copy">  
-          <Eyebrow>SSTM Presents</Eyebrow>
-          <h1 className="hero__title" id="hero-title">
-            <span className="hero__title-line hero__title-line--spectrum">AROHA</span>
-            <span className="hero__title-line hero__year">2027</span>
-          </h1>
-          <p className="hero__theme">
-            <span className="hero__theme-word flicker-in">College cultural festival</span>
-            <span className="hero__tagline">{SITE.tagline}</span>
-          </p>
-          <p className="hero__lede">
-            A college cultural festival built from fragments — movement, sound, image and nerve, turned
-            until a new pattern appears.
-          </p>
-          <div className="hero__actions">
-            <ButtonLink to="/events">Explore events</ButtonLink>
-            <ButtonLink to="/about" variant="secondary">
-              About AROHA
-            </ButtonLink>
-          </div>
-        </div>
+      <KaleidoField className="hero__field" />
+      <div className="container hero__inner">
+        <Eyebrow>SSTM Presents</Eyebrow>
 
         <div className="hero__mark">
-          <KaleidoMark size={520} />
+          <h1 className="hero__title" id="hero-title">
+            <img
+              className="hero__logo"
+              src={arohaLogo}
+              alt={eventInfo.fullName}
+            />
+          </h1>
+        </div>
+
+        <div className="hero__actions">
+          <ButtonLink to="/events">Explore events</ButtonLink>
+          <ButtonLink to="/about" variant="secondary">
+            About AROHA
+          </ButtonLink>
         </div>
 
         <dl className="hero__meta">
           <div className="hero__meta-item">
             <dt>Edition</dt>
-            <dd>AROHA 2027</dd>
+            <dd>{eventInfo.fullName}</dd>
           </div>
           <div className="hero__meta-item">
             <dt>Lineup</dt>
-            <dd>{EVENT_COUNT} events · 2027 lineup</dd>
+            <dd>{EVENT_COUNT} events · {eventInfo.edition} lineup</dd>
           </div>
           <div className="hero__meta-item">
             <dt>Categories</dt>

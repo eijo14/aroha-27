@@ -106,8 +106,7 @@
   }
 
   .site-header__link:hover {
-    border-radius: var(--radius-pill);
-    background: rgba(167, 139, 250, 0.1);
+    background: none;
     color: var(--text-1);
   }
 
@@ -276,7 +275,7 @@
   .site-header__panel-link:focus-visible {
     padding-inline: 0.75rem;
     color: var(--accent);
-    background: linear-gradient(90deg, rgba(167, 139, 250, 0.11), transparent 78%);
+    background: rgba(167, 139, 250, 0.08);
   }
 
   .site-header__panel-link {

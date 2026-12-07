@@ -24,9 +24,9 @@
 
   .contact-list__label {
     color: var(--text-3);
+    font-family: var(--font-secondary);
     font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
   }
 
@@ -71,9 +71,9 @@
     align-content: start;
     padding: var(--space-5);
     border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background-color: var(--ink-900);
-    background-image: linear-gradient(155deg, rgba(124, 58, 237, 0.28) 0%, rgba(22, 17, 42, 0.6) 60%);
+    border-top: 2px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--ink-900);
   }
 
   .contact-page__aside-title {

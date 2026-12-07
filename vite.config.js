@@ -9,7 +9,8 @@ export default defineConfig({
       allowedHosts: [
         'tennessee-hoping-disks-each.trycloudflare.com',
         'jumping-atmosphere-pollution-bulk.trycloudflare.com',
-        'spotlight-doom-surprise-built.trycloudflare.com'
+        'spotlight-doom-surprise-built.trycloudflare.com',
+        'sb-6fd3yifbe9mx.vercel.run'
       ]
   }
 })

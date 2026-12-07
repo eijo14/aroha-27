@@ -11,7 +11,7 @@ Token names here are canonical across all docs. CSS lives in `src/styles/tokens.
 - **Cascade**: `@layer tokens, base, layout, components, utilities`. Utilities beat components regardless of specificity — put component styling in `components`, not `utilities` (the eyebrow's four-colour bar lives in `Eyebrow.css` for this reason). No `!important` anywhere in `src/`.
 - **CSP**: `style-src 'self'`. No inline `style` attributes; motion variables are set through classes (`reveal--d1`…`reveal--d6`).
 - **Layout**: one container system (`.container` / `.container--wide`), not per-page widths.
-- **Motion**: CSS keyframes plus one `IntersectionObserver` component (`ui/Reveal.jsx`). No animation library.
+- **Motion**: CSS keyframes, Lenis smooth scrolling driven by Motion's frame loop (`src/components/layout/SmoothScroll.jsx`), plus one `IntersectionObserver` component (`ui/Reveal.jsx`) for entrances. Loop and fallback: §7.1.
 - **Theme colour**: `#08060F`.
 
 ## 2. Colour tokens
@@ -102,13 +102,13 @@ Breakpoints actually used: **400** (events grid 2-up), **480** (hero meta 3-up, 
 
 ## 5. Components (visual standards)
 
-- **Button primary**: pill (`--radius-pill`), `--gradient-accent` at 170% width, `--on-accent` label, 48px min height, 700 weight, uppercase `--fs-label` at 0.12em. Hover: gradient slides to 100%, border brightens to `--accent-hi`, element lifts 2px, `--glow-strong`, icon nudges 4px. Active: scale .985. Focus: 3px `--accent` outline, 3px offset. Disabled: 40% opacity + `aria-disabled`, no transform.
+- **Button primary**: squared (`--radius-xs`), `--gradient-accent` at 170% width, `--on-accent` label, 48px min height, 700 weight, uppercase `--fs-label` at 0.12em. Hover: gradient slides to 100%, border brightens to `--accent-hi`, element lifts 2px, icon nudges 4px. No glow shadow. Active: scale .985. Focus: 3px `--accent` outline, 3px offset. Disabled: 40% opacity + `aria-disabled`, no transform.
 - **Button secondary**: 1px `--line-strong`, 4% accent wash, `blur(6px)` backdrop; hover border `--accent` and 12% wash.
 - **Button ink**: `--ink-950` fill with `--paper` label, for use on light gradient surfaces (final CTA); focus outline `--ink-950`.
 - **Text link**: underline 1px, offset 4px, accent decoration; hover thickens to 2px. External links add ↗ plus hidden “(opens in a new tab)” and `rel="noopener noreferrer"`.
 - **Navigation**: full-width sticky glass — `rgba(8,6,15,.82)` rising to `.92` when scrolled, `backdrop-filter: blur(14px) saturate(140%)`, 64px (72px ≥1024). A 1px `--gradient-spectrum` hairline scales in from the left on scroll. Active link: 2px `--accent` underline + `aria-current="page"`. Link hover is a violet pill wash, not an underline. Mobile: 48px square toggle, 56px panel rows, full-screen panel at `--ink-950` with a violet radial.
-- **Event tile**: 4:5 media, `--radius-lg`, 1px `--rule`, tone radial at 26% over `--ink-800`; typographic initials in a tone gradient when no image exists; edition year top-right in `--faint`. Category 12px uppercase above a Cormorant Garamond title with a transparent underline that colours in on hover. Hover: border `--tone`, tone glow, initial lifts 6px and rotates −3°.
-- **Badge**: pill, 1px `currentColor`, `--tone` text, 12px 700 uppercase at 0.08em. Filled variant uses `--tone` with `--on-accent`. Text always present — colour never carries meaning alone.
+- **Event tile**: 3:2 media on a flat `--ink-900` surface, `--radius-md`, 1px `--line`; typographic initials in a tone gradient when no image exists. Category in Trajan 11px uppercase above a Cormorant Garamond title with a transparent underline that colours in on hover. Hover: border `--tone` and a one-step surface lift to `--ink-800`; the photo scales 4%.
+- **Badge**: ruled marginal label, 2px `currentColor` left rule, no radius, Trajan 12px uppercase at 0.14em. Filled variant uses `--tone` with `--on-accent`. Text always present, so colour never carries meaning alone.
 - **Eyebrow**: uppercase `--fs-label`, 0.16em, preceded by the four-segment bar (11×3px: accent, purple, orchid, periwinkle). `tone="ink"` swaps the label and all four segments to `--ink-950` for light surfaces.
 - **Section heading**: eyebrow, `--fs-h2` title capped at 20ch, optional aside (badge or text link) aligned to the baseline row; wraps instead of shrinking.
 - **Status notice**: `--radius-md`, 1px rule, 2px periwinkle left border (orchid for “awaiting”), 6% accent wash. Never a modal.
@@ -126,7 +126,7 @@ Breakpoints actually used: **400** (events grid 2-up), **480** (hero meta 3-up, 
 - Each home section keeps a distinct archetype (see PRD §6); no two adjacent sections share one.
 - Image-free by default: where no approved photograph exists, use typographic tiles (event initials + tone), never stock or placeholder photography, and never hotlink Drive.
 - Brand mark: `KaleidoMark` uses `monochrome_emblem.svg` with a translucent violet glass tint and masked sheen. On hover it gets a small randomized tilt; it does not spin or bob vertically.
-- Atmospheric layers: the shared DarkVeil shader and drifting CTA orbs. Background only, clipped by the section's `overflow:hidden`.
+- Atmospheric layers: the shared DarkVeil shader and the facet artwork (`ui/KaleidoField.jsx`). Background only, clipped by the section's `overflow:hidden`; the field is a static inline SVG, so it costs one paint rather than a blurred loop. It appears in the hero, date band, featured plate, event media fallback and closing panel, never behind body copy at a strength that harms contrast.
 - Marquee strips carry theme words and category names in the hero and above the footer; duplicated track is `aria-hidden`.
 
 ## 7. Motion tokens
@@ -139,11 +139,23 @@ Breakpoints actually used: **400** (events grid 2-up), **480** (hero meta 3-up, 
 | Page-in | `.site-main > *` 640ms rise, once per route |
 | Shader | Slow full-page color-field animation, kept beneath page content |
 | Marquee | 46s linear; `--slow` 64s, `--fast` 32s; translate −50% |
-| Featured preview glow | 22s linear |
+| Featured preview field | 150s linear rotation on the facet SVG, transform only; absent under reduced motion |
 | Flicker | Step-end 900ms, one word under the hero display |
 | Primary button | Gradient position 620ms expo; lift/scale 280ms |
 
-Every animation is disabled under `prefers-reduced-motion: reduce`; `Reveal` initialises settled when the query matches or `IntersectionObserver` is missing, and smooth scrolling is only enabled without that preference.
+Every CSS animation is disabled under `prefers-reduced-motion: reduce`; `Reveal` initialises settled when the query matches or `IntersectionObserver` is missing. Smooth scrolling keeps its Lenis instance mounted under that preference and only stops smoothing (§7.1), so nothing remounts and native scrolling takes over.
+
+### 7.1 Smooth scrolling (Lenis + Motion)
+
+`SmoothScroll` wraps the router in `ReactLenis root`, so there is one Lenis instance for the window and no extra DOM element.
+
+| Piece | Detail |
+|---|---|
+| Frame loop | `autoRaf: false` — Lenis starts no loop of its own. `frame.setup(update, true)` registers `lenis.raf(timestamp)` in Motion's `setup` step, which runs before Motion reads scroll values for the frame; `cancelFrame(update)` removes it on unmount. One loop, no competing listeners. |
+| Reduced motion | The same instance stays mounted with `smoothWheel: false` and no frame callback: wheels and touch are never intercepted, no smoothing is applied, and the page is not remounted when the preference flips. The Lenis API (`stop`/`start`, `reset`) still works for the menu and route changes. |
+| Routes and hashes | No CSS `scroll-behavior`; Lenis owns the target. A route change resets through `scrollTo(0, { immediate: true })`; a hash target jumps natively with `scrollIntoView()` (so `scroll-padding-top` clears the sticky header) and then `reset()` re-syncs Lenis. The header pauses Lenis while the mobile menu is open, and the panel carries `data-lenis-prevent` so it scrolls itself. |
+
+Lenis sets `html.lenis` and keeps `scroll-behavior: auto`; do not re-add a CSS smooth-scroll rule — the two fight and every jump becomes an animation.
 
 ## 8. Do-not list
 

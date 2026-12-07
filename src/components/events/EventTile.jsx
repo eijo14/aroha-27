@@ -25,7 +25,7 @@ export function EventTile({ event, decorative = false }) {
         {event.image ? (
           <ResponsiveImage
             src={event.image.src}
-            alt={event.image.alt}
+            alt=""
             ratio="3x2"
             sizes="(min-width: 1280px) 22vw, (min-width: 900px) 30vw, (min-width: 768px) 45vw, 80vw"
             tone={category.tone}

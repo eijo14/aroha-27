@@ -14,12 +14,6 @@ export function AboutPreview() {
             <br />
             SHADE
           </span>
-          <span className="about-preview__stack" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-          </span>
         </Reveal>
 
         <Reveal className="about-preview__copy" delay={2}>

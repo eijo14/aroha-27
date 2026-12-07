@@ -1,6 +1,7 @@
 import { Eyebrow } from '../ui/Eyebrow.jsx';
 import { ButtonLink } from '../ui/Button.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
+import { KaleidoField } from '../ui/KaleidoField.jsx';
 import { EVENT_COUNT } from '../../lib/events.js';
 import { eventInfo } from '../../lib/eventConfig.js';
 import './FinalCta.css';
@@ -15,13 +16,7 @@ const EVENT_DETAILS = [
 export function FinalCta() {
   return (
     <section className="final-cta" aria-labelledby="final-cta-title">
-      <div className="final-cta__glow" aria-hidden="true">
-        <span className="final-cta__orb final-cta__orb--a" />
-        <span className="final-cta__orb final-cta__orb--b" />
-      </div>
-      <span className="final-cta__year" aria-hidden="true">
-        {eventInfo.edition}
-      </span>
+      <KaleidoField className="final-cta__field" />
       <Reveal className="container container--wide final-cta__inner">
         <Eyebrow tone="ink">The next chapter</Eyebrow>
         <h2 className="final-cta__title" id="final-cta-title">

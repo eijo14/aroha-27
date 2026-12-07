@@ -6,9 +6,9 @@
     max-width: 44rem;
     padding: clamp(2rem, 1.5rem + 3vw, 3.5rem);
     border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background-color: var(--ink-900);
-    background-image: linear-gradient(160deg, rgba(124, 58, 237, 0.22) 0%, rgba(13, 10, 24, 0.4) 65%);
+    border-top: 2px solid var(--accent);
+    border-radius: var(--radius-sm);
+    background: var(--ink-900);
   }
 
   .empty-state__title {

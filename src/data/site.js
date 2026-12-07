@@ -29,10 +29,10 @@ export const siteConfig = {
     timezone: 'Asia/Kolkata',
 
     // Dates -----------------------------------------------------------------
-    startDate: null,
-    endDate: null,
-    startTime: null,
-    datesConfirmed: false,
+    startDate: '2027-01-21',
+    endDate: '2027-01-21',
+    startTime: '09:00',
+    datesConfirmed: true,
 
     // 'auto' follows the dates: upcoming, then live, then concluded.
     // Set 'upcoming', 'live' or 'concluded' only to publish a manual status;

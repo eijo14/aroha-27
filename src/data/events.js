@@ -16,7 +16,7 @@ export const EVENTS = [
     title: 'Group Dance',
     image: {
       src: '/images/events/group-dance.jpg',
-      alt: "Group Dance event image",
+      alt: "Group Dance at AROHA",
       width: 540,
       height: 360,
     },
@@ -33,7 +33,7 @@ export const EVENTS = [
     title: 'Band',
     image: {
       src: '/images/events/band.avif',
-      alt: "Band event image",
+      alt: "Band at AROHA",
       width: 740,
       height: 493,
     },
@@ -51,7 +51,7 @@ export const EVENTS = [
     title: 'Theme Walk',
     image: {
       src: '/images/events/theme-walk.jpg',
-      alt: "Theme Walk event image",
+      alt: "Theme Walk at AROHA",
       width: 672,
       height: 384,
     },
@@ -82,7 +82,7 @@ export const EVENTS = [
     title: "3's Football",
     image: {
       src: '/images/events/3s-football.webp',
-      alt: "3's Football event image",
+      alt: "3's Football at AROHA",
       width: 480,
       height: 270,
     },
@@ -99,7 +99,7 @@ export const EVENTS = [
     title: 'Tech Hunt',
     image: {
       src: '/images/events/tech-hunt.avif',
-      alt: "Tech Hunt event image",
+      alt: "Tech Hunt at AROHA",
       width: 740,
       height: 617,
     },
@@ -134,7 +134,7 @@ export const EVENTS = [
     title: 'Gaming – Individual Event',
     image: {
       src: '/images/events/gaming-individual.jpg',
-      alt: "Gaming Individual Event image",
+      alt: "Gaming individual event at AROHA",
       width: 612,
       height: 408,
     },
@@ -150,7 +150,7 @@ export const EVENTS = [
     title: 'Gaming – Team Event',
     image: {
       src: '/images/events/gaming-team.jpg',
-      alt: "Gaming Team Event image",
+      alt: "Gaming team event at AROHA",
       width: 740,
       height: 416,
     },
@@ -180,7 +180,7 @@ export const EVENTS = [
     title: 'Imaginate',
     image: {
       src: '/images/events/imaginate.webp',
-      alt: "Imaginate event image",
+      alt: "Imaginate at AROHA",
       width: 756,
       height: 599,
     },
@@ -196,7 +196,7 @@ export const EVENTS = [
     title: 'Reel Rush',
     image: {
       src: '/images/events/reel-rush.jpg',
-      alt: "Reel Rush event image",
+      alt: "Reel Rush at AROHA",
       width: 256,
       height: 256,
     },
@@ -221,7 +221,7 @@ export const EVENTS = [
     title: 'Best Manager',
     image: {
       src: '/images/events/best-manager.jpg',
-      alt: "Best Manager event image",
+      alt: "Best Manager at AROHA",
       width: 832,
       height: 1248,
     },
@@ -244,7 +244,7 @@ export const EVENTS = [
     title: 'Marketing Game',
     image: {
       src: '/images/events/marketing-game.jpg',
-      alt: "Marketing Game event image",
+      alt: "Marketing Game at AROHA",
       width: 3308,
       height: 4135,
     },
@@ -269,7 +269,7 @@ export const EVENTS = [
     title: 'Quiz',
     image: {
       src: '/images/events/quiz.jpg',
-      alt: "Quiz event image",
+      alt: "Quiz at AROHA",
       width: 4625,
       height: 3070,
     },
@@ -285,7 +285,7 @@ export const EVENTS = [
     title: 'Mime',
     image: {
       src: '/images/events/mime.webp',
-      alt: "Mime event image",
+      alt: "Mime at AROHA",
       width: 800,
       height: 534,
     },
@@ -309,7 +309,7 @@ export const EVENTS = [
     title: 'Photography',
     image: {
       src: '/images/events/photography.jpg',
-      alt: "Photography event image",
+      alt: "Photography at AROHA",
       width: 4487,
       height: 5807,
     },
@@ -325,7 +325,7 @@ export const EVENTS = [
     title: 'Treasure Hunt',
     image: {
       src: '/images/events/treasure-hunt.jpg',
-      alt: "Treasure Hunt event image",
+      alt: "Treasure Hunt at AROHA",
       width: 476,
       height: 612,
     },
@@ -350,7 +350,7 @@ export const EVENTS = [
     title: 'Observation Accuracy',
     image: {
       src: '/images/events/observation-accuracy.jpg',
-      alt: "Observation Accuracy event image",
+      alt: "Observation Accuracy at AROHA",
       width: 3168,
       height: 4752,
     },

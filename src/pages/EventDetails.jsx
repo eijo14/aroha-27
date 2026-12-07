@@ -5,6 +5,7 @@ import { eventInfo } from '../lib/eventConfig.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { Eyebrow } from '../components/ui/Eyebrow.jsx';
 import { ResponsiveImage } from '../components/ui/ResponsiveImage.jsx';
+import { KaleidoField } from '../components/ui/KaleidoField.jsx';
 import { EventFacts } from '../components/events/EventFacts.jsx';
 import { RegisterButton } from '../components/events/RegisterButton.jsx';
 import NotFoundPage from './NotFound.jsx';
@@ -65,9 +66,12 @@ export default function EventDetailPage() {
               tone={category.tone}
             />
           ) : (
-            <span className="event-detail__media-initial" aria-hidden="true">
-              {getEventInitials(event.title)}
-            </span>
+            <>
+              <KaleidoField className="event-detail__media-field" />
+              <span className="event-detail__media-initial" aria-hidden="true">
+                {getEventInitials(event.title)}
+              </span>
+            </>
           )}
           <span className="event-detail__media-caption">
             {event.organisingDepartment ?? category.label}

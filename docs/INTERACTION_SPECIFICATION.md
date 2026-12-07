@@ -4,10 +4,10 @@
 - Motion explains state change or directs attention; it is never ambient decoration.
 - Durations: micro 120ms, standard 220ms, entrance 480ms max. Easing: `--ease-out` for entrances/hover, `--ease-in-out` for panels. No bounce/spring.
 - Animate only `transform` and `opacity` (plus `background-color`/`color` on hover).
-- **Reduced motion** (`prefers-reduced-motion: reduce`): remove all transforms and entrance animations; keep instant colour/underline changes; marquee becomes static wrapped list; smooth scroll off; lightbox has no transition.
+- **Reduced motion** (`prefers-reduced-motion: reduce`): remove all transforms and entrance animations; keep instant colour/underline changes; marquee becomes static wrapped list; smooth scrolling off (§4); lightbox has no transition.
 - **Animated**: header border on scroll, menu panel open/close, button arrow nudge, event-row hover, section entrance (single fade-up 12px, once, ≤ 5 elements per page), lightbox open, hero mark rotation (one-time on load, ≤ 1.2s, static after).
 - **Static**: body text, forms, schedule rows, sponsor logos, footer and 404 copy.
-- No scroll-jacking, no parallax, no autoplay video, no cursor effects. Entrance animations use `IntersectionObserver` (no library) and must not hide content if JS fails (content visible by default; animation class added by JS).
+- No scroll-jacking, no parallax, no autoplay video, no cursor effects. Entrance animations use `IntersectionObserver` and must not hide content if JS fails (content visible by default; animation class added by JS). Smooth scrolling is the only continuous motion and uses Lenis on Motion's frame loop (§4).
 
 ## 2. Interaction table
 | ID | Interaction | Trigger | Response | Visual feedback | Keyboard | Mobile | Fallback |
@@ -29,3 +29,16 @@
 
 ## 3. States
 Loading: skeleton `--ink-800`. Empty: headline, one sentence, one next action. Error: coral text + icon + retry/back link. Hover/active never change layout.
+
+## 4. Smooth scrolling (Lenis + Motion) and its fallback
+
+`src/components/layout/SmoothScroll.jsx` renders `ReactLenis root` around the router.
+
+| Concern | Behaviour |
+|---|---|
+| One loop | Lenis runs with `autoRaf: false`; `frame.setup(update, true)` from `motion/react` calls `lenis.raf(timestamp)` in Motion's `setup` step (before Motion measures scroll) and `cancelFrame(update)` on cleanup. No second rAF loop, no scroll listener of Lenis's own. |
+| Wheel and touch | Smoothing is wheel-only (`smoothWheel`); touch scrolling stays native. Pure horizontal wheel gestures are ignored so nested scrollers are not hijacked. |
+| Reduced motion | The instance stays mounted with `smoothWheel: false` and no frame callback: no remount of the app (page, filters and scroll position survive a preference change), no `preventDefault` on wheel or touch, and `stop`/`start`/`reset` keep working for the menu and routes. |
+| Route change | `RouteEffects` resets through `lenis.scrollTo(0, { immediate: true })` so Lenis's internal target moves with the page; focus then goes to the new `h1` with `preventScroll: true`. Re-runs caused only by a new Lenis instance or a preference change leave the reader where they are. |
+| In-page hash | `scrollIntoView()` performs the jump (honouring `scroll-padding-top` for the sticky header), then `lenis.reset()` re-syncs Lenis so it does not animate toward a target measured before the jump. |
+| Mobile menu | Opening locks the body and calls `lenis.stop()`; closing calls `lenis.start()`. The panel is `data-lenis-prevent`, so its own overflow scrolls instead of the page, and focus moves with `preventScroll: true` (the header is sticky, so this avoids a jump to its static position). |

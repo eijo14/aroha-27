@@ -4,9 +4,9 @@
     align-items: center;
     gap: 0.625rem;
     color: var(--accent);
-    font-family: var(--font-body);
+    font-family: var(--font-secondary);
     font-size: var(--fs-label);
-    font-weight: 700;
+    font-weight: 400;
     letter-spacing: var(--tracking-label);
     line-height: 1.2;
     text-transform: uppercase;

@@ -11,7 +11,7 @@ const PRINCIPLES = [
   {
     id: 'discover',
     title: 'Discover',
-    text: 'Find new interests, new ideas and new ways to see the world — usually by wandering into the room you did not plan to visit.',
+    text: 'Find new interests, new ideas and new ways to see the world, usually by wandering into a room you did not plan to visit.',
   },
   {
     id: 'create',
@@ -33,7 +33,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="A festival of fragments."
-        intro={`AROHA is a college cultural festival. The ${eventInfo.edition} edition brings different pieces together — movement, sound, image and nerve — into one programme.`}
+        intro={`AROHA is a college cultural festival. The ${eventInfo.edition} edition gathers movement, sound, image and nerve into one programme.`}
       />
 
       <section className="section about-story" aria-labelledby="about-story-title">
@@ -43,18 +43,12 @@ export default function AboutPage() {
             <h2 className="about-story__title" id="about-story-title">
               How the pieces fit together.
             </h2>
-            <span className="about-story__stack" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-              <span />
-            </span>
           </div>
 
           <div className="about-story__prose">
             <p className="about-story__lede">
               AROHA does not invent its colours; it gathers them. Move through the programme and the same
-              fragments fall into a different pattern — familiar pieces, a new picture.
+              fragments fall into a different pattern: familiar pieces, a new picture.
             </p>
             <p>
               That is the idea behind {eventInfo.fullName}. The festival is made of separate things: a dance floor
@@ -63,7 +57,7 @@ export default function AboutPage() {
             </p>
             <p>
               The festival is also a way of describing the people in it. Every participant brings a different
-              shade of themselves — and the programme only works because those shades sit side by side.
+              shade of themselves, and the programme only works because those shades sit side by side.
             </p>
             <p className="about-story__quote">“{eventInfo.tagline}”</p>
             <p className="about-story__attribution">{eventInfo.fullName}</p>

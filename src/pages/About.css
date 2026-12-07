@@ -8,35 +8,13 @@
     display: grid;
     align-content: start;
     gap: var(--space-5);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
   }
 
   .about-story__title {
     max-width: 20ch;
     font-size: var(--fs-h2);
-  }
-
-  .about-story__stack {
-    display: flex;
-    gap: 4px;
-    max-width: 12rem;
-  }
-
-  .about-story__stack span {
-    flex: 1;
-    height: 6px;
-    background: var(--accent);
-  }
-
-  .about-story__stack span:nth-child(2) {
-    background: var(--purple);
-  }
-
-  .about-story__stack span:nth-child(3) {
-    background: var(--periwinkle);
-  }
-
-  .about-story__stack span:nth-child(4) {
-    background: var(--orchid);
   }
 
   .about-story__prose {
@@ -72,6 +50,7 @@
   .about-story__prose .about-story__attribution {
     margin-top: calc(var(--space-5) * -1);
     color: var(--text-3);
+    font-family: var(--font-secondary);
     font-size: var(--fs-label);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -94,11 +73,11 @@
   }
 
   .principle__index {
-    color: var(--accent);
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    font-weight: 700;
+    color: var(--text-3);
+    font-family: var(--font-secondary);
+    font-size: 0.75rem;
     letter-spacing: 0.12em;
+    font-variant-numeric: tabular-nums;
   }
 
   .principle__title {

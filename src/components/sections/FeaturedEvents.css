@@ -22,11 +22,11 @@
   }
 
   .event-row__index {
-    color: var(--accent);
-    font-family: var(--font-body);
+    color: var(--text-3);
+    font-family: var(--font-secondary);
     font-size: 0.75rem;
-    font-weight: 700;
     letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
   }
 
   .event-row__title {
@@ -60,26 +60,28 @@
     aspect-ratio: 4 / 5;
     overflow: hidden;
     border: 1px solid var(--rule);
-    border-radius: var(--radius-xl);
-    background-color: var(--ink-800);
-    background-image: radial-gradient(
-      120% 80% at 50% 0%,
-      color-mix(in srgb, var(--tone) 30%, transparent) 0%,
-      transparent 70%
-    );
+    border-radius: var(--radius-md);
+    background: var(--ink-800);
     color: var(--tone);
     text-align: center;
+    isolation: isolate;
   }
 
-  .featured__preview::before {
-    content: '';
+  /* The preview plate is a print-like facet field, not a blurred glow. */
+  .featured__preview-field {
     position: absolute;
-    inset: 14%;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, transparent 0%, var(--tone) 35%, transparent 70%);
-    filter: blur(22px);
-    opacity: 0.28;
-    animation: kaleido-spin 22s linear infinite;
+    inset: -14%;
+    width: 128%;
+    max-width: none;
+    color: var(--tone);
+    opacity: 0.34;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .featured__preview-field {
+      animation: kaleido-spin 150s linear infinite;
+    }
   }
 
   .featured__preview-media {
@@ -96,7 +98,7 @@
     place-content: end center;
   }
 
-  .featured__preview--photo::before {
+  .featured__preview--photo .featured__preview-field {
     display: none;
   }
 
@@ -146,8 +148,8 @@
     position: relative;
     z-index: 1;
     color: var(--text-2);
+    font-family: var(--font-secondary);
     font-size: 0.75rem;
-    font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
@@ -234,7 +236,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .event-row:hover {
-      background-image: linear-gradient(90deg, rgba(167, 139, 250, 0.12) 0%, rgba(167, 139, 250, 0) 85%);
+      background: rgba(167, 139, 250, 0.06);
     }
   }
 }

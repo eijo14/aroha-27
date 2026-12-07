@@ -1,15 +1,44 @@
 @layer components {
+  .attractions {
+    overflow: hidden;
+  }
+
+  .attractions__inner {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .attractions__head {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    max-width: 26rem;
+  }
+
+  .attractions__title {
+    max-width: 14ch;
+    font-size: var(--fs-h2);
+    letter-spacing: -0.045em;
+    line-height: 0.96;
+  }
+
+  .attractions__lead {
+    max-width: 34ch;
+    color: var(--text-2);
+  }
+
   .attractions__list {
     display: grid;
-    gap: 0;
+    align-content: start;
   }
 
   .attraction {
     display: grid;
-    gap: var(--space-2);
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
     padding-block: var(--space-5);
     border-top: 1px solid var(--line);
-    transition: background-color var(--dur-base) var(--ease-out);
   }
 
   .attraction:last-child {
@@ -17,11 +46,17 @@
   }
 
   .attraction__index {
-    color: var(--accent);
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    font-weight: 700;
+    color: var(--text-3);
+    font-family: var(--font-secondary);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
     letter-spacing: 0.12em;
+    line-height: 1.9;
+  }
+
+  .attraction__body {
+    display: grid;
+    gap: var(--space-2);
   }
 
   .attraction__name {
@@ -31,45 +66,56 @@
   }
 
   .attraction__text {
-    max-width: 34ch;
+    max-width: 38ch;
     color: var(--text-2);
     font-size: 0.9375rem;
     line-height: 1.6;
   }
 
-  .attractions__note {
-    margin-top: var(--space-5);
-    max-width: var(--measure);
-    color: var(--text-3);
-    font-size: var(--fs-caption);
-  }
-
-  @media (min-width: 768px) {
-    .attractions__list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .attraction {
-      padding: var(--space-5) var(--space-5) var(--space-6);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .attraction + .attraction {
-      border-left: 1px solid var(--line);
-    }
-
-    .attraction:first-child {
-      padding-left: 0;
-    }
-
-    .attraction:last-child {
-      padding-right: 0;
-    }
-  }
-
   @media (hover: hover) and (pointer: fine) {
     .attraction:hover .attraction__name {
       color: var(--accent-hi);
+    }
+  }
+
+  /* Editorial stagger: one lead line at display scale, the others stepped in. */
+  @media (min-width: 900px) {
+    .attractions__inner {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      column-gap: var(--space-8);
+      align-items: start;
+    }
+
+    .attractions__head {
+      position: sticky;
+      top: calc(var(--header-h) + 3rem);
+      max-width: 22rem;
+    }
+
+    .attractions__list {
+      grid-column: 2;
+    }
+
+    .attraction {
+      padding-block: var(--space-6);
+    }
+
+    .attraction:nth-child(1) .attraction__name {
+      font-size: clamp(2rem, 1.5rem + 2.4vw, 3.5rem);
+      letter-spacing: -0.035em;
+      line-height: 1;
+    }
+
+    .attraction:nth-child(2) {
+      padding-inline-start: clamp(0rem, 8%, 6rem);
+    }
+
+    .attraction:nth-child(3) {
+      padding-inline-start: clamp(0rem, 3%, 2.5rem);
+    }
+
+    .attraction:nth-child(2) .attraction__text {
+      max-width: 30ch;
     }
   }
 }
