@@ -8,7 +8,7 @@
 //   date: string,       // 'YYYY-MM-DD'
 //   start: string,      // 'HH:mm' 24-hour
 //   end?: string,
-//   venueId: string,    // must exist in VENUE.areas (or 'main')
+//   venueId: string,    // must exist in the site config venue areas (or 'main')
 //   stage?: string,
 //   confirmed: boolean,
 // }

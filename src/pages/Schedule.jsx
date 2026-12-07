@@ -1,14 +1,16 @@
 import { SCHEDULE } from '../data/schedule.js';
 import { EVENTS } from '../data/events.js';
 import { getEvent } from '../lib/events.js';
+import { eventInfo } from '../lib/eventConfig.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { ButtonLink } from '../components/ui/Button.jsx';
 import './Schedule.css';
 
-const DESCRIPTION =
-  'The AROHA 2027 timetable is published once dates and venues are confirmed. The page currently lists no sessions.';
+const DESCRIPTION = eventInfo.datesConfirmed
+  ? `The ${eventInfo.fullName} timetable for ${eventInfo.dateLabel}. Only confirmed sessions are listed.`
+  : `The ${eventInfo.fullName} timetable is published once dates and venues are confirmed. The page currently lists no sessions.`;
 
 function formatDay(date) {
   return new Date(`${date}T00:00:00`).toLocaleDateString('en-GB', {
@@ -47,7 +49,11 @@ export default function SchedulePage() {
       <PageHeader
         eyebrow="Running order"
         title="Schedule"
-        intro="Days, times and venues appear here once the organisers publish the confirmed timetable. Until then this page lists nothing — no provisional slots are invented."
+        intro={
+          eventInfo.datesConfirmed
+            ? `Days, times and venues appear here as the ${eventInfo.dateLabel} timetable is published.`
+            : 'Days, times and venues appear here once the organisers publish the confirmed timetable.'
+        }
       />
 
       <section className="section schedule-page" aria-label="Festival schedule">
@@ -58,8 +64,9 @@ export default function SchedulePage() {
               title="The timetable isn't out yet."
               action={<ButtonLink to="/events">Explore events</ButtonLink>}
             >
-              The 2027 dates and venues are still to be confirmed. When the timetable is published, every
-              session will show its day, start time and venue here.
+              {eventInfo.datesConfirmed
+                ? `The ${eventInfo.fullName} timetable is being finalised. Every session will show its day, start time and venue here.`
+                : `The timetable is published once the ${eventInfo.edition} dates are confirmed. Every session will show its day, start time and venue here.`}
             </EmptyState>
           ) : (
             <>

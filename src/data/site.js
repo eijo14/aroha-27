@@ -1,25 +1,69 @@
-// Festival-wide facts. Every 2027 value that the owner has not confirmed stays
-// `confirmed: false`, and the UI renders it as "Awaiting official information".
-// Nothing here may be invented: see docs/CONTENT_INVENTORY.md.
+// The single source of truth for every event fact on the website.
+//
+// Edit only this file when the college confirms the dates or the venue.
+// Every component reads the resolved values from `src/lib/eventConfig.js`,
+// so no page needs a manual update.
+//
+// Dates are calendar dates in Asia/Kolkata (IST, UTC+05:30).
+// `startDate` and `endDate` use YYYY-MM-DD; `startTime` is optional HH:mm
+// (24-hour). A confirmed event without a start time begins at 00:00 IST.
+//
+// Confirmation rules:
+// - datesConfirmed: true requires valid startDate and endDate, with endDate
+//   on or after startDate. Anything else falls back to "Dates to be announced".
+// - venue.confirmed: true requires a venue name and address. Anything else
+//   falls back to "Venue to be announced", and no old venue is shown.
+// - Never invent a date, venue or address. Leave the fields null and the
+//   flags false until the organisers confirm them.
 
-export const SITE = {
-  name: 'AROHA',
-  edition: '2027',
-  fullName: 'AROHA 2027',
-  // The 2027 identity is AROHA itself; no separate theme word is published.
-  tagline: 'Every shade of you',
-  // Tagline wording comes from the project brief and is pending owner sign-off (Q11).
-  taglineConfirmed: false,
-  description:
-    'AROHA is a college cultural festival. The 2027 edition brings dance, music, image-making, technology and sport together on one campus.',
-  intro:
-    'AROHA 2027 is assembled from fragments — movement, sound, image, nerve — arranged side by side until a new pattern appears.',
-  dates: {
-    start: null,
-    end: null,
-    confirmed: false,
-    label: 'To be announced',
+export const siteConfig = {
+  event: {
+    name: 'AROHA',
+    edition: 2027,
+    fullName: 'AROHA 2027',
+    tagline: 'Every shade of you',
+    taglineConfirmed: false,
+    description:
+      'AROHA is a college cultural festival. The 2027 edition brings dance, music, image-making, technology and sport together on one campus.',
+    intro: 'One campus. Countless expressions. No two moments alike.',
+    timezone: 'Asia/Kolkata',
+
+    // Dates -----------------------------------------------------------------
+    startDate: null,
+    endDate: null,
+    startTime: null,
+    datesConfirmed: false,
+
+    // 'auto' follows the dates: upcoming, then live, then concluded.
+    // Set 'upcoming', 'live' or 'concluded' only to publish a manual status;
+    // the dates must be confirmed for a manual status to apply.
+    status: 'auto',
+
+    // Registration ----------------------------------------------------------
+    // While `open` is false every event shows "Registration opening soon",
+    // even if an event has its own registrationUrl.
+    registration: {
+      open: false,
+    },
+
+    // Venue -----------------------------------------------------------------
+    venue: {
+      name: null,
+      // A single string; line breaks become separate address lines.
+      address: null,
+      // Optional short location line, e.g. "Muttom, Kochi, Kerala".
+      location: null,
+      confirmed: false,
+      // Optional Google Maps link. When omitted, a maps search is built from
+      // the name and address.
+      mapUrl: null,
+      areas: [],
+      travel: [],
+      accessibility: [],
+    },
   },
 };
 
 export const AWAITING = 'Awaiting official information';
+export const DATES_TBA = 'Dates to be announced';
+export const VENUE_TBA = 'Venue to be announced';

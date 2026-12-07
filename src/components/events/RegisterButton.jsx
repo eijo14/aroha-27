@@ -1,15 +1,17 @@
 import { ArrowUpRight } from 'lucide-react';
+import { eventInfo } from '../../lib/eventConfig.js';
 import './RegisterButton.css';
 
 /**
  * The single Register control used on event cards and event pages.
- * It reads `registrationUrl` from the central event data, opens an external
- * form in a new tab, and falls back to a disabled button (never a dummy link).
+ * It checks the site-wide registration status in `site.js`, then opens the
+ * event's own registrationUrl in a new tab. Until both are ready it shows a
+ * disabled button (never a dummy link).
  */
 export function RegisterButton({ event, className = '', tabIndex }) {
   const classes = `btn btn--register ${className}`.trim();
 
-  if (event?.registrationUrl) {
+  if (eventInfo.registration.open && event?.registrationUrl) {
     return (
       <a
         className={classes}

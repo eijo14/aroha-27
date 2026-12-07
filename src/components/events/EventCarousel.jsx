@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getCategory, getEventInitials } from '../../lib/events.js';
+import { eventInfo } from '../../lib/eventConfig.js';
 import CircularGallery from './CircularGallery.jsx';
 
 const CATEGORY_COLORS = {
@@ -44,7 +45,7 @@ function artworkForEvent(event) {
       <text x="320" y="394" fill="#f4f0ff" font-family="'Cormorant Garamond', serif"
         font-size="152" font-weight="700" letter-spacing="-8" text-anchor="middle">${initials}</text>
       <text x="52" y="716" fill="#b9b0d0" font-family="Cinzel, serif"
-        font-size="22" font-weight="700" letter-spacing="8">AROHA 2027</text>
+        font-size="22" font-weight="700" letter-spacing="8">${eventInfo.fullName}</text>
     </svg>
   `;
 
@@ -74,7 +75,7 @@ export function EventCarousel({ events }) {
     <CircularGallery
       items={items}
       className="events-page__carousel"
-      aria-label="AROHA 2027 events"
+      aria-label={`${eventInfo.fullName} events`}
       textColor="#f4f0ff"
       font={'600 24px "Cormorant Garamond"'}
       bend={0}

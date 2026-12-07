@@ -1,6 +1,5 @@
-// Contact channels published by the AROHA 2027 site. Carried forward as
-// previous-edition information only: the owner must confirm each channel for
-// 2027 before the "Previous edition" label is removed (Q9).
+// Contact channels shown on the AROHA 2027 site. Carried forward from the
+// previous edition: the owner should confirm each channel for 2027.
 
 export const CONTACT = {
   edition: '2027',
@@ -22,7 +21,7 @@ export const CONTACT = {
       platform: 'Discord',
       handle: 'AROHA community server',
       url: 'https://discord.gg/WTA3xUtHwT',
-      note: 'Invite from the previous edition; it may have expired',
+      note: 'Community invite; availability may vary',
     },
   ],
 };

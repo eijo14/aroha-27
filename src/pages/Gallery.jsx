@@ -12,7 +12,7 @@ import './Gallery.css';
 const TONES = ['violet', 'purple', 'periwinkle', 'orchid'];
 
 const DESCRIPTION =
-  'Photographs from AROHA editions, published only with permission. The 2027 gallery opens once approved images are supplied.';
+  'Photographs from AROHA editions, published only with permission and accompanied by credits.';
 
 export default function GalleryPage() {
   useDocumentMeta({ title: 'Gallery', description: DESCRIPTION });
@@ -33,7 +33,7 @@ export default function GalleryPage() {
         intro="Photographs from AROHA editions, shown only when their use has been approved. Full credits accompany each image."
         meta={
           GALLERY.length > 0 ? (
-            <Badge tone="violet">Previous edition</Badge>
+            <Badge tone="violet">Archive</Badge>
           ) : (
             <span className="page-header__note">Awaiting approved photographs</span>
           )
@@ -49,7 +49,7 @@ export default function GalleryPage() {
               action={<ButtonLink to="/contact">Contact the team</ButtonLink>}
             >
               No photographs could be verified for reuse, so none are shown and nothing is embedded from
-              third-party drives. Approved 2026 and 2027 photographs will appear here with credits.
+              third-party drives. Approved photographs from AROHA editions will appear here with credits.
             </EmptyState>
           ) : (
             <ul className="gallery-page__grid">

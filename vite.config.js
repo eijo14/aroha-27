@@ -8,7 +8,8 @@ export default defineConfig({
       host : '0.0.0.0',
       allowedHosts: [
         'tennessee-hoping-disks-each.trycloudflare.com',
-        'jumping-atmosphere-pollution-bulk.trycloudflare.com'
+        'jumping-atmosphere-pollution-bulk.trycloudflare.com',
+        'spotlight-doom-surprise-built.trycloudflare.com'
       ]
   }
 })

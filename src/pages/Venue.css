@@ -84,5 +84,10 @@
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: var(--space-8);
     }
+
+    .venue-page__grid--single {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 44rem;
+    }
   }
 }

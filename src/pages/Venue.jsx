@@ -1,14 +1,33 @@
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
-import { VENUE } from '../data/venue.js';
-import { AWAITING } from '../data/site.js';
+import { VENUE_TBA } from '../data/site.js';
+import { eventInfo } from '../lib/eventConfig.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { Badge } from '../components/ui/Badge.jsx';
 import { ButtonLink } from '../components/ui/Button.jsx';
 import { TextLink } from '../components/ui/TextLink.jsx';
 import './Venue.css';
 
-const DESCRIPTION =
-  'Venue information for AROHA. The 2027 venue is not confirmed; the previous edition was held at a Kochi campus.';
+const { dateLabel, datesConfirmed, fullName, venue } = eventInfo;
+
+const DESCRIPTION = venue.confirmed
+  ? `${fullName} takes place at ${venue.name}${datesConfirmed ? `, ${dateLabel}` : ''}. Venue, travel and accessibility details.`
+  : `Venue information for ${fullName}. The venue and festival areas are published once they are confirmed.`;
+
+const INTRO = venue.confirmed
+  ? `${fullName} takes place at ${venue.name}${datesConfirmed ? `, ${dateLabel}` : ''}.`
+  : `The ${fullName} venue and festival areas will be published here once they are confirmed.`;
+
+const FACTS = venue.confirmed
+  ? [
+      datesConfirmed ? { label: 'Festival dates', value: dateLabel } : null,
+      venue.location ? { label: 'Location', value: venue.location } : null,
+      venue.areas.length ? { label: 'Stages and areas', value: venue.areas.join(', ') } : null,
+      venue.travel.length ? { label: 'Travel directions', value: venue.travel.join(' ') } : null,
+      venue.accessibility.length
+        ? { label: 'Accessibility', value: venue.accessibility.join(' ') }
+        : null,
+    ].filter(Boolean)
+  : [];
 
 export default function VenuePage() {
   useDocumentMeta({ title: 'Venue', description: DESCRIPTION });
@@ -18,53 +37,56 @@ export default function VenuePage() {
       <PageHeader
         eyebrow="Find your way"
         title="Venue"
-        intro="Where AROHA happens. The 2027 venue and festival areas have not been confirmed, so only the previous edition's location is recorded here."
-        meta={<Badge tone="violet">Previous edition</Badge>}
+        intro={INTRO}
+        meta={
+          venue.confirmed ? (
+            <Badge tone="violet">Confirmed</Badge>
+          ) : (
+            <span className="page-header__note">{VENUE_TBA}</span>
+          )
+        }
       />
 
       <section className="section venue-page" aria-label="Venue details">
-        <div className="container venue-page__grid">
+        <div className={`container venue-page__grid${FACTS.length ? '' : ' venue-page__grid--single'}`}>
           <div className="venue-page__card">
-            <h2 className="venue-page__name">{VENUE.name}</h2>
-            <address className="venue-page__address">
-              {VENUE.addressLines.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </address>
+            <h2 className="venue-page__name">{venue.confirmed ? venue.name : VENUE_TBA}</h2>
+
+            {venue.confirmed ? (
+              <address className="venue-page__address">
+                {venue.addressLines.map((line, index) => (
+                  <span key={`${index}-${line}`}>{line}</span>
+                ))}
+              </address>
+            ) : (
+              <p className="venue-page__address">
+                The venue and its festival areas will appear here as soon as they are confirmed.
+              </p>
+            )}
 
             <div className="venue-page__actions">
-              <ButtonLink href={VENUE.mapUrl} external variant="secondary">
-                Open in Google Maps
-              </ButtonLink>
+              {venue.confirmed && venue.mapUrl ? (
+                <ButtonLink href={venue.mapUrl} external variant="secondary">
+                  Open in Google Maps
+                </ButtonLink>
+              ) : null}
               <TextLink to="/contact">Ask about the venue</TextLink>
             </div>
-
-            <p className="venue-page__note">
-              Address recorded by the AROHA {VENUE.edition} website. It is not a 2027 confirmation.
-            </p>
           </div>
 
-          <div className="venue-page__details">
-            <h2 className="venue-page__details-title">Travel and access</h2>
-            <dl className="venue-page__facts">
-              {[
-                { label: '2027 venue', value: null },
-                { label: 'Stages and areas', value: VENUE.areas.length ? VENUE.areas.join(', ') : null },
-                { label: 'Travel directions', value: VENUE.travel.length ? VENUE.travel.join(' ') : null },
-                { label: 'Accessibility', value: VENUE.accessibility.length ? VENUE.accessibility.join(' ') : null },
-                { label: 'Entry policy', value: null },
-              ].map((fact) => (
-                <div className="venue-page__fact" key={fact.label}>
-                  <dt>{fact.label}</dt>
-                  <dd>{fact.value ? fact.value : <span className="venue-page__awaiting">{AWAITING}</span>}</dd>
-                </div>
-              ))}
-            </dl>
-            <p className="venue-page__note">
-              Directions, accessibility details and entry policy are added once the organisers confirm the
-              2027 venue.
-            </p>
-          </div>
+          {FACTS.length ? (
+            <div className="venue-page__details">
+              <h2 className="venue-page__details-title">Travel and access</h2>
+              <dl className="venue-page__facts">
+                {FACTS.map((fact) => (
+                  <div className="venue-page__fact" key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ) : null}
         </div>
       </section>
     </>

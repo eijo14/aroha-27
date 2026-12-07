@@ -1,0 +1,41 @@
+@layer components {
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .countdown__item {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+    padding-left: var(--space-3);
+    border-left: 1px solid var(--line);
+  }
+
+  .countdown__item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .countdown__value {
+    color: var(--text-1);
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.1rem + 2.6vw, 2.75rem);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .countdown__unit {
+    color: var(--text-3);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}

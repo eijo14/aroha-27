@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import { EVENT_CATEGORIES } from '../data/eventCategories.js';
 import { EVENTS } from '../data/events.js';
 import { EVENT_COUNT, filterEventsByCategory } from '../lib/events.js';
+import { eventInfo } from '../lib/eventConfig.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
@@ -25,8 +26,7 @@ const COUNTS = {
   ),
 };
 
-const DESCRIPTION =
-  'Every competition at AROHA 2027, across eight categories. Explore the events, coordinators, registration fees and prize money.';
+const DESCRIPTION = `Every competition at ${eventInfo.fullName}, across ${EVENT_CATEGORIES.length} categories. Explore the events, coordinators, registration fees and prize money.`;
 
 /**
  * Below 768px the list becomes a native horizontal scroller, repeated three
@@ -115,7 +115,7 @@ export default function EventsPage() {
               title="No events in this category."
               action={<Button onClick={() => setCategory('all')}>Clear filter</Button>}
             >
-              Clear the filter to see all {EVENT_COUNT} events in the AROHA 2027 lineup.
+              Clear the filter to see all {EVENT_COUNT} events in the {eventInfo.fullName} lineup.
             </EmptyState>
           )}
         </div>

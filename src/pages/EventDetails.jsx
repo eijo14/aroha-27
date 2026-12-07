@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { getCategory, getEvent, getEventInitials, getRelatedEvents } from '../lib/events.js';
+import { eventInfo } from '../lib/eventConfig.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { Eyebrow } from '../components/ui/Eyebrow.jsx';
 import { ResponsiveImage } from '../components/ui/ResponsiveImage.jsx';
@@ -9,7 +10,7 @@ import { RegisterButton } from '../components/events/RegisterButton.jsx';
 import NotFoundPage from './NotFound.jsx';
 import './EventDetails.css';
 
-const DESCRIPTION_SUFFIX = 'AROHA 2027.';
+const DESCRIPTION_SUFFIX = `${eventInfo.fullName}.`;
 
 export default function EventDetailPage() {
   const { id } = useParams();
@@ -19,7 +20,7 @@ export default function EventDetailPage() {
     title: event ? event.title : 'Event not found',
     description: event
       ? `${event.title} — ${getCategory(event.categoryId).label}. ${DESCRIPTION_SUFFIX}`
-      : 'This event is not part of the AROHA 2027 lineup. Browse all events.',
+      : `This event is not part of the ${eventInfo.fullName} lineup. Browse all events.`,
   });
 
   if (!event) {

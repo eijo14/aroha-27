@@ -1,7 +1,14 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { EVENT_COUNT, getCategory, getEventInitials, getFeaturedEvents } from '../../lib/events.js';
+import {
+  CATEGORY_COUNT,
+  EVENT_COUNT,
+  getCategory,
+  getEventInitials,
+  getFeaturedEvents,
+} from '../../lib/events.js';
+import { eventInfo } from '../../lib/eventConfig.js';
 import { SectionHeading } from '../ui/SectionHeading.jsx';
 import { ResponsiveImage } from '../ui/ResponsiveImage.jsx';
 import { TextLink } from '../ui/TextLink.jsx';
@@ -20,7 +27,7 @@ export function FeaturedEvents() {
         <SectionHeading
           id="featured-title"
           eyebrow="Programme"
-          title="Featured events from AROHA 2027."
+          title={`Featured events from ${eventInfo.fullName}.`}
           aside={<TextLink to="/events">All {EVENT_COUNT} events</TextLink>}
         />
 
@@ -76,7 +83,7 @@ export function FeaturedEvents() {
         </Reveal>
 
         <p className="featured__note">
-          Explore the confirmed 2027 lineup, grouped into eight categories.
+          Explore the confirmed {eventInfo.edition} lineup, grouped into {CATEGORY_COUNT} categories.
         </p>
       </div>
     </section>

@@ -1,13 +1,12 @@
 import { SPONSORS, SPONSOR_TIERS } from '../data/sponsors.js';
-import { SITE } from '../data/site.js';
+import { eventInfo } from '../lib/eventConfig.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { EmptyState } from '../components/ui/EmptyState.jsx';
 import { ButtonLink } from '../components/ui/Button.jsx';
 import './Sponsors.css';
 
-const DESCRIPTION =
-  'Partnership tiers for AROHA 2027. Sponsor names and logos are published only with permission once confirmed.';
+const DESCRIPTION = `Partnership tiers for ${eventInfo.fullName}. Sponsor names and logos are published only with permission once confirmed.`;
 
 export default function SponsorsPage() {
   useDocumentMeta({ title: 'Sponsors', description: DESCRIPTION });
@@ -22,7 +21,7 @@ export default function SponsorsPage() {
       <PageHeader
         eyebrow="Partners"
         title="Sponsors"
-        intro={`Partnership enquiries for ${SITE.fullName} are open. Sponsor names, tiers and logos appear here once they are confirmed and permission to publish them is in place.`}
+        intro={`Partnership enquiries for ${eventInfo.fullName} are open. Sponsor names, tiers and logos appear here once they are confirmed and permission to publish them is in place.`}
       />
 
       <section className="section sponsors-page" aria-label="Sponsors">
@@ -33,8 +32,8 @@ export default function SponsorsPage() {
               title="The partner list isn't published yet."
               action={<ButtonLink to="/contact">Start a partnership enquiry</ButtonLink>}
             >
-              No sponsor information is available for 2027, and the previous edition published none. When
-              partners are confirmed, they will be listed by tier with their own links.
+              No sponsor information is published yet. When partners are confirmed, they will be listed by
+              tier with their own links.
             </EmptyState>
           ) : (
             <div className="sponsors-page__tiers">

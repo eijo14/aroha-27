@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { CONTACT, CONTACT_NOTE } from '../data/contact.js';
 import { AWAITING } from '../data/site.js';
+import { eventInfo } from '../lib/eventConfig.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { TextLink } from '../components/ui/TextLink.jsx';
 import './Contact.css';
@@ -17,7 +18,7 @@ export default function ContactPage() {
       <PageHeader
         eyebrow="Talk to us"
         title="Contact"
-        intro="Questions about an event, a partnership or the 2027 edition? Reach the team directly. This site has no form and collects nothing."
+        intro={`Questions about an event, a partnership or ${eventInfo.fullName}? Reach the team directly. This site has no form and collects nothing.`}
       />
 
       <section className="section contact-page" aria-label="Contact details">
@@ -63,8 +64,8 @@ export default function ContactPage() {
             <h2 className="contact-page__aside-title">Organisers</h2>
             <p className="contact-page__awaiting">{AWAITING}</p>
             <p className="contact-page__aside-text">
-              The organising committee, faculty contacts and festival office hours have not been published
-              for 2027. They will be listed here once confirmed.
+              The organising committee, faculty contacts and festival office hours are listed here once
+              they are published.
             </p>
             <TextLink to="/venue">Venue and location</TextLink>
           </aside>

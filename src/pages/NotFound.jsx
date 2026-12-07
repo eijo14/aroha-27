@@ -1,4 +1,5 @@
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
+import { eventInfo } from '../lib/eventConfig.js';
 import { KaleidoMark } from '../components/ui/KaleidoMark.jsx';
 import { TextLink } from '../components/ui/TextLink.jsx';
 import './NotFound.css';
@@ -6,7 +7,7 @@ import './NotFound.css';
 export default function NotFoundPage() {
   useDocumentMeta({
     title: 'Page not found',
-    description: 'This page does not exist. Browse the AROHA 2027 events, or contact the festival team.',
+    description: `This page does not exist. Browse the ${eventInfo.fullName} events, or contact the festival team.`,
   });
 
   return (

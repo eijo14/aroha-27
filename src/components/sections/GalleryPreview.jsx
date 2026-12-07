@@ -15,7 +15,7 @@ export function GalleryPreview() {
       <div className="container">
         <SectionHeading
           id="gallery-preview-title"
-          eyebrow="Previous edition"
+          eyebrow="Archive"
           title="Moments from AROHA."
           aside={<TextLink to="/gallery">Open the gallery</TextLink>}
         />

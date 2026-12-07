@@ -2,13 +2,20 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { FOOTER_COLUMNS } from '../../data/navigation.js';
 import { EVENTS } from '../../data/events.js';
-import { SITE } from '../../data/site.js';
 import { CONTACT } from '../../data/contact.js';
+import { eventInfo } from '../../lib/eventConfig.js';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { Marquee } from '../ui/Marquee.jsx';
 import './SiteFooter.css';
 
 const FOOTER_TICKER = EVENTS.map((event) => event.title);
+
+const EVENT_DETAILS = [
+  eventInfo.datesConfirmed ? eventInfo.dateLabel : null,
+  eventInfo.venue.confirmed ? eventInfo.venue.name : null,
+]
+  .filter(Boolean)
+  .join(' · ');
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -21,14 +28,14 @@ export function SiteFooter() {
 
       <div className="container container--wide site-footer__top">
         <div className="site-footer__brand">
-          <Link to="/" className="site-footer__brand-link" aria-label="AROHA 2027 — home">
+          <Link to="/" className="site-footer__brand-link" aria-label={`${eventInfo.fullName} — home`}>
             <KaleidoMark variant="glyph" size={28} />
-            <span>AROHA 2027</span>
+            <span>{eventInfo.fullName}</span>
           </Link>
-          <p className="site-footer__theme">{SITE.tagline}</p>
+          <p className="site-footer__theme">{eventInfo.tagline}</p>
           <p className="site-footer__note">
-            Explore the confirmed AROHA 2027 lineup, with supplied fees, prizes and coordinators. Festival
-            dates and venue will be updated when officially announced.
+            Explore the {eventInfo.edition} lineup, with fees, prizes and coordinators
+            {EVENT_DETAILS ? `. ${EVENT_DETAILS}` : '.'}
           </p>
         </div>
 
@@ -75,7 +82,6 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
-          <p className="site-footer__caption">Contact channels are awaiting confirmation for 2027.</p>
         </div>
       </div>
 
@@ -84,8 +90,8 @@ export function SiteFooter() {
       </div>
 
       <div className="container container--wide site-footer__bottom">
-        <p>© {year} AROHA.</p>
-        <p className="site-footer__sig">AROHA 2027</p>
+        <p>© {year} {eventInfo.name}.</p>
+        <p className="site-footer__sig">{eventInfo.fullName}</p>
       </div>
     </footer>
   );

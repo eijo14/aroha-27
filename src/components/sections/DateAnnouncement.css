@@ -49,6 +49,18 @@
     }
   }
 
+  .date-band__value--date {
+    max-width: 16ch;
+  }
+
+  .date-band__venue {
+    color: var(--text-3);
+    font-size: var(--fs-label);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
   .date-band__note {
     display: grid;
     gap: var(--space-4);
@@ -59,6 +71,10 @@
     color: var(--text-2);
     font-size: var(--fs-body-lg);
     line-height: 1.55;
+  }
+
+  .date-band__copy a {
+    color: var(--text-1);
   }
 
   @media (min-width: 1024px) {

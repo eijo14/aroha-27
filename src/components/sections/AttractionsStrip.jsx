@@ -1,5 +1,4 @@
 import { ATTRACTIONS } from '../../data/attractions.js';
-import { Badge } from '../ui/Badge.jsx';
 import { SectionHeading } from '../ui/SectionHeading.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
 import './AttractionsStrip.css';
@@ -14,7 +13,6 @@ export function AttractionsStrip() {
           id="attractions-title"
           eyebrow="Around the festival"
           title="More than a stage."
-          aside={<Badge tone="violet">Previous edition</Badge>}
         />
 
         <Reveal as="ol" className="attractions__list" delay={1}>
@@ -28,10 +26,6 @@ export function AttractionsStrip() {
             </li>
           ))}
         </Reveal>
-
-        <p className="attractions__note">
-          These attractions ran at the 2026 edition. The 2027 attractions have not been confirmed.
-        </p>
       </div>
     </section>
   );

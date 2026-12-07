@@ -1,3 +1,4 @@
+import { eventInfo } from '../../lib/eventConfig.js';
 import { Eyebrow } from '../ui/Eyebrow.jsx';
 import { TextLink } from '../ui/TextLink.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
@@ -28,7 +29,8 @@ export function AboutPreview() {
           </h2>
           <p>
             AROHA is a college cultural festival: a few days when the campus gives itself over to
-            competitions, stages, rooms and noise. The 2027 edition brings all of it together under one identity.
+            competitions, stages, rooms and noise. The {eventInfo.edition} edition brings all of it together
+            under one identity.
           </p>
           <p>
             No two perspectives are the same. No two creative journeys look alike. The festival is a space

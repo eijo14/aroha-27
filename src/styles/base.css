@@ -13,12 +13,6 @@
     scroll-padding-top: calc(var(--header-h) + 1.5rem);
   }
 
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
-  }
-
   body {
     min-width: 320px;
     min-height: 100vh;

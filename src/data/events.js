@@ -3,11 +3,11 @@
 // coordinators; supplied updates provide additional student coordinators.
 // categoryId uses the site's eight-category display taxonomy.
 //
-// registrationUrl is the single place to add an event's registration form.
-// Paste the full https link (for example a Google Forms link) and the event's
-// Register now button starts opening it in a new tab. Leave it null until the
-// form exists; the card then shows a disabled "Registration opening soon".
-// Never invent a link.
+// registrationUrl is the event's own registration form. Paste the full https
+// link (for example a Google Forms link) and the event's Register now button
+// opens it in a new tab once registration is open in site.js. Leave it null
+// until the form exists; the card then shows a disabled "Registration opening
+// soon". Never invent a link.
 
 export const EVENTS = [
   {

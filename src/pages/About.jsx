@@ -1,12 +1,11 @@
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
-import { SITE } from '../data/site.js';
+import { eventInfo } from '../lib/eventConfig.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { Eyebrow } from '../components/ui/Eyebrow.jsx';
 import { SectionHeading } from '../components/ui/SectionHeading.jsx';
 import './About.css';
 
-const DESCRIPTION =
-  'AROHA is a college cultural festival. The 2027 edition brings different fragments of campus talent together into one programme.';
+const DESCRIPTION = `AROHA is a college cultural festival. The ${eventInfo.edition} edition brings different fragments of campus talent together into one programme.`;
 
 const PRINCIPLES = [
   {
@@ -34,7 +33,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="A festival of fragments."
-        intro="AROHA is a college cultural festival. The 2027 edition brings different pieces together — movement, sound, image and nerve — into one programme."
+        intro={`AROHA is a college cultural festival. The ${eventInfo.edition} edition brings different pieces together — movement, sound, image and nerve — into one programme.`}
       />
 
       <section className="section about-story" aria-labelledby="about-story-title">
@@ -58,7 +57,7 @@ export default function AboutPage() {
               fragments fall into a different pattern — familiar pieces, a new picture.
             </p>
             <p>
-              That is the idea behind {SITE.fullName}. The festival is made of separate things: a dance floor
+              That is the idea behind {eventInfo.fullName}. The festival is made of separate things: a dance floor
               and a console, a darkroom and a debate, a stage and a food court. None of them means much on its
               own. Held up together, they become the festival.
             </p>
@@ -66,8 +65,8 @@ export default function AboutPage() {
               The festival is also a way of describing the people in it. Every participant brings a different
               shade of themselves — and the programme only works because those shades sit side by side.
             </p>
-            <p className="about-story__quote">“{SITE.tagline}”</p>
-            <p className="about-story__attribution">AROHA 2027</p>
+            <p className="about-story__quote">“{eventInfo.tagline}”</p>
+            <p className="about-story__attribution">{eventInfo.fullName}</p>
           </div>
         </div>
       </section>

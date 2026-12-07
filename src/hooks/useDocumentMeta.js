@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
+import { eventInfo } from '../lib/eventConfig.js';
 
-const SITE_TITLE = 'AROHA 2027 — College cultural festival';
+const SITE_TITLE = `${eventInfo.fullName} — College cultural festival`;
 
 function upsertMeta(attribute, key, content) {
   if (!content) return;
@@ -41,6 +42,6 @@ export function useDocumentMeta({ title, description }) {
     const canonical = `${origin}${pathname}`;
     upsertCanonical(canonical);
     upsertMeta('property', 'og:url', canonical);
-    upsertMeta('property', 'og:image', `${origin}/images/og/aroha-2027.png`);
+    upsertMeta('property', 'og:image', `${origin}/images/og/aroha-${eventInfo.edition}.png`);
   }, [title, description]);
 }

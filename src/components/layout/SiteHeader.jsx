@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useLenis } from 'lenis/react';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS, PRIMARY_CTA } from '../../data/navigation.js';
+import { eventInfo } from '../../lib/eventConfig.js';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { ButtonLink } from '../ui/Button.jsx';
 import './SiteHeader.css';
@@ -12,6 +14,7 @@ export function SiteHeader() {
   const [menuPath, setMenuPath] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const lenis = useLenis();
   // The menu is tied to the route it was opened on, so navigation closes it
   // without a state-syncing effect.
   const open = menuPath === pathname;
@@ -21,7 +24,10 @@ export function SiteHeader() {
 
   const closeMenu = useCallback(() => {
     if (panelRef.current?.contains(document.activeElement)) {
-      toggleRef.current?.focus();
+      // The header is sticky, so the toggle is already on screen. Focusing it
+      // without this would scroll to its static position further down the page
+      // while the scroll lock is still in place.
+      toggleRef.current?.focus({ preventScroll: true });
     }
     setMenuPath(null);
   }, []);
@@ -57,8 +63,13 @@ export function SiteHeader() {
     if (!open) return undefined;
 
     document.body.classList.add('is-locked');
-    return () => document.body.classList.remove('is-locked');
-  }, [open]);
+    // Lenis scrolls the window itself, so it pauses with the page.
+    lenis?.stop();
+    return () => {
+      document.body.classList.remove('is-locked');
+      lenis?.start();
+    };
+  }, [open, lenis]);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -92,7 +103,7 @@ export function SiteHeader() {
     const focusable = panel
       ? Array.from(panel.querySelectorAll('a[href], button:not([disabled])'))
       : [];
-    focusable[0]?.focus();
+    focusable[0]?.focus({ preventScroll: true });
 
     const onKeyDown = (event) => {
       if (event.key === 'Escape') {
@@ -140,10 +151,9 @@ export function SiteHeader() {
       className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}
     >
       <div className="container container--wide site-header__inner">
-        <Link to="/" className="site-header__brand" aria-label="AROHA 2027 — home">
-          <KaleidoMark variant="glyph" size={26} className="site-header__mark" />
+        <Link to="/" className="site-header__brand" aria-label={`${eventInfo.fullName} — home`}>
+          <KaleidoMark variant="glyph" size={40} className="site-header__mark" />
           <span className="site-header__brand-text">
-            AROHA <span>2027</span>
           </span>
         </Link>
 
@@ -189,6 +199,7 @@ export function SiteHeader() {
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
+        data-lenis-prevent=""
         inert={!open}
       >
         <nav className="site-header__panel-nav" aria-label="Main menu">
@@ -215,7 +226,8 @@ export function SiteHeader() {
             {PRIMARY_CTA.label}
           </ButtonLink>
           <p className="site-header__panel-note">
-            AROHA 2027. Dates and venue await official confirmation.
+            {eventInfo.fullName} · {eventInfo.dateLabel}
+            {eventInfo.venue.confirmed ? ` · ${eventInfo.venue.name}` : ''}
           </p>
         </div>
       </div>

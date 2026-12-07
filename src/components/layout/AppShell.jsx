@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { useLenis } from 'lenis/react';
 import { AnnouncementStrip } from './AnnouncementStrip.jsx';
 import { SiteHeader } from './SiteHeader.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
@@ -9,23 +10,36 @@ import './AppShell.css';
 
 function RouteEffects() {
   const { pathname, hash } = useLocation();
-  const previousLocation = useRef({ pathname, hash });
+  const lenis = useLenis();
+  const previousLocation = useRef(null);
 
   useEffect(() => {
-    const isInitialLocation =
-      previousLocation.current.pathname === pathname && previousLocation.current.hash === hash;
+    const previous = previousLocation.current;
     previousLocation.current = { pathname, hash };
+
+    // A new Lenis instance or a motion-preference change re-runs this effect
+    // without changing page, so leave the reader where they are.
+    const isFirstRun = previous === null;
+    if (!isFirstRun && previous.pathname === pathname && previous.hash === hash) {
+      return undefined;
+    }
 
     if (hash) {
       const target = document.getElementById(hash.slice(1));
       if (target) {
+        // The browser makes the jump instantly; resetting Lenis afterwards
+        // keeps its position in step instead of letting it animate toward a
+        // target measured against the position before the jump.
         target.scrollIntoView();
+        lenis?.reset();
         return undefined;
       }
     }
 
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-    if (isInitialLocation) return undefined;
+    // Lenis keeps its own scroll target, so route changes reset through it.
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    if (isFirstRun) return undefined;
 
     // Lazy routes mount their heading after this effect runs, so retry briefly.
     let cancelled = false;
@@ -50,7 +64,7 @@ function RouteEffects() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [pathname, hash]);
+  }, [pathname, hash, lenis]);
 
   return null;
 }

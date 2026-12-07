@@ -11,9 +11,9 @@ import { GALLERY } from '../src/data/gallery.js';
 import { SPONSORS, SPONSOR_TIERS } from '../src/data/sponsors.js';
 import { ATTRACTIONS } from '../src/data/attractions.js';
 import { NAV_LINKS } from '../src/data/navigation.js';
-import { VENUE } from '../src/data/venue.js';
 import { CONTACT } from '../src/data/contact.js';
-import { SITE } from '../src/data/site.js';
+import { siteConfig } from '../src/data/site.js';
+import { eventInfo } from '../src/lib/eventConfig.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
@@ -50,9 +50,12 @@ function checkImage(path, label) {
   }
 }
 
-// Site
-if (typeof SITE.dates.confirmed !== 'boolean') fail('site: dates.confirmed must be a boolean');
-if (SITE.dates.confirmed && !SITE.dates.start) fail('site: dates.confirmed is true but no start date is set');
+// Site configuration: the single edit point for dates, venue and registration.
+if (!siteConfig.event.name) fail('site: event.name is required');
+if (!siteConfig.event.edition) fail('site: event.edition is required');
+if (typeof siteConfig.event.datesConfirmed !== 'boolean') fail('site: datesConfirmed must be a boolean');
+if (typeof siteConfig.event.venue.confirmed !== 'boolean') fail('site: venue.confirmed must be a boolean');
+for (const issue of eventInfo.issues) fail(`site: ${issue}`);
 
 // Categories
 uniqueIds(EVENT_CATEGORIES, 'categories');
@@ -98,7 +101,9 @@ for (const event of EVENTS) {
 // Schedule
 uniqueIds(SCHEDULE, 'schedule');
 const eventIds = new Set(EVENTS.map((event) => event.id));
-const venueIds = new Set([VENUE.id, ...VENUE.areas.map((area) => area.id ?? area)].filter(Boolean));
+const venueIds = new Set(
+  ['main', ...eventInfo.venue.areas.map((area) => area.id ?? area)].filter(Boolean),
+);
 for (const entry of SCHEDULE) {
   if (!eventIds.has(entry.eventId)) fail(`schedule/${entry.id}: unknown eventId "${entry.eventId}"`);
   if (!ISO_DATE.test(entry.date ?? '')) fail(`schedule/${entry.id}: date must be YYYY-MM-DD`);
@@ -144,9 +149,6 @@ if (CONTACT.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(CONTACT.email)) fail('co
 for (const social of CONTACT.socials) {
   if (!/^https:\/\//.test(social.url)) fail(`contact/${social.id}: url must be https`);
 }
-if (!VENUE.name || !VENUE.addressLines?.length) fail('venue: name and address are required');
-if (VENUE.mapUrl && !/^https:\/\//.test(VENUE.mapUrl)) fail('venue: mapUrl must be https');
-
 if (errors.length > 0) {
   console.error(`Data validation failed with ${errors.length} issue(s):`);
   for (const error of errors) console.error(` - ${error}`);

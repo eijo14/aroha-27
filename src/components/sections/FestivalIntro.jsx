@@ -1,4 +1,4 @@
-import { SITE } from '../../data/site.js';
+import { eventInfo } from '../../lib/eventConfig.js';
 import { Eyebrow } from '../ui/Eyebrow.jsx';
 import { TextLink } from '../ui/TextLink.jsx';
 import { Reveal } from '../ui/Reveal.jsx';
@@ -24,10 +24,12 @@ export function FestivalIntro() {
         </Reveal>
 
         <Reveal className="intro__body" delay={2}>
-          <p className="intro__lede">{SITE.intro}</p>
+          <p className="intro__lede">{eventInfo.intro}</p>
           <p className="intro__text">
-            The competitions, stages and rooms of AROHA sit side by side: a dance floor next to a
-            console, a darkroom next to a debate. Walk between them and the pattern changes each time.
+            From the rhythm of the dance floor to the intensity of the stage, from creative expression to fierce competition — AROHA brings different worlds together under one roof.
+          </p>
+          <p className="intro__text">
+            Different talents. Different passions. One celebration.
           </p>
           <TextLink to="/about">Why AROHA</TextLink>
         </Reveal>
