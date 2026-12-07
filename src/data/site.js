@@ -66,6 +66,7 @@ export const siteConfig = {
 
 // Backward compatibility for components using the older SITE import.
 export const SITE = siteConfig.event;
+
 export const AWAITING = 'Awaiting official information';
 export const DATES_TBA = 'Dates to be announced';
 export const VENUE_TBA = 'Venue to be announced';
