@@ -13,6 +13,10 @@
     --paper: #f4f0ff;
     --muted: #b9b0d0;
     --faint: #9a91b3;
+    /* Strips and tickers read one step brighter than body copy, so they stay
+       legible while moving; both stay inside the violet range. */
+    --strip-text: #cdc5e3;
+    --strip-text-soft: #ada4c7;
     --accent: #a78bfa;
     --accent-hi: #c4b5fd;
     --purple: #c084fc;

@@ -24,7 +24,7 @@
 
   .attractions__lead {
     max-width: 34ch;
-    color: var(--text-2);
+    color: var(--strip-text);
   }
 
   .attractions__list {
@@ -46,7 +46,7 @@
   }
 
   .attraction__index {
-    color: var(--text-3);
+    color: var(--strip-text-soft);
     font-family: var(--font-secondary);
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
@@ -67,7 +67,7 @@
 
   .attraction__text {
     max-width: 38ch;
-    color: var(--text-2);
+    color: var(--strip-text);
     font-size: 0.9375rem;
     line-height: 1.6;
   }

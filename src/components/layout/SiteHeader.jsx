@@ -6,6 +6,8 @@ import { NAV_LINKS, PRIMARY_CTA } from '../../data/navigation.js';
 import { eventInfo } from '../../lib/eventConfig.js';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { ButtonLink } from '../ui/Button.jsx';
+import scmsLogo from '../../images/scms-seal-light.png';
+import anniversaryLogo from '../../images/scms-50th-seal-light.png';
 import './SiteHeader.css';
 
 const DESKTOP_QUERY = '(min-width: 1024px)';
@@ -151,11 +153,31 @@ export function SiteHeader() {
       className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}
     >
       <div className="container container--wide site-header__inner">
-        <Link to="/" className="site-header__brand" aria-label={`${eventInfo.fullName} — home`}>
-          <KaleidoMark variant="glyph" size={40} className="site-header__mark" />
-          <span className="site-header__brand-text">
-          </span>
-        </Link>
+        {/* Institutional identity: the two presenting seals sit with the
+            monogram as one mark. Both files are reversed (light ink) so they
+            sit straight on the bar without a backing plate. */}
+        <div className="site-header__identity">
+          <Link to="/" className="site-header__brand" aria-label={`${eventInfo.fullName} — home`}>
+            <KaleidoMark variant="glyph" size={40} className="site-header__mark" />
+          </Link>
+
+          <div className="site-header__institutions">
+            <img
+              className="site-header__institution"
+              src={scmsLogo}
+              alt="SCMS School of Technology and Management"
+              width={227}
+              height={222}
+            />
+            <img
+              className="site-header__institution"
+              src={anniversaryLogo}
+              alt="SCMS 50th anniversary"
+              width={225}
+              height={225}
+            />
+          </div>
+        </div>
 
         <nav className="site-header__nav" aria-label="Main">
           <ul className="site-header__links">

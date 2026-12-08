@@ -34,7 +34,7 @@ Mobile-first. Breakpoints (min-width): 480, 768, 1024, 1280, 1680.
 ### Component behaviour
 | Component | <768 | 768–1023 | ≥1024 |
 |---|---|---|---|
-| `SiteHeader` | brand + toggle; full-screen menu | same | inline nav + CTA |
+| `SiteHeader` | brand + college seals + toggle; full-screen menu | same | seals after the brand, inline nav + CTA |
 | `HomeHero` | mark above wordmark; display 44–64px; CTA full-width | wordmark + mark side-by-side 8-col | 12-col asymmetric, display ≤144px |
 | `FestivalIntro` | stacked | 2 cols | 5/7 split |
 | `DateAnnouncement` | stacked, numerals ≥ 48px | single row | wide band |

@@ -66,6 +66,20 @@
     transition: transform 420ms var(--ease-out-expo), filter 420ms ease;
   }
 
+  /* Supporting identity line: small capitals in Trajan, tracked out under the
+     mark. It reads as part of the lockup, not as a second headline. */
+  .hero__subtitle {
+    margin-top: clamp(0.75rem, 0.4rem + 1.2vw, 1.5rem);
+    color: var(--text-2);
+    font-family: var(--font-secondary);
+    font-size: clamp(0.75rem, 0.66rem + 0.45vw, 1rem);
+    font-weight: 400;
+    letter-spacing: 0.26em;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .hero__mark {
       animation: hero-logo-arrive 900ms var(--ease-out-expo) both;

@@ -39,29 +39,40 @@
     min-height: var(--header-h);
   }
 
+  .site-header__identity {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.875rem, 0.6rem + 0.9vw, 1.25rem);
+    flex: 0 0 auto;
+    align-self: stretch;
+  }
+
   .site-header__brand {
     display: inline-flex;
     align-items: center;
-    gap: 0.625rem;
     flex-shrink: 0;
+  }
+
+  /* The presenting seals ride with the monogram at header scale. Each file is
+     square and draws its seal to the canvas edge, so both are sized by height
+     alone and keep their own aspect ratio. They are reversed (light-ink)
+     artwork on transparency, so they sit straight on the bar: no backing
+     plate, no card, no border. */
+  .site-header__institutions {
+    --mark-h: clamp(2.75rem, 1.7rem + 2.6vw, 3.75rem);
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 0.35rem + 0.55vw, 0.875rem);
+    flex: 0 0 auto;
+  }
+
+  .site-header__institution {
+    width: auto;
+    height: var(--mark-h);
   }
 
   .site-header__mark {
     flex-shrink: 0;
-  }
-
-  .site-header__brand-text {
-    color: var(--text-1);
-    font-family: var(--font-brand);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-
-  .site-header__brand-text span {
-    color: var(--accent);
   }
 
   .site-header__nav,

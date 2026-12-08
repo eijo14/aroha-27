@@ -9,7 +9,7 @@ Process (mandatory): Research → Design proposal → Approval → Implement →
 |---|---|---|---|---|---|---|---|---|---|
 | `AppShell` | `App.jsx` (nested `<main>` in pages = defect) | Skip link, header, single `<main id="main">`, footer, scroll reset, route focus | `children` | — | — | — | Route change → scroll top, focus `<h1>` | One `main` landmark; skip link first tab stop | `SiteHeader`, `SiteFooter` |
 | `AnnouncementStrip` | none | One-line notice (e.g. "Date to be announced") | `text`, `href?`, `dismissible` | `site.js` | shown/dismissed (sessionStorage optional) | single line, truncates at 320px | Dismiss button | `role="region"` label; dismiss 44px | — |
-| `SiteHeader` | `Navbar.jsx` | Brand, primary nav, CTA, mobile menu | — | `navigation.js` | default, scrolled (border), menu-open | ≥1024 inline; <1024 menu | Toggle, Esc closes, link closes | `nav` label, `aria-expanded`, focus trap in open menu, `aria-current` | `NavLink`, `Button` |
+| `SiteHeader` | `Navbar.jsx` | Monogram, presenting college seals, primary nav, CTA, mobile menu | — | `navigation.js` | default, scrolled (border), menu-open | ≥1024 inline; <1024 menu | Toggle, Esc closes, link closes | `nav` label, `aria-expanded`, focus trap in open menu, `aria-current` | `NavLink`, `Button` |
 | `SiteFooter` | `Footer.jsx` | Nav, contact, disclaimers | — | `navigation.js`, `contact.js` | — | 4→2→1 columns | — | `footer` landmark, link labels | — |
 | `PageHeader` | inline `.page-hero` repeated | Eyebrow + H1 + intro for inner pages | `eyebrow`, `title`, `intro` | — | — | type scales | — | single H1 | — |
 | `NotFoundPage` | `NotFound.jsx` | Branded 404 + links | — | `navigation.js` | — | stack | — | focus H1 | `Button` |
@@ -28,7 +28,7 @@ Process (mandatory): Research → Design proposal → Approval → Implement →
 ### Home sections (Phase 4, in order)
 | Component | Purpose | Layout archetype (desktop → mobile) | Data | Acceptance focus |
 |---|---|---|---|---|
-| `HomeHero` | Identity + one CTA | Full-bleed ink; display wordmark left-aligned over 12-col, kaleidoscope mark right → mark above wordmark | `site`, `festival` | H1 present; CTA "Explore events"; no horizontal overflow at 320px |
+| `HomeHero` | Identity + one CTA; AROHA mark with "International UG Fest" under it | Full-bleed ink; display wordmark left-aligned over 12-col, kaleidoscope mark right → mark above wordmark | `site`, `festival` | H1 present; CTA "Explore events"; no horizontal overflow at 320px |
 | `FestivalIntro` | One-paragraph pitch + KALEIDOSCOPE meaning | Asymmetric 5/7 text split on ink-900 → stacked | `festival.intro` | Copy approved |
 | `DateAnnouncement` | Date or "To be announced"; countdown only if date confirmed | Single wide band, large numerals, amber → stacked | `festival.dates` | Never shows a date unless `confirmed` |
 | `AttractionsStrip` | Midway/Stage/Food (if confirmed for 2027) | Horizontal numbered rows `.01–.03`, hairline dividers → vertical list | `attractions.js` | Each tagged Previous edition until confirmed |
@@ -50,14 +50,14 @@ Process (mandatory): Research → Design proposal → Approval → Implement →
 | `ContactPage` | `PageHeader`, `ContactList` (email, phone, socials), organiser block | no form |
 
 ### Data-driven
-`EventTile`, `EventFacts`, `EventCarousel`, `ScheduleDay`, `GalleryGrid`, `SponsorTier`, `ContactList`, `FeaturedEvents`, `AttractionsStrip` read from `src/data/*` only; event artwork is generated from event initials and category palette.
+`EventTile`, `EventFacts`, `ScheduleDay`, `GalleryGrid`, `SponsorTier`, `ContactList`, `FeaturedEvents`, `AttractionsStrip` read from `src/data/*` only; event artwork is generated from event initials and category palette.
 
 ## 2. Per-component spec template (required at proposal stage)
 Responsibilities · props · data · visual states · desktop/mobile layout · interactions · a11y · acceptance criteria (testable, from TESTING_AND_ACCEPTANCE) · mock/screenshot at 1440 and 390.
 
 ## 3. Specific specs (key components)
 
-**SiteHeader** — Desktop: brand left, 7 links, CTA right, 72px. Mobile: brand + 48×48 toggle; menu is a full-screen dialog-like panel (`aria-modal` not used; implemented as disclosure with focus management: focus moves to first link on open, returns to toggle on close, Esc closes, body scroll locked). Scrolled state adds bottom border only.
+**SiteHeader** — Desktop: brand left, 7 links, CTA right, 72px. Mobile: brand + 48×48 toggle; menu is a full-screen dialog-like panel (`aria-modal` not used; implemented as disclosure with focus management: focus moves to first link on open, returns to toggle on close, Esc closes, body scroll locked). Scrolled state adds bottom border only. The two presenting college seals sit with the monogram at header scale as a separate group (`scms-seal-light.png`, `scms-50th-seal-light.png`). Both files are transparent and use reversed light-ink artwork — lettering, rules and the cap/book in `--paper`, the orange gear and gold medallion untouched, the anniversary green lifted in lightness — so the seals sit straight on the dark bar with no backing plate, card, border or shadow. They stay in the header at every width rather than in the hero.
 **ResponsiveImage** — Always sets `width`/`height` or ratio to prevent CLS; `loading="lazy"` except hero; `decoding="async"`; on error shows typographic tile with event initial and `alt` retained; no broken-image icon.
 **Lightbox** — Native `<dialog>` modal; opens from gallery button; ←/→ navigate, Esc closes, focus returns to trigger; caption + credit; image preloads neighbours; swipe on touch; wraps `prefers-reduced-motion` (no transitions).
 **EventFacts** — `<dl>`; render only available category, coordinator, eligibility, team size, registration fee/link, and prize money fields.

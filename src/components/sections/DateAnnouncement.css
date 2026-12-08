@@ -4,6 +4,12 @@
     border-block: 1px solid var(--line);
   }
 
+  /* The band now follows the hero directly, whose own bottom rule would sit a
+     pixel above this one. */
+  .hero + .date-band {
+    border-top: 0;
+  }
+
   /* A clipped facet of the emblem sits at the band's edge instead of a glow. */
   .date-band__field {
     position: absolute;

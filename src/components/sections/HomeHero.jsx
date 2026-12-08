@@ -1,7 +1,6 @@
 import { EVENTS } from '../../data/events.js';
 import { CATEGORY_COUNT, EVENT_COUNT } from '../../lib/events.js';
 import { eventInfo } from '../../lib/eventConfig.js';
-import { Eyebrow } from '../ui/Eyebrow.jsx';
 import { ButtonLink } from '../ui/Button.jsx';
 import { Marquee } from '../ui/Marquee.jsx';
 import { KaleidoField } from '../ui/KaleidoField.jsx';
@@ -15,8 +14,6 @@ export function HomeHero() {
     <section className="hero" aria-labelledby="hero-title">
       <KaleidoField className="hero__field" />
       <div className="container hero__inner">
-        <Eyebrow>SSTM Presents</Eyebrow>
-
         <div className="hero__mark">
           <h1 className="hero__title" id="hero-title">
             <img
@@ -25,6 +22,7 @@ export function HomeHero() {
               alt={eventInfo.fullName}
             />
           </h1>
+          <p className="hero__subtitle">International UG Fest</p>
         </div>
 
         <div className="hero__actions">

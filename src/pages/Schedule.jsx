@@ -61,12 +61,12 @@ export default function SchedulePage() {
           {SCHEDULE.length === 0 ? (
             <EmptyState
               eyebrow="Not published"
-              title="The timetable isn't out yet."
+              title="The schedule isn't out yet."
               action={<ButtonLink to="/events">Explore events</ButtonLink>}
             >
               {eventInfo.datesConfirmed
-                ? `The ${eventInfo.fullName} timetable is being finalised. Every session will show its day, start time and venue here.`
-                : `The timetable is published once the ${eventInfo.edition} dates are confirmed. Every session will show its day, start time and venue here.`}
+                ? `The ${eventInfo.fullName} schedule is being finalised. Every session will show its day, start time and venue here.`
+                : `The schedule is published once the ${eventInfo.edition} dates are confirmed. Every session will show its day, start time and venue here.`}
             </EmptyState>
           ) : (
             <>

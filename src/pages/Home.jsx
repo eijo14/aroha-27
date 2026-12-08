@@ -18,8 +18,8 @@ export default function Home() {
   return (
     <>
       <HomeHero />
-      <FestivalIntro />
       <DateAnnouncement />
+      <FestivalIntro />
       <AttractionsStrip />
       <FeaturedEvents />
       <AboutPreview />
