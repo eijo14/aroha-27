@@ -6,23 +6,6 @@
     background: transparent;
   }
 
-  .hero__field {
-    position: absolute;
-    top: 50%;
-    right: -22%;
-    width: min(40rem, 66vw);
-    color: var(--accent);
-    opacity: 0.11;
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  @media (max-width: 767px) {
-    .hero__field {
-      display: none;
-    }
-  }
-
   .hero__inner {
     position: relative;
     z-index: 1;

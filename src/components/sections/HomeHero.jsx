@@ -3,7 +3,6 @@ import { CATEGORY_COUNT, EVENT_COUNT } from '../../lib/events.js';
 import { eventInfo } from '../../lib/eventConfig.js';
 import { ButtonLink } from '../ui/Button.jsx';
 import { Marquee } from '../ui/Marquee.jsx';
-import { KaleidoField } from '../ui/KaleidoField.jsx';
 import arohaLogo from '../../images/aroha-2027.png';
 import './HomeHero.css';
 
@@ -12,7 +11,6 @@ const TICKER = EVENTS.map((event) => event.title);
 export function HomeHero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
-      <KaleidoField className="hero__field" />
       <div className="container hero__inner">
         <div className="hero__mark">
           <h1 className="hero__title" id="hero-title">
