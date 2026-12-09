@@ -1,0 +1,30 @@
+@layer components {
+  /* Sizing presets. Height is the only dimension set, so each seal keeps the
+     aspect ratio of its own file. `sm` is the header scale, unchanged from the
+     current bar; `lg` is the About credit, where the artwork must read clearly. */
+  .institutional-seals {
+    --seal-h: clamp(2.75rem, 1.7rem + 2.6vw, 3.75rem);
+    display: flex;
+    align-items: center;
+    gap: clamp(0.5rem, 0.35rem + 0.55vw, 0.875rem);
+    flex: 0 0 auto;
+  }
+
+  .institutional-seals--sm,
+  .institutional-seal--sm {
+    --seal-h: clamp(2.75rem, 1.7rem + 2.6vw, 3.75rem);
+  }
+
+  .institutional-seals--lg,
+  .institutional-seal--lg {
+    --seal-h: clamp(7.5rem, 4.5rem + 8vw, 12.5rem);
+  }
+
+  .institutional-seal {
+    display: block;
+    width: auto;
+    height: var(--seal-h);
+    max-width: none;
+    object-fit: contain;
+  }
+}

@@ -236,10 +236,49 @@ export function resolveEvent(event = siteConfig.event, now = Date.now()) {
   };
 }
 
+/**
+ * Resolve the presenting institution and its anniversary block. The anniversary
+ * stays active while its validity years are unset, and hides itself once both
+ * years are configured in `site.js` and the current year is outside them.
+ */
+export function resolveInstitution(institution = siteConfig.institution, now = Date.now()) {
+  const anniversary = institution?.anniversary ?? {};
+  const startYear = Number.isInteger(anniversary.startYear) ? anniversary.startYear : null;
+  const endYear = Number.isInteger(anniversary.endYear) ? anniversary.endYear : null;
+  const text = cleanString(anniversary.text);
+  const year = new Date(now).getFullYear();
+  const inWindow =
+    (startYear === null || year >= startYear) && (endYear === null || year <= endYear);
+  const active = anniversary.enabled === true && Boolean(text) && inWindow;
+
+  return {
+    name: cleanString(institution?.name) ?? 'SCMS School of Technology and Management',
+    shortName: cleanString(institution?.shortName) ?? 'SCMS',
+    creditLabel: cleanString(institution?.creditLabel) ?? 'Presented by',
+    anniversary: {
+      enabled: anniversary.enabled === true,
+      active,
+      text: active ? text : null,
+      startYear,
+      endYear,
+      validityConfirmed: startYear !== null && endYear !== null,
+      seal: cleanString(anniversary.seal),
+    },
+  };
+}
+
+export const institutionInfo = resolveInstitution();
+
 export const eventInfo = resolveEvent();
 
 if (import.meta.env?.DEV && eventInfo.issues.length > 0) {
   console.warn(
     `[site.js] Event configuration needs attention:\n - ${eventInfo.issues.join('\n - ')}`,
+  );
+}
+
+if (import.meta.env?.DEV && !institutionInfo.anniversary.validityConfirmed) {
+  console.warn(
+    '[site.js] Institution configuration needs confirmation:\n - institution.anniversary.startYear/endYear are not set, so the anniversary shows at every visit until SCMS confirms its validity years',
   );
 }

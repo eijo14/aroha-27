@@ -3,11 +3,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { useLenis } from 'lenis/react';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS, PRIMARY_CTA } from '../../data/navigation.js';
-import { eventInfo } from '../../lib/eventConfig.js';
+import { eventInfo, institutionInfo } from '../../lib/eventConfig.js';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { ButtonLink } from '../ui/Button.jsx';
-import scmsLogo from '../../images/scms-fixed.png';
-import anniversaryLogo from '../../images/scms-50th-seal-light.png';
+import { InstitutionalSeals } from '../ui/InstitutionalSeals.jsx';
 import './SiteHeader.css';
 
 const DESKTOP_QUERY = '(min-width: 1024px)';
@@ -153,30 +152,20 @@ export function SiteHeader() {
       className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}
     >
       <div className="container container--wide site-header__inner">
-        {/* Institutional identity: the two presenting seals sit with the
-            monogram as one mark. Both files are reversed (light ink) so they
+        {/* Institutional identity: the event monogram first, then the
+            presenting seals as a separate group behind a single hairline.
+            The dark variant is the reversed (light-ink) artwork, so the seals
             sit straight on the bar without a backing plate. */}
         <div className="site-header__identity">
           <Link to="/" className="site-header__brand" aria-label={`${eventInfo.fullName} — home`}>
             <KaleidoMark variant="glyph" size={40} className="site-header__mark" />
           </Link>
 
-          <div className="site-header__institutions">
-            <img
-              className="site-header__institution"
-              src={scmsLogo}
-              alt="SCMS School of Technology and Management"
-              width={227}
-              height={222}
-            />
-            <img
-              className="site-header__institution"
-              src={anniversaryLogo}
-              alt="SCMS 50th anniversary"
-              width={225}
-              height={225}
-            />
-          </div>
+          <InstitutionalSeals
+            variant="dark"
+            size="sm"
+            className="site-header__institutions"
+          />
         </div>
 
         <nav className="site-header__nav" aria-label="Main">
@@ -250,6 +239,15 @@ export function SiteHeader() {
           <p className="site-header__panel-note">
             {eventInfo.fullName} · {eventInfo.dateLabel}
             {eventInfo.venue.confirmed ? ` · ${eventInfo.venue.name}` : ''}
+          </p>
+          <p className="site-header__panel-institution">
+            <span className="site-header__panel-institution-label">
+              {institutionInfo.creditLabel}
+            </span>{' '}
+            {institutionInfo.name}
+            {institutionInfo.anniversary.active
+              ? ` · ${institutionInfo.anniversary.text}`
+              : ''}
           </p>
         </div>
       </div>

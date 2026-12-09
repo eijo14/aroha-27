@@ -3,7 +3,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { FOOTER_COLUMNS } from '../../data/navigation.js';
 import { EVENTS } from '../../data/events.js';
 import { CONTACT } from '../../data/contact.js';
-import { eventInfo } from '../../lib/eventConfig.js';
+import { eventInfo, institutionInfo } from '../../lib/eventConfig.js';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { Marquee } from '../ui/Marquee.jsx';
 import './SiteFooter.css';
@@ -36,6 +36,18 @@ export function SiteFooter() {
           <p className="site-footer__note">
             Explore the {eventInfo.edition} lineup, with fees, prizes and coordinators
             {EVENT_DETAILS ? `. ${EVENT_DETAILS}` : '.'}
+          </p>
+
+          <p className="site-footer__institution">
+            <span className="site-footer__institution-label">
+              {institutionInfo.creditLabel}
+            </span>
+            <span className="site-footer__institution-name">
+              {institutionInfo.name}
+              {institutionInfo.anniversary.active
+                ? ` · ${institutionInfo.anniversary.text}`
+                : ''}
+            </span>
           </p>
         </div>
 

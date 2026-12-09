@@ -1,8 +1,9 @@
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
-import { eventInfo } from '../lib/eventConfig.js';
+import { eventInfo, institutionInfo } from '../lib/eventConfig.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
 import { Eyebrow } from '../components/ui/Eyebrow.jsx';
 import { SectionHeading } from '../components/ui/SectionHeading.jsx';
+import { InstitutionalSeals } from '../components/ui/InstitutionalSeals.jsx';
 import './About.css';
 
 const DESCRIPTION = `AROHA is a college cultural festival. The ${eventInfo.edition} edition brings different fragments of campus talent together into one programme.`;
@@ -79,6 +80,33 @@ export default function AboutPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* Institutional credit. This is the page's one light surface, chosen so
+          the original seals (dark ink) stay legible without a backing plate. */}
+      <section
+        className="section section--paper about-institution"
+        aria-labelledby="about-institution-title"
+      >
+        <div className="container about-institution__grid">
+          <div className="about-institution__lead">
+            <Eyebrow>{institutionInfo.creditLabel}</Eyebrow>
+            <h2 className="about-institution__title" id="about-institution-title">
+              {institutionInfo.name}
+            </h2>
+            {institutionInfo.anniversary.active ? (
+              <p className="about-institution__anniversary">
+                {institutionInfo.anniversary.text}
+              </p>
+            ) : null}
+          </div>
+
+          <InstitutionalSeals
+            variant="light"
+            size="lg"
+            className="about-institution__seals"
+          />
         </div>
       </section>
     </>

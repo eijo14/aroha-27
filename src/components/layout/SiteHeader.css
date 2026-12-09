@@ -42,7 +42,7 @@
   .site-header__identity {
     display: flex;
     align-items: center;
-    gap: clamp(0.875rem, 0.6rem + 0.9vw, 1.25rem);
+    gap: clamp(0.625rem, 0.45rem + 0.5vw, 0.875rem);
     flex: 0 0 auto;
     align-self: stretch;
   }
@@ -53,22 +53,13 @@
     flex-shrink: 0;
   }
 
-  /* The presenting seals ride with the monogram at header scale. Each file is
-     square and draws its seal to the canvas edge, so both are sized by height
-     alone and keep their own aspect ratio. They are reversed (light-ink)
-     artwork on transparency, so they sit straight on the bar: no backing
-     plate, no card, no border. */
+  /* Institutional credit. The seals stay at their existing header scale; one
+     hairline and extra breathing room separate the event monogram from the
+     institution, so AROHA stays primary without either mark shrinking. The
+     reversed (light-ink) artwork needs no backing plate, card or border. */
   .site-header__institutions {
-    --mark-h: clamp(2.75rem, 1.7rem + 2.6vw, 3.75rem);
-    display: flex;
-    align-items: center;
-    gap: clamp(0.5rem, 0.35rem + 0.55vw, 0.875rem);
-    flex: 0 0 auto;
-  }
-
-  .site-header__institution {
-    width: auto;
-    height: var(--mark-h);
+    padding-inline-start: clamp(0.625rem, 0.45rem + 0.5vw, 0.875rem);
+    border-inline-start: 1px solid var(--line);
   }
 
   .site-header__mark {
@@ -297,9 +288,11 @@
   }
 
 
+  /* 12px between the CTA and the two credit lines keeps the panel the same
+     height it had before the institutional credit was added. */
   .site-header__panel-foot {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-3);
     width: min(100%, 42rem);
     margin: auto auto 0;
     padding-top: var(--space-4);
@@ -313,6 +306,17 @@
     color: var(--text-3);
     font-size: var(--fs-caption);
     line-height: 1.5;
+  }
+
+  .site-header__panel-institution {
+    color: var(--text-3);
+    font-size: 0.75rem;
+    line-height: 1.5;
+  }
+
+  .site-header__panel-institution-label {
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
   }
 
   /* On tablets the sheet keeps a readable column instead of stretching rows

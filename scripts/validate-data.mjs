@@ -55,6 +55,19 @@ if (!siteConfig.event.name) fail('site: event.name is required');
 if (!siteConfig.event.edition) fail('site: event.edition is required');
 if (typeof siteConfig.event.datesConfirmed !== 'boolean') fail('site: datesConfirmed must be a boolean');
 if (typeof siteConfig.event.venue.confirmed !== 'boolean') fail('site: venue.confirmed must be a boolean');
+if (!siteConfig.institution?.name) fail('site: institution.name is required');
+if (typeof siteConfig.institution?.anniversary?.enabled !== 'boolean') {
+  fail('site: institution.anniversary.enabled must be a boolean');
+}
+if (siteConfig.institution?.anniversary?.enabled && !siteConfig.institution?.anniversary?.text) {
+  fail('site: institution.anniversary.text is required while the anniversary is enabled');
+}
+for (const key of ['startYear', 'endYear']) {
+  const value = siteConfig.institution?.anniversary?.[key];
+  if (value !== null && value !== undefined && !Number.isInteger(value)) {
+    fail(`site: institution.anniversary.${key} must be a four-digit year or null`);
+  }
+}
 for (const issue of eventInfo.issues) fail(`site: ${issue}`);
 
 // Categories

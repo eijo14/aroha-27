@@ -62,6 +62,31 @@ export const siteConfig = {
       accessibility: [],
     },
   },
+
+  // Presenting institution ------------------------------------------------
+  // AROHA is the festival; the college presents it. Edit the institutional
+  // wording here only. The seals themselves live in src/images and are mapped
+  // by key in src/components/ui/InstitutionalSeals.jsx.
+  institution: {
+    name: 'SCMS School of Technology and Management',
+    shortName: 'SCMS',
+    creditLabel: 'Presented by',
+
+    // Anniversary ---------------------------------------------------------
+    // `enabled: false` removes the anniversary text and its seal everywhere.
+    // `text` is the only place the wording is written.
+    anniversary: {
+      enabled: true,
+      text: '50th anniversary',
+      // Asset key for the anniversary seal pair in InstitutionalSeals.jsx.
+      seal: 'anniversary',
+      // Validity years are NOT confirmed by the college. Both stay null until
+      // SCMS states the period; the anniversary shows while they are unset.
+      // Set both to hide it automatically outside that window.
+      startYear: null,
+      endYear: null,
+    },
+  },
 };
 
 // Backward compatibility for components using the older SITE import.
