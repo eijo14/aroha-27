@@ -10,7 +10,7 @@
 | Contrast | Text ≥ 4.5:1 (≥3:1 for ≥24px/19px bold); UI components/borders ≥ 3:1; tokens in DESIGN_SYSTEM §2 | computed + axe |
 | Targets | Interactive ≥ 44×44 CSS px (target 48); WCAG 2.2 SC 2.5.8 minimum 24px | manual/devtools |
 | Images | Meaningful `alt` from data; decorative `alt=""`; no text baked into images unless duplicated in alt | data validator |
-| Links | Distinguishable not by colour alone; external links announced "opens in new tab"; link text meaningful ("View Group Dance", not "More") | manual |
+| Links | Distinguishable not by colour alone; external links announced "opens in new tab"; link text meaningful ("View Fusion Fiesta", not "More") | manual |
 | Motion | Reduced-motion honoured; no flashing > 3/s; no auto-playing media | manual |
 | Forms | (future) visible labels, `aria-describedby` errors, no placeholder-only labels, autocomplete tokens | n/a v1 |
 | Dialogs | Native `<dialog>`, labelled, Esc closes, focus restored | manual |

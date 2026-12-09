@@ -41,14 +41,16 @@ Plain ES modules export arrays/objects. Historical collections may retain `confi
 | Field | Type | Req | Example | Validation | Source | Confirmed |
 |---|---|---|---|---|---|---|
 | id | string | Y | `group-dance` | kebab-case, unique | 2027 event title | Confirmed |
-| title | string | Y | `Group Dance` | ≤ 40 chars | Project owner | Confirmed |
+| title | string | Y | `Fusion Fiesta` | ≤ 40 chars | Project owner | Confirmed |
 | categoryId | string | Y | `dance` | exists in categories | repo mapping | Assigned |
-| subtitle | string | N | `Soccer Bash/PES` | — | Project owner | Confirmed |
+| subtitle | string | N | `Group Dance` (the event type) | — | Project owner | Confirmed |
 | summary | string | N | — | ≤ 140 if set | — | Unavailable |
 | image | `{src, alt, credit?}` | N | — | file exists | — | Unavailable |
 | coordinators | string[] | N | — | — | — | Not supplied |
 | eligibility | string | N | — | — | — | Not supplied |
 | teamSize | `{min,max}` | N | — | min ≤ max | — | Not supplied |
+| fee | string | N | `₹100 per person` | keeps its unit; no unit means a flat fee | Committee data | Confirmed |
+| feeTentative | boolean | N | `true` (Valoria) | only with a fee | Project owner | Confirmed |
 | registrationFee | string | N | — | — | — | Not supplied |
 | prizeMoney | string | N | — | — | — | Not supplied |
 | registration | `{url?, note?}` | N | — | https URL | — | Not supplied |

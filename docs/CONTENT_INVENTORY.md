@@ -32,26 +32,28 @@ Status labels: **Verified** · **Historical** · **Awaiting confirmation** · **
 
 ## 2. Confirmed AROHA 2027 event list (16)
 
-| id | Official title | Display category |
-|---|---|---|---|
-| group-dance | Group Dance | Dance |
-| band | Band | Music |
-| theme-walk | Theme Walk | Performance & Fashion |
-| 3s-football | 3's Football | Gaming & Sports |
-| tech-hunt | Tech Hunt | Technology & AI |
-| gaming-individual-event | Gaming – Individual Event | Gaming & Sports |
-| gaming-team-event | Gaming – Team Event (Soccer Bash/PES) | Gaming & Sports |
-| imaginate | Imaginate | Technology & AI |
-| reel-rush | Reel Rush | Digital Media & Photography |
-| best-manager | Best Manager | Management & Marketing |
-| marketing-game | Marketing Game | Management & Marketing |
-| quiz | Quiz | Quiz & Adventure |
-| mime | Mime | Performance & Fashion |
-| photography | Photography | Digital Media & Photography |
-| treasure-hunt | Treasure Hunt | Quiz & Adventure |
-| observation-accuracy | Observation Accuracy | Quiz & Adventure |
+| id | Event name | Event type | Display category | Registration fee |
+|---|---|---|---|---|
+| group-dance | Fusion Fiesta | Group Dance | Dance | ₹100 per person |
+| band | Echo Mosaic | Music Band | Music | ₹750 per team |
+| theme-walk | Allure | Theme Walk | Performance & Fashion | ₹100 per person |
+| 3s-football | FUTBAL ARTE | Three's Football | Gaming & Sports | ₹500 per team |
+| tech-hunt | Scan & Seek | Tech Hunt | Technology & AI | ₹400 |
+| gaming-individual-event | DERBY VERSE | E-Football | Gaming & Sports | ₹250 per individual |
+| gaming-team-event | Valoria | Valorant Gaming (Team Event) | Gaming & Sports | ₹500 per team (tentative) |
+| imaginate | Imaginate | AI Prompting | Technology & AI | ₹250 per individual |
+| reel-rush | Kalei Cuts | Reel Rush | Digital Media & Photography | ₹300 |
+| best-manager | Vanguard | Best Manager | Management & Marketing | ₹750 per group |
+| marketing-game | Brandaleido | Marketing Team | Management & Marketing | ₹500 per team |
+| quiz | Pragya | Quiz | Quiz & Adventure | ₹200 per group |
+| mime | Enigma | MIME | Performance & Fashion | ₹500 per team |
+| photography | FRAMEORA | Photography | Digital Media & Photography | ₹200 |
+| treasure-hunt | Red Herring | Treasure Hunt | Quiz & Adventure | ₹400 per team |
+| observation-accuracy | Oculis | Observational Accuracy | Quiz & Adventure | ₹200 per individual |
 
-Category assignments use the existing eight-category site taxonomy and are chosen to fit each event; they are not additional event facts. Gaming – Team Event is the Soccer Bash/PES event and remains separate from 3's Football.
+`events.js` holds the line above and is the only place the names, event types and fees live. The event name is `title`; the event type is `subtitle`. A fee with no unit (`₹400`, `₹300`, `₹200`) is a flat fee and is never shown as per person or per team. `feeTentative: true` marks Valoria's fee as provisional. Old working names (Group Dance, Band, Theme Walk and so on) are gone from the site: they now appear only as the event type, for example Fusion Fiesta (Group Dance).
+
+Category assignments use the existing eight-category site taxonomy and are chosen to fit each event; they are not additional event facts. DERBY VERSE (E-Football) and Valoria (Valorant Gaming, team) are the two gaming events and stay separate from FUTBAL ARTE (Three's Football).
 
 ## 3. Repo copy that is not sourced from the 2026 site
 

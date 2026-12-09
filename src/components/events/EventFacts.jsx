@@ -1,4 +1,5 @@
 import { getCategory } from '../../lib/events.js';
+import { FeeLabel } from './FeeLabel.jsx';
 import './EventFacts.css';
 
 const INR = new Intl.NumberFormat('en-IN', {
@@ -43,7 +44,7 @@ export function EventFacts({ event }) {
     { label: 'Eligibility', value: event.eligibility },
     { label: 'Team size', value: formatTeamSize(event.teamSize) },
     { label: 'Team limit', value: event.teamLimit },
-    { label: 'Registration fee', value: event.fee ?? event.registrationFee },
+    { label: 'Registration fee', value: event.fee ? <FeeLabel event={event} /> : event.registrationFee },
     { label: 'Registration', value: event.registration?.note },
     { label: 'Prize money', value: formatPrize(event.prize) ?? event.prizeMoney },
   ].filter((row) => row.value !== undefined && row.value !== null && row.value !== '');

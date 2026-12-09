@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { getCategory, getEventInitials } from '../../lib/events.js';
 import { ResponsiveImage } from '../ui/ResponsiveImage.jsx';
+import { FeeLabel } from './FeeLabel.jsx';
 import { RegisterButton } from './RegisterButton.jsx';
 import './EventTile.css';
 
@@ -51,7 +52,9 @@ export function EventTile({ event, decorative = false }) {
           {event.fee ? (
             <div className="event-tile__fact">
               <dt>Entry</dt>
-              <dd>{event.fee}</dd>
+              <dd>
+                <FeeLabel event={event} />
+              </dd>
             </div>
           ) : null}
           {event.prize?.first ? (

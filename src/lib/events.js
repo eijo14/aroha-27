@@ -31,7 +31,7 @@ export function filterEventsByCategory(categoryId) {
 }
 
 export function getEventInitials(title) {
-  // Skip separators such as the en dash in "Gaming – Team Event".
+  // Skip punctuation-only words, so a name such as "Scan & Seek" keeps its letters.
   const words = title.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word));
   if (words.length <= 1) return (words[0] ?? title).slice(0, 2).toUpperCase();
   return words

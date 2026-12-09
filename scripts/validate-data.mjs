@@ -101,6 +101,15 @@ for (const event of EVENTS) {
       if (!member.name) fail(`events/${event.id}: student coordinator without a name`);
     }
   }
+  if (event.fee !== undefined && typeof event.fee !== 'string') {
+    fail(`events/${event.id}: fee must be a display string with its unit`);
+  }
+  if (event.feeTentative !== undefined && typeof event.feeTentative !== 'boolean') {
+    fail(`events/${event.id}: feeTentative must be a boolean`);
+  }
+  if (event.feeTentative && !event.fee) {
+    fail(`events/${event.id}: feeTentative needs a fee`);
+  }
   if (!('registrationUrl' in event)) {
     fail(`events/${event.id}: missing registrationUrl (use null until a form exists)`);
   }
