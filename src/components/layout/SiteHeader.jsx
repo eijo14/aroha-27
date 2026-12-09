@@ -6,7 +6,7 @@ import { NAV_LINKS, PRIMARY_CTA } from '../../data/navigation.js';
 import { eventInfo } from '../../lib/eventConfig.js';
 import { KaleidoMark } from '../ui/KaleidoMark.jsx';
 import { ButtonLink } from '../ui/Button.jsx';
-import scmsLogo from '../../images/scms-seal-light.png';
+import scmsLogo from '../../images/scms-fixed.png';
 import anniversaryLogo from '../../images/scms-50th-seal-light.png';
 import './SiteHeader.css';
 
