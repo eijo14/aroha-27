@@ -2,9 +2,9 @@
 
 export const ATTRACTIONS = [
   {
-    id: 'neon-midway',
-    name: 'The Neon Midway',
-    description: 'Classic carnival games with a futuristic twist, run alongside the competitions.',
+    id: 'kaleidoscope-experience',
+    name: 'The Kaleidoscope Experience',
+    description: 'A vibrant collection of interactive experiences and playful challenges, each revealing a different facet of AROHA.',
   },
   {
     id: 'under-the-big-top',

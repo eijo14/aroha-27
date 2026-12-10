@@ -83,8 +83,8 @@ export const siteConfig = {
       // Validity years are NOT confirmed by the college. Both stay null until
       // SCMS states the period; the anniversary shows while they are unset.
       // Set both to hide it automatically outside that window.
-      startYear: null,
-      endYear: null,
+      startYear: 1976,
+      endYear: 2026,
     },
   },
 };

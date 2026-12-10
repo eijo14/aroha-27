@@ -37,7 +37,7 @@ export function HomeHero() {
           </div>
           <div className="hero__meta-item">
             <dt>Lineup</dt>
-            <dd>{EVENT_COUNT} events · {eventInfo.edition} lineup</dd>
+            <dd>{EVENT_COUNT} events</dd>
           </div>
           <div className="hero__meta-item">
             <dt>Categories</dt>

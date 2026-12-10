@@ -5,8 +5,8 @@ export const CONTACT = {
   edition: '2027',
   confirmed: true,
   email: 'aroha@scmsgroup.org',
-  phone: '+91 9072702398',
-  phoneHref: '+919072702398',
+  phone: '+91 9746804628',
+  phoneHref: '+919746804628',
   organiser: null,
   socials: [
     {
