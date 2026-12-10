@@ -20,6 +20,7 @@ const errors = [];
 const KEBAB = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const ROUTES = new Set(['/', ...NAV_LINKS.map((link) => link.to)]);
 
 function fail(message) {
@@ -79,15 +80,38 @@ uniqueIds(EVENTS, 'events');
 if (EVENTS.length === 0) fail('events: list is empty');
 if (EVENTS.length !== 16) fail(`events: expected 16 confirmed 2027 events, found ${EVENTS.length}`);
 if (EVENTS.filter((event) => event.featured).length > 6) fail('events: more than 6 featured events');
+const REGISTRATION_TYPES = new Set(['individual', 'team']);
+const PRIZE_PLACES = new Set(['first', 'second']);
+const rulesOwners = new Set();
+
+function checkCoordinator(eventId, kind, person) {
+  if (person === null) return;
+  if (typeof person !== 'object') {
+    fail(`events/${eventId}: ${kind} must be an object or null`);
+    return;
+  }
+  if (!person.name && !person.phone && !person.email) {
+    fail(`events/${eventId}: ${kind} needs a name, phone or email, or set the whole record to null`);
+  }
+  for (const key of ['name', 'detail', 'phone', 'email']) {
+    const value = person[key];
+    if (value !== null && value !== undefined && typeof value !== 'string') {
+      fail(`events/${eventId}: ${kind} ${key} must be a string or null`);
+    }
+  }
+  if (person.phone && !/^\d{7,15}$/.test(person.phone)) {
+    fail(`events/${eventId}: ${kind} phone must be 7 to 15 digits, without spaces`);
+  }
+  if (person.email && !EMAIL.test(person.email)) {
+    fail(`events/${eventId}: ${kind} email "${person.email}" is invalid`);
+  }
+}
+
 for (const event of EVENTS) {
   if (!event.title) fail(`events/${event.id}: missing title`);
   if (event.title && event.title.length > 40) fail(`events/${event.id}: title over 40 characters`);
   if (!categoryIds.has(event.categoryId)) fail(`events/${event.id}: unknown category "${event.categoryId}"`);
   if (event.summary && event.summary.length > 140) fail(`events/${event.id}: summary over 140 characters`);
-  if (event.prize?.first && event.prize.first <= 0) fail(`events/${event.id}: first prize must be positive`);
-  if (event.prize?.second && (!event.prize.first || event.prize.second <= 0 || event.prize.second > event.prize.first)) {
-    fail(`events/${event.id}: second prize is larger than the first prize`);
-  }
   if (event.image) {
     checkImage(event.image.src, `events/${event.id}`);
     if (!event.image.alt) fail(`events/${event.id}: image without alt text`);
@@ -95,21 +119,94 @@ for (const event of EVENTS) {
   if (event.teamSize && event.teamSize.min > event.teamSize.max) {
     fail(`events/${event.id}: teamSize min is greater than max`);
   }
-  for (const group of event.studentCoordinatorGroups ?? []) {
-    if (!group.members?.length) fail(`events/${event.id}: student coordinator group without members`);
-    for (const member of group.members ?? []) {
-      if (!member.name) fail(`events/${event.id}: student coordinator without a name`);
+  if (event.teamLimit !== undefined && typeof event.teamLimit !== 'string') {
+    fail(`events/${event.id}: teamLimit must be a display string such as "Maximum 5 teams"`);
+  }
+  if ('organisingDepartment' in event) {
+    fail(`events/${event.id}: organisingDepartment was removed from the event model`);
+  }
+
+  if (!REGISTRATION_TYPES.has(event.registrationType)) {
+    fail(`events/${event.id}: registrationType must be "individual" or "team"`);
+  }
+  if (typeof event.fee !== 'string' || !event.fee) {
+    fail(`events/${event.id}: fee must be a display string with its unit`);
+  } else if (event.registrationType === 'individual' && !/per individual$/.test(event.fee)) {
+    fail(`events/${event.id}: individual event fee must end with "per individual"`);
+  } else if (event.registrationType === 'team' && !/per team$/.test(event.fee)) {
+    fail(`events/${event.id}: team event fee must end with "per team"`);
+  }
+
+  if (!Array.isArray(event.prizes) || event.prizes.length === 0) {
+    fail(`events/${event.id}: prizes must be a non-empty list`);
+  }
+  const seenPlaces = new Set();
+  for (const prize of event.prizes ?? []) {
+    if (!PRIZE_PLACES.has(prize.place)) fail(`events/${event.id}: unknown prize place "${prize.place}"`);
+    if (seenPlaces.has(prize.place)) fail(`events/${event.id}: duplicate ${prize.place} prize`);
+    seenPlaces.add(prize.place);
+    if (!Number.isInteger(prize.amount) || prize.amount <= 0) {
+      fail(`events/${event.id}: ${prize.place} prize amount must be a positive whole number`);
+    }
+    if (prize.place === 'second') {
+      const first = event.prizes.find((item) => item.place === 'first');
+      if (first && prize.amount > first.amount) {
+        fail(`events/${event.id}: second prize is larger than the first prize`);
+      }
+    }
+    if (prize.sponsor) {
+      if (!prize.sponsor.name) fail(`events/${event.id}: ${prize.place} prize sponsor needs a name`);
+      if (prize.sponsor.url && !/^https:\/\//.test(prize.sponsor.url)) {
+        fail(`events/${event.id}: ${prize.place} prize sponsor url must be https`);
+      }
+      if (prize.sponsor.logo) {
+        if (!prize.sponsor.logo.alt) fail(`events/${event.id}: ${prize.place} prize sponsor logo needs alt text`);
+        checkImage(prize.sponsor.logo.src, `events/${event.id}`);
+      }
     }
   }
-  if (event.fee !== undefined && typeof event.fee !== 'string') {
-    fail(`events/${event.id}: fee must be a display string with its unit`);
+
+  if ('studentCoordinators' in event || 'facultyCoordinators' in event) {
+    fail(`events/${event.id}: use one studentCoordinator and one facultyCoordinator record`);
   }
-  if (event.feeTentative !== undefined && typeof event.feeTentative !== 'boolean') {
-    fail(`events/${event.id}: feeTentative must be a boolean`);
+  if (!('studentCoordinator' in event)) {
+    fail(`events/${event.id}: studentCoordinator is required (use null when empty)`);
   }
-  if (event.feeTentative && !event.fee) {
-    fail(`events/${event.id}: feeTentative needs a fee`);
+  checkCoordinator(event.id, 'student coordinator', event.studentCoordinator ?? null);
+  if (!('facultyCoordinator' in event)) {
+    fail(`events/${event.id}: facultyCoordinator is required (use null when empty)`);
   }
+  checkCoordinator(event.id, 'faculty coordinator', event.facultyCoordinator ?? null);
+
+  if (!event.rules || typeof event.rules !== 'object') {
+    fail(`events/${event.id}: rules object is required`);
+  } else {
+    if (typeof event.rules.introduction !== 'string' || !event.rules.introduction.trim()) {
+      fail(`events/${event.id}: rules.introduction must be a non-empty string`);
+    }
+    if (!Array.isArray(event.rules.sections) || event.rules.sections.length === 0) {
+      fail(`events/${event.id}: rules.sections must be a non-empty list`);
+    }
+    if (rulesOwners.has(event.rules)) {
+      fail(`events/${event.id}: rules object is shared with another event`);
+    }
+    rulesOwners.add(event.rules);
+    for (const section of event.rules.sections ?? []) {
+      if (typeof section.heading !== 'string' || !section.heading.trim()) {
+        fail(`events/${event.id}: rules section needs a heading`);
+      }
+      if (!Array.isArray(section.items)) {
+        fail(`events/${event.id}: rules section "${section.heading ?? ''}" needs an items list`);
+        continue;
+      }
+      for (const item of section.items) {
+        if (typeof item !== 'string' || !item.trim()) {
+          fail(`events/${event.id}: rules section "${section.heading ?? ''}" has an empty rule`);
+        }
+      }
+    }
+  }
+
   if (!('registrationUrl' in event)) {
     fail(`events/${event.id}: missing registrationUrl (use null until a form exists)`);
   }

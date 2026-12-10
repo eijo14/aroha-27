@@ -4,9 +4,9 @@ export const NAV_LINKS = [
   { label: 'Events', to: '/events' },
   { label: 'Schedule', to: '/schedule' },
   { label: 'Gallery', to: '/gallery' },
-  { label: 'About', to: '/about' },
   { label: 'Sponsors', to: '/sponsors' },
   { label: 'Venue', to: '/venue' },
+  { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
 

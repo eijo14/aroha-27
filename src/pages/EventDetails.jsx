@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowRight } from 'lucide-react';
 import { getCategory, getEvent, getEventInitials, getRelatedEvents } from '../lib/events.js';
 import { eventInfo } from '../lib/eventConfig.js';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
@@ -7,6 +7,7 @@ import { Eyebrow } from '../components/ui/Eyebrow.jsx';
 import { ResponsiveImage } from '../components/ui/ResponsiveImage.jsx';
 import { KaleidoField } from '../components/ui/KaleidoField.jsx';
 import { EventFacts } from '../components/events/EventFacts.jsx';
+import { EventRules } from '../components/events/EventRules.jsx';
 import { RegisterButton } from '../components/events/RegisterButton.jsx';
 import NotFoundPage from './NotFound.jsx';
 import './EventDetails.css';
@@ -30,6 +31,8 @@ export default function EventDetailPage() {
 
   const category = getCategory(event.categoryId);
   const related = getRelatedEvents(event, 3);
+  const hasRules =
+    Boolean(event.rules?.introduction) || (event.rules?.sections?.length ?? 0) > 0;
 
   return (
     <article className="event-detail">
@@ -48,6 +51,12 @@ export default function EventDetailPage() {
         ) : null}
         <div className="event-detail__actions">
           <RegisterButton event={event} />
+          {hasRules ? (
+            <a className="event-detail__rules-link" href="#event-rules-title">
+              Read the rules before you register
+              <ArrowDown size={16} aria-hidden="true" />
+            </a>
+          ) : null}
         </div>
       </header>
 
@@ -73,9 +82,7 @@ export default function EventDetailPage() {
               </span>
             </>
           )}
-          <span className="event-detail__media-caption">
-            {event.organisingDepartment ?? category.label}
-          </span>
+          <span className="event-detail__media-caption">{category.label}</span>
         </div>
 
         <div className="event-detail__panel">
@@ -83,6 +90,8 @@ export default function EventDetailPage() {
           <EventFacts event={event} />
         </div>
       </div>
+
+      <EventRules event={event} />
 
       {related.length > 0 ? (
         <section className="section section--ink-900" aria-labelledby="related-title">

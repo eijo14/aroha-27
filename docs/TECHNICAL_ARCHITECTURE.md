@@ -44,22 +44,27 @@ Plain ES modules export arrays/objects. Historical collections may retain `confi
 | title | string | Y | `Fusion Fiesta` | ≤ 40 chars | Project owner | Confirmed |
 | categoryId | string | Y | `dance` | exists in categories | repo mapping | Assigned |
 | subtitle | string | N | `Group Dance` (the event type) | — | Project owner | Confirmed |
-| summary | string | N | — | ≤ 140 if set | — | Unavailable |
+| description | string | N | — | ≤ 140 if set | — | Unavailable |
 | image | `{src, alt, credit?}` | N | — | file exists | — | Unavailable |
-| coordinators | string[] | N | — | — | — | Not supplied |
-| eligibility | string | N | — | — | — | Not supplied |
+| registrationType | `'individual'\|'team'` | Y | `individual` | one of the two values | Project owner | Confirmed |
+| fee | string | Y | `₹100 per individual` | ends with `per individual` for an individual event, `per team` for a team event | Project owner | Confirmed |
+| prizes | `{place, amount, sponsor?}[]` | Y | `[{place:'first', amount:15000, sponsor:{name:'Safari Cars'}}]` | places are `first`/`second`, whole positive amounts, second ≤ first, sponsor needs a name | Sponsor document | Confirmed where supplied |
+| prizes[].sponsor | `{name, logo?:{src,alt}, url?}` | N | — | logo file exists; https URL | Sponsor document | Confirmed where supplied |
+| studentCoordinator | `{name, detail, phone, email}` or null | Y | `{name:'Hira', phone:'7994662507', email:'Kshira65@gmail.com'}` | one record; at least one of name/phone/email unless null; phone is 7–15 digits; valid email | Project owner | Confirmed for all 16 events |
+| facultyCoordinator | `{name, detail, phone, email}` or null | Y | `{name:'Aiswarya', phone:'9744864866', email:null}` | one record; at least one of name/phone/email unless null; phone is 7–15 digits; valid email | Committee data | Confirmed for all 16 events |
+| rules | `{introduction, sections:[{heading, items[]}]}` | Y | `{introduction:'Please read…', sections:[{heading:'Team and Participation', items:['Rule one']}]}` | independent object per event; non-empty introduction, section headings and items | Committee data | Confirmed for all 16 events |
+| teamLimit | string | N | `Maximum 5 teams` | display string; counts teams, not members | Poster | Confirmed |
 | teamSize | `{min,max}` | N | — | min ≤ max | — | Not supplied |
-| fee | string | N | `₹100 per person` | keeps its unit; no unit means a flat fee | Committee data | Confirmed |
-| feeTentative | boolean | N | `true` (Valoria) | only with a fee | Project owner | Confirmed |
-| registrationFee | string | N | — | — | — | Not supplied |
-| prizeMoney | string | N | — | — | — | Not supplied |
-| registration | `{url?, note?}` | N | — | https URL | — | Not supplied |
+| eligibility | string | N | — | — | — | Not supplied |
+| registrationUrl | string\|null | Y | `null` | https URL or null | — | Not supplied |
 | featured | boolean | N | true | ≤ 6 true | repo | — |
+
+`organisingDepartment` was removed from the event model and from every event display.
 
 **EventCategory**: `id` (kebab), `label`, `tone` (`amber\|violet\|mint\|coral`), `order`. Eight existing display categories group the confirmed 2027 event titles; categories are presentation groupings, not additional official event facts.
 **ScheduleEntry**: `id`, `eventId` (ref), `date` (ISO `YYYY-MM-DD`), `start` (`HH:mm`), `end?`, `venueId`, `stage?`, `confirmed`. Required: all except `end`, `stage`. Currently `[]`.
 **GalleryImage**: `id`, `src`, `alt` (required), `caption?`, `credit?`, `edition`, `width`, `height`. Required: id, src, alt, edition, width, height.
-**Sponsor**: `id`, `name`, `tier`, `logo{src,alt}`, `url?` (https), `confirmed`. Currently none.
+**Sponsor**: `id`, `name`, `tier`, `logo{src,alt}`, `url?` (https), `confirmed`. Currently none in the tier list. The sponsors page also lists every sponsor named on an event prize, read from `events.js` by `getPrizeSponsors()`, so a prize sponsor has one record. A prize sponsor appears on the sponsors page only after `logo.src` is set.
 **Attraction**: `id`, `name`, `description`, `edition`, `confirmed`. 3 historical.
 **Contact** (`contact.js`): `email`, `phone`, `socials[{platform,url,handle}]`, `organiser?`, `confirmed`, `edition`.
 **Venue** (`venue.js`): `name`, `address`, `mapUrl`, `travel[]`, `accessibility[]`, `edition`, `confirmed`.

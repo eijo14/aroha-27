@@ -10,7 +10,7 @@ Status labels: **Verified** · **Historical** · **Awaiting confirmation** · **
 | Festival date | 2026 site: "JANUARY 21, 2026". Repo: "TO BE ANNOUNCED" | Historical (2026) / 2027 Awaiting confirmation | 2026 | Owner supplies 2027 date(s). Never reuse Jan 21. |
 | Festival venue | 2026 site: SCMS School of Technology and Management, Prathap Nagar, Muttom, Kochi. Repo Venue/Contact/Home use it with a "previous edition" note | Historical | 2026 | Owner confirms 2027 venue + areas/stages. |
 | Event lineup | Project owner supplied the confirmed 16-event AROHA 2027 lineup (below) | Confirmed | 2027 | Keep `src/data/events.js` as the source of truth. |
-| Event departments, fees, prizes and supplied coordinators | Committee listing and supplied coordinator updates in project context | Confirmed where supplied | 2027 | Show supplied facts only; omit unavailable rules, eligibility, team-size details and registration links. |
+| Event fees, prizes, sponsors and coordinators | Project owner, sponsor document and coordinator updates in project context | Confirmed where supplied | 2027 | Show supplied facts only; keep coordinator names, phones and rules editable; never invent a missing value. |
 | Schedule | None. `schedule.js` = `[]` | Unavailable | — | Owner supplies after planning. |
 | Sponsors | 2026 nav "Sponsors" links to `#`; no content | Unavailable | — | Owner supplies names, tiers, logos, links, usage permission. |
 | Email `aroha@scmsgroup.org` | 2026 `/` and `/contact` | Historical (appears current-organisation address) | 2026 | Owner confirms still monitored for 2027. |
@@ -32,28 +32,28 @@ Status labels: **Verified** · **Historical** · **Awaiting confirmation** · **
 
 ## 2. Confirmed AROHA 2027 event list (16)
 
-| id | Event name | Event type | Display category | Registration fee |
-|---|---|---|---|---|
-| group-dance | Fusion Fiesta | Group Dance | Dance | ₹100 per person |
-| band | Echo Mosaic | Music Band | Music | ₹750 per team |
-| theme-walk | Allure | Theme Walk | Performance & Fashion | ₹100 per person |
-| 3s-football | FUTBAL ARTE | Three's Football | Gaming & Sports | ₹500 per team |
-| tech-hunt | Scan & Seek | Tech Hunt | Technology & AI | ₹400 |
-| gaming-individual-event | DERBY VERSE | E-Football | Gaming & Sports | ₹250 per individual |
-| gaming-team-event | Valoria | Valorant Gaming (Team Event) | Gaming & Sports | ₹500 per team (tentative) |
-| imaginate | Imaginate | AI Prompting | Technology & AI | ₹250 per individual |
-| reel-rush | Kalei Cuts | Reel Rush | Digital Media & Photography | ₹300 |
-| best-manager | Vanguard | Best Manager | Management & Marketing | ₹750 per group |
-| marketing-game | Brandaleido | Marketing Team | Management & Marketing | ₹500 per team |
-| quiz | Pragya | Quiz | Quiz & Adventure | ₹200 per group |
-| mime | Enigma | MIME | Performance & Fashion | ₹500 per team |
-| photography | FRAMEORA | Photography | Digital Media & Photography | ₹200 |
-| treasure-hunt | Red Herring | Treasure Hunt | Quiz & Adventure | ₹400 per team |
-| observation-accuracy | Oculis | Observational Accuracy | Quiz & Adventure | ₹200 per individual |
+| id | Event name | Event type | Registration | Fee | Prizes |
+|---|---|---|---|---|---|
+| group-dance | Fusion Fiesta | Group Dance | Individual | ₹100 per individual | ₹15,000 / ₹10,000 |
+| band | Echo Mosaic | Band | Team | ₹750 per team | ₹15,000 / ₹10,000 |
+| theme-walk | Allure | Theme Walk | Individual | ₹100 per individual | ₹15,000 / ₹10,000 |
+| 3s-football | Futbal Arte | 3's Football | Team | ₹500 per team | ₹15,000 / ₹10,000 |
+| tech-hunt | Scan & Seek | Tech Hunt | Team | ₹400 per team | ₹6,000 / ₹4,000 |
+| gaming-individual-event | Derby Verse | E-Football | Individual | ₹250 per individual | ₹4,000 / ₹2,000 |
+| gaming-team-event | Valoria | Valorant | Team | ₹500 per team | ₹10,000 / ₹5,000 |
+| imaginate | Imaginate | AI Prompting | Individual | ₹250 per individual | ₹6,000 / ₹4,000 |
+| reel-rush | Kalei Cuts | Reel Rush | Team | ₹300 per team | ₹5,000 / ₹3,000 |
+| best-manager | Vanguard | Best Manager | Individual | ₹750 per individual | ₹15,000 |
+| marketing-game | Brandaleido | Marketing Team | Team | ₹500 per team | ₹15,000 / ₹10,000 |
+| quiz | Pragya | Quiz | Team | ₹200 per team | ₹6,000 / ₹4,000 |
+| mime | Enigma | Mime | Team | ₹500 per team | ₹15,000 / ₹10,000 |
+| photography | Frameora | Photography | Individual | ₹250 per individual | ₹6,000 / ₹4,000 |
+| treasure-hunt | Red Herring | Treasure Hunt | Team | ₹500 per team | ₹10,000 / ₹7,500 |
+| observation-accuracy | Oculus | Observation Accuracy | Individual | ₹200 per individual | ₹5,000 / ₹3,000 |
 
-`events.js` holds the line above and is the only place the names, event types and fees live. The event name is `title`; the event type is `subtitle`. A fee with no unit (`₹400`, `₹300`, `₹200`) is a flat fee and is never shown as per person or per team. `feeTentative: true` marks Valoria's fee as provisional. Old working names (Group Dance, Band, Theme Walk and so on) are gone from the site: they now appear only as the event type, for example Fusion Fiesta (Group Dance).
+`events.js` holds the line above and is the only place the names, event types, registration types, fees, prizes and sponsors live. The event name is `title`; the event type is `subtitle`; `registrationType` is `individual` or `team`; the fee string keeps its unit. Every prize is a record in `prizes`, and a sponsor is attached to the prize it funds. Each event holds one student coordinator and one faculty coordinator; a missing field is `null`, and an unconfirmed role is `null` too, so no empty coordinator card appears. All 16 events have confirmed coordinator names and phones. All 16 events have confirmed rules. Vanguard has a first prize only: no second prize and no invented sponsor. Old working names (Group Dance, Band, Theme Walk and so on) appear only as the event type, for example Fusion Fiesta (Group Dance).
 
-Category assignments use the existing eight-category site taxonomy and are chosen to fit each event; they are not additional event facts. DERBY VERSE (E-Football) and Valoria (Valorant Gaming, team) are the two gaming events and stay separate from FUTBAL ARTE (Three's Football).
+Category assignments use the existing eight-category site taxonomy and are chosen to fit each event; they are not additional event facts. Derby Verse (E-Football) and Valoria (Valorant) are the two gaming events and stay separate from Futbal Arte (3's Football).
 
 ## 3. Repo copy that is not sourced from the 2026 site
 

@@ -1,15 +1,9 @@
 import { Link } from 'react-router-dom';
-import { getCategory, getEventInitials } from '../../lib/events.js';
+import { INR, getCategory, getEventInitials, getPrize } from '../../lib/events.js';
 import { ResponsiveImage } from '../ui/ResponsiveImage.jsx';
 import { FeeLabel } from './FeeLabel.jsx';
 import { RegisterButton } from './RegisterButton.jsx';
 import './EventTile.css';
-
-const INR = new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  maximumFractionDigits: 0,
-});
 
 /**
  * `decorative` marks the repeated copies that make the mobile carousel loop:
@@ -19,6 +13,7 @@ const INR = new Intl.NumberFormat('en-IN', {
 export function EventTile({ event, decorative = false }) {
   const category = getCategory(event.categoryId);
   const detailPath = `/events/${event.id}`;
+  const firstPrize = getPrize(event, 'first');
 
   return (
     <article className={`event-tile tone-${category.tone}`} aria-hidden={decorative || undefined}>
@@ -57,10 +52,10 @@ export function EventTile({ event, decorative = false }) {
               </dd>
             </div>
           ) : null}
-          {event.prize?.first ? (
+          {firstPrize ? (
             <div className="event-tile__fact">
               <dt>First prize</dt>
-              <dd>{INR.format(event.prize.first)}</dd>
+              <dd>{INR.format(firstPrize.amount)}</dd>
             </div>
           ) : null}
         </dl>

@@ -17,7 +17,7 @@
 Current component names in repo (`Home`, `Events`…) are renamed in specs with a `Page` suffix; renaming happens during the corresponding component task.
 
 ## 2. Navigation
-Primary (order): Events · Schedule · Gallery · About · Sponsors · Venue · Contact; logo = Home. One persistent CTA: **Explore events** → `/events` (replaces "Explore ↗"). Footer: all routes + contact + Instagram (once confirmed) + "Previous-edition information" note. Data in `src/data/navigation.js` (single source for navbar, footer, sitemap).
+Primary (order): Events · Schedule · Gallery · Sponsors · Venue · About · Contact; logo = Home. One persistent CTA: **Explore events** → `/events` (replaces "Explore ↗"). Footer: all routes + contact + Instagram (once confirmed) + "Previous-edition information" note. Data in `src/data/navigation.js` (single source for navbar, footer, sitemap).
 Active state: `NavLink`; `/events/:id` keeps "Events" active (current code uses exact match — defect).
 Mobile (<1024): hamburger → full-screen menu; links 56px tall; CTA at bottom.
 

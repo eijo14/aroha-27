@@ -2,15 +2,4 @@
   .fee-label {
     display: inline;
   }
-
-  /* The tentative mark stays quiet: small, muted and set in italic. It sits
-     after the amount so a provisional fee is visible but never dominant. */
-  .fee-label__tentative {
-    margin-inline-start: 0.35em;
-    color: var(--text-3);
-    font-size: 0.8125em;
-    font-style: italic;
-    letter-spacing: 0.01em;
-    white-space: nowrap;
-  }
 }

@@ -57,6 +57,17 @@ Lists live in their own files:
 
 `npm run validate:data` reads these files and reports anything that is out of shape. Run it before you publish.
 
+## Event details
+
+`src/data/events.js` is the one place to edit an event. Each event record holds its name, type, registration type, fee, prizes, sponsors, coordinators and rules. Every event card and event page reads these fields.
+
+- **Fee:** `fee` is the display text and keeps its unit. Individual events end with `per individual`; team events end with `per team`.
+- **Prizes and sponsors:** add a record to `prizes` with `place`, `amount` and an optional `sponsor`. A sponsor supports `name`, an optional `logo: { src, alt }` and an optional `url`. Omit `sponsor` when there is no confirmed sponsor; no placeholder is shown. A logo appears only after `logo.src` points to a real file, for example `/images/sponsors/safari-cars.png`. The sponsors page reads the same record and lists a partner only after its logo exists, so one edit publishes the logo and the card together.
+- **Coordinators:** each event has one `studentCoordinator` and one `facultyCoordinator`. Each record has `name`, `detail`, `phone` and `email`; keep a field as `null` until it is supplied. Set the whole record to `null` when the coordinator is not confirmed yet; the event page then shows no coordinator block. Phone numbers are strings and become click-to-call links. Example: `studentCoordinator: person({ name: 'Hira', phone: '7994662507' })`.
+- **Rules:** edit the event's own `rules` object. Put the opening text in `introduction` and add sections such as `{ heading: 'General Rules', items: ['Rule one'] }`. Every event now has its confirmed rules. An event's rules never change another event's rules.
+
+Run `npm run validate:data` after an edit. It checks the 16 events, fee units, prize order, sponsor shape, coordinator phones and emails, and the rules sections.
+
 ## Institutional branding
 
 The presenting college appears in four places:
