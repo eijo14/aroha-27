@@ -734,7 +734,7 @@ export const EVENTS = [
       { place: 'second', amount: 10000 },
     ],
     studentCoordinator: person({ name: 'Ms. Ann Mariyam Gilbert', phone: '7736024876', email: 'annmariamgilbert805@gmail.com' }),
-    facultyCoordinator: person({ name: 'Ms. Sree Lakshmi V', phone: '9946246741', email: 'sreelakshmi.v@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Ms. Sree Lakshmi', phone: '9946246741', email: 'sreelakshmi@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Enigma.',
