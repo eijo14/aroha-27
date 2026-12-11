@@ -58,7 +58,7 @@ export const EVENTS = [
       { place: 'second', amount: 10000 },
     ],
     studentCoordinator: person({ name: 'Hira', phone: '7994662507', email: 'Kshira65@gmail.com' }),
-    facultyCoordinator: person({ name: 'Ms. Aiswarya', phone: '9744864866', email: 'aiswaryamurali@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Ms. Aiswarya Murali', phone: '9744864866', email: 'aiswaryamurali@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Fusion Fiesta.',
@@ -113,7 +113,7 @@ export const EVENTS = [
       { place: 'second', amount: 10000 },
     ],
     studentCoordinator: person({ name: 'Irene Anil', phone: '9633903879', email: 'ireneanil2006@gmail.com' }),
-    facultyCoordinator: person({ name: 'Mrs. Simi Xavier', phone: '9400039666', email: 'simi@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Ms. Simi Xavier', phone: '9400039666', email: 'simi@scmsgroup.org' }),
     teamLimit: 'Maximum 5 teams',
     rules: {
       introduction:
@@ -161,7 +161,7 @@ export const EVENTS = [
       { place: 'second', amount: 10000 },
     ],
     studentCoordinator: person({ name: 'Krishna Shree', phone: '7736011920', email: 'krishnasounz184@gmail.com' }),
-    facultyCoordinator: person({ name: 'Mrs. Pinky Ravindran', phone: '9846240406' , email: 'pinky@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Ms. Pinky Ravindran', phone: '9846240406' , email: 'pinky@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Allure.',
@@ -400,7 +400,7 @@ export const EVENTS = [
       { place: 'second', amount: 5000, sponsor: { name: 'No Secrets' } },
     ],
     studentCoordinator: person({ name: 'Johaan Subi Sam', phone: '9746231105', email: 'imca-658@scmsgroup.org' }),
-    facultyCoordinator: person({ name: 'Ms. Jismy Joseph', phone: '8281187368', email: 'jismyjoseph@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Dr. Jismy Joseph', phone: '8281187368', email: 'jismyjoseph@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Valoria.',
@@ -466,7 +466,7 @@ export const EVENTS = [
       phone: '8590971824',
       email: 'astelmeppath2005@gmail.com',
     }),
-    facultyCoordinator: person({ name: 'Mrs. Sowmya', phone: '8921292196', email: 'sowmya@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Dr. Sowmya K Menon', phone: '8921292196', email: 'sowmya@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Imaginate.',
@@ -518,7 +518,7 @@ export const EVENTS = [
       { place: 'second', amount: 3000, sponsor: { name: 'FAJO Homes' } },
     ],
     studentCoordinator: person({ name: 'Jomy M J ', phone: '8590320917', email: 'jomyjaison9997@gmail.com' }),
-    facultyCoordinator: person({ name: 'Mrs. Midhuna Murali C', phone: '8940846316', email: 'midhuna@scmsgroup.org'}),
+    facultyCoordinator: person({ name: 'Ms. Midhuna Murali C', phone: '8940846316', email: 'midhuna@scmsgroup.org'}),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Kalei Cuts.',
@@ -582,7 +582,7 @@ export const EVENTS = [
       phone: '8921127215',
       email: 'marwa.aayisha@gmail.com',
     }),
-    facultyCoordinator: person({ name: 'Mr. Anandhu Aravindan', phone: '8848990524', email: 'anandhu@scmsgroup.org'}),
+    facultyCoordinator: person({ name: 'Dr. Anandhu Aravindan', phone: '8848990524', email: 'anandhu@scmsgroup.org'}),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Vanguard – Best Manager.',
@@ -734,7 +734,7 @@ export const EVENTS = [
       { place: 'second', amount: 10000 },
     ],
     studentCoordinator: person({ name: 'Ms. Ann Mariyam Gilbert', phone: '7736024876', email: 'annmariamgilbert805@gmail.com' }),
-    facultyCoordinator: person({ name: 'Ms. Sreelekhmi', phone: '9946246741', email: 'sreelakshmi.v@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Ms. Sree Lakshmi V', phone: '9946246741', email: 'sreelakshmi.v@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Enigma.',
@@ -789,7 +789,7 @@ export const EVENTS = [
       { place: 'second', amount: 4000 },
     ],
     studentCoordinator: person({ name: 'Krrish V. Nair', phone: '7907053850', email: 'krrishvnair814@gmail.com'}),
-    facultyCoordinator: person({ name: 'Mrs. Chinthu Mam', phone: '8137096232',email: 'chinthu@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Dr. Chinthu Jose', phone: '8137096232',email: 'chinthu@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Frameora.',
@@ -846,7 +846,7 @@ export const EVENTS = [
       { place: 'second', amount: 7500 },
     ],
     studentCoordinator: person({ name: 'Krishna A D', phone: '9207753398', email: 'krishnasatheesh3668@gmail.com'}),
-    facultyCoordinator: person({ name: 'Ms. Vandana', phone: '9946861105', email: 'vandana@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Ms. Vandana V', phone: '9946861105', email: 'vandana@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Red Herring.',
@@ -909,7 +909,7 @@ export const EVENTS = [
       { place: 'second', amount: 3000, sponsor: { name: 'Fitness Pro Gym' } },
     ],
     studentCoordinator: person({ name: 'Sreyana', phone: '8089887955', email: 'sreyana@gmail.com' }),
-    facultyCoordinator: person({ name: 'Mrs. Adhiba K A', phone: '9188730910', email: 'adhiba@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Ms. Adhiba K A', phone: '9188730910', email: 'adhiba@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Oculus – Observation Accuracy.',
