@@ -58,7 +58,7 @@ export const EVENTS = [
       { place: 'second', amount: 10000 },
     ],
     studentCoordinator: person({ name: 'Hira', phone: '7994662507', email: 'Kshira65@gmail.com' }),
-    facultyCoordinator: person({ name: 'Aiswarya', phone: '9744864866' }),
+    facultyCoordinator: person({ name: 'Ms. Aiswarya', phone: '9744864866', email: 'aiswaryamurali@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Fusion Fiesta.',
@@ -112,8 +112,8 @@ export const EVENTS = [
       { place: 'first', amount: 15000 },
       { place: 'second', amount: 10000 },
     ],
-    studentCoordinator: person({ name: 'Irene Anil', phone: '9633903879' }),
-    facultyCoordinator: person({ name: 'Mrs. Simi Xavier', phone: '9400039666' }),
+    studentCoordinator: person({ name: 'Irene Anil', phone: '9633903879', email: 'ireneanil2006@gmail.com' }),
+    facultyCoordinator: person({ name: 'Mrs. Simi Xavier', phone: '9400039666', email: 'simi@scmsgroup.org' }),
     teamLimit: 'Maximum 5 teams',
     rules: {
       introduction:
@@ -160,8 +160,8 @@ export const EVENTS = [
       { place: 'first', amount: 15000 },
       { place: 'second', amount: 10000 },
     ],
-    studentCoordinator: person({ name: 'Padma Raajyalaxmy', phone: '8072233440' }),
-    facultyCoordinator: person({ name: 'Pinky Ravindran', phone: '9846240406' }),
+    studentCoordinator: person({ name: 'Krishna Shree', phone: '7736011920', email: 'krishnasounz184@gmail.com' }),
+    facultyCoordinator: person({ name: 'Mrs. Pinky Ravindran', phone: '9846240406' , email: 'pinky@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Allure.',
@@ -210,8 +210,8 @@ export const EVENTS = [
       { place: 'first', amount: 15000 },
       { place: 'second', amount: 10000 },
     ],
-    studentCoordinator: person({ name: 'Denny Davis', phone: '8075770508' }),
-    facultyCoordinator: person({ name: 'Mr. Nobin Babu', phone: '9446051800' }),
+    studentCoordinator: person({ name: 'Denny Davis', phone: '8075770508', email: 'dennydavis7777@gmail.com' }),
+    facultyCoordinator: person({ name: 'Mr. Nobin Babu', phone: '9446051800', email: 'nobin@scmsgroup.org' }),
     teamLimit: 'Maximum 24 teams',
     rules: {
       introduction:
@@ -274,8 +274,8 @@ export const EVENTS = [
       { place: 'first', amount: 6000 },
       { place: 'second', amount: 4000 },
     ],
-    studentCoordinator: person({ name: 'Ananda', phone: '8129046848' }),
-    facultyCoordinator: person({ name: 'Mr. Mariadas Ronnie C P', phone: '9633940659' }),
+    studentCoordinator: person({ name: 'Asif Abdulla', phone: '9746635252', email: 'bca-422@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Mr. Mariadas Ronnie C P', phone: '9633940659', email: 'mariadas@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Scan & Seek.',
@@ -327,8 +327,8 @@ export const EVENTS = [
       { place: 'first', amount: 4000 },
       { place: 'second', amount: 2000, sponsor: { name: 'Fathimas Hyper Market' } },
     ],
-    studentCoordinator: person({ name: 'Ms. Uthra P Sanjay', phone: '7306162869' }),
-    facultyCoordinator: person({ name: 'Dr. Ajilisa O A', phone: '9645400361' }),
+    studentCoordinator: person({ name: 'Muhammed Shiyas KS', phone: '9037094885', email: 'shiyasks2005@gmail.com' }),
+    facultyCoordinator: person({ name: 'Dr. Ajilisa O A', phone: '9645400361', email: 'ajilisa@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Derby Verse.',
@@ -399,8 +399,8 @@ export const EVENTS = [
       { place: 'first', amount: 10000 },
       { place: 'second', amount: 5000, sponsor: { name: 'No Secrets' } },
     ],
-    studentCoordinator: person({ name: 'Johaan Subi Sam', phone: '9746231105' }),
-    facultyCoordinator: person({ name: 'Ms. Jismy Joseph', phone: '8281187368' }),
+    studentCoordinator: person({ name: 'Johaan Subi Sam', phone: '9746231105', email: 'imca-658@scmsgroup.org' }),
+    facultyCoordinator: person({ name: 'Ms. Jismy Joseph', phone: '8281187368', email: 'jismyjoseph@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Valoria.',
@@ -466,7 +466,7 @@ export const EVENTS = [
       phone: '8590971824',
       email: 'astelmeppath2005@gmail.com',
     }),
-    facultyCoordinator: person({ name: 'Sowmya', phone: '8921292196' }),
+    facultyCoordinator: person({ name: 'Mrs. Sowmya', phone: '8921292196', email: 'sowmya@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Imaginate.',
@@ -517,8 +517,8 @@ export const EVENTS = [
       { place: 'first', amount: 5000, sponsor: { name: 'Aeden Fruits International' } },
       { place: 'second', amount: 3000, sponsor: { name: 'FAJO Homes' } },
     ],
-    studentCoordinator: person({ name: 'T S Ganga', phone: '8848316231' }),
-    facultyCoordinator: person({ name: 'Mrs. Midhuna Murali C', phone: '8940846316' }),
+    studentCoordinator: person({ name: 'Jomy M J ', phone: '8590320917', email: 'jomyjaison9997@gmail.com' }),
+    facultyCoordinator: person({ name: 'Mrs. Midhuna Murali C', phone: '8940846316', email: 'midhuna@scmsgroup.org'}),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Kalei Cuts.',
@@ -582,7 +582,7 @@ export const EVENTS = [
       phone: '8921127215',
       email: 'marwa.aayisha@gmail.com',
     }),
-    facultyCoordinator: person({ name: 'Mr. Anandhu Aravindan', phone: '8848990524' }),
+    facultyCoordinator: person({ name: 'Mr. Anandhu Aravindan', phone: '8848990524', email: 'anandhu@scmsgroup.org'}),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Vanguard – Best Manager.',
@@ -629,8 +629,8 @@ export const EVENTS = [
       { place: 'first', amount: 15000 },
       { place: 'second', amount: 10000 },
     ],
-    studentCoordinator: person({ name: 'Anamika Prem', phone: '8714381706' }),
-    facultyCoordinator: person({ name: 'Mrs. Divya D', phone: '9495391250' }),
+    studentCoordinator: person({ name: 'Daniel Abraham Sujith', phone: '8848642348', email: 'dannyninan@gmail.com' }),
+    facultyCoordinator: person({ name: 'Mrs. Divya D', phone: '9495391250', email: 'divya@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Brandaleido.',
@@ -687,7 +687,7 @@ export const EVENTS = [
       phone: '6238127156',
       email: 'niyamariyam.noby.8e@gmail.com',
     }),
-    facultyCoordinator: person({ name: 'Ranjith C V', phone: '9744109530' }),
+    facultyCoordinator: person({ name: 'Mr. Ranjith C V', phone: '9744109530', email: 'ranjithcv@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Pragya.',
@@ -733,8 +733,8 @@ export const EVENTS = [
       { place: 'first', amount: 15000 },
       { place: 'second', amount: 10000 },
     ],
-    studentCoordinator: person({ name: 'Ms. Ann Mariyam Gilbert', phone: '7736024876' }),
-    facultyCoordinator: person({ name: 'Ms. Sreelekhmi', phone: '9946246741' }),
+    studentCoordinator: person({ name: 'Ms. Ann Mariyam Gilbert', phone: '7736024876', email: 'annmariamgilbert805@gmail.com' }),
+    facultyCoordinator: person({ name: 'Ms. Sreelekhmi', phone: '9946246741', email: 'sreelakshmi.v@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Enigma.',
@@ -788,8 +788,8 @@ export const EVENTS = [
       { place: 'first', amount: 6000 },
       { place: 'second', amount: 4000 },
     ],
-    studentCoordinator: person({ name: 'Krrish V. Nair', phone: '7907053850' }),
-    facultyCoordinator: person({ name: 'Chinthu Mam', phone: '8137096232' }),
+    studentCoordinator: person({ name: 'Krrish V. Nair', phone: '7907053850', email: 'krrishvnair814@gmail.com'}),
+    facultyCoordinator: person({ name: 'Mrs. Chinthu Mam', phone: '8137096232',email: 'chinthu@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Frameora.',
@@ -845,8 +845,8 @@ export const EVENTS = [
       { place: 'first', amount: 10000 },
       { place: 'second', amount: 7500 },
     ],
-    studentCoordinator: person({ name: 'Aysha Afreen V S', phone: '9995901330' }),
-    facultyCoordinator: person({ name: 'Ms. Vandana', phone: '9946861105' }),
+    studentCoordinator: person({ name: 'Krishna A D', phone: '9207753398', email: 'krishnasatheesh3668@gmail.com'}),
+    facultyCoordinator: person({ name: 'Ms. Vandana', phone: '9946861105', email: 'vandana@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Red Herring.',
@@ -908,8 +908,8 @@ export const EVENTS = [
       { place: 'first', amount: 5000, sponsor: { name: 'Crafters' } },
       { place: 'second', amount: 3000, sponsor: { name: 'Fitness Pro Gym' } },
     ],
-    studentCoordinator: person({ name: 'Sreyana', phone: '8089887955' }),
-    facultyCoordinator: person({ name: 'Adhiba K A', phone: '9188730910' }),
+    studentCoordinator: person({ name: 'Sreyana', phone: '8089887955', email: 'sreyana@gmail.com' }),
+    facultyCoordinator: person({ name: 'Mrs. Adhiba K A', phone: '9188730910', email: 'adhiba@scmsgroup.org' }),
     rules: {
       introduction:
         'Please read and follow all the rules and regulations before participating in Oculus – Observation Accuracy.',
