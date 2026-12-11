@@ -80,8 +80,12 @@ export function SiteHeader() {
 
     const fitPanel = () => {
       const viewportHeight = Math.min(window.innerHeight, document.documentElement.clientHeight);
-      const availableHeight = viewportHeight - header.getBoundingClientRect().bottom;
-      header.style.setProperty('--panel-height', `${Math.max(0, Math.round(availableHeight))}px`);
+      const headerBottom = header.getBoundingClientRect().bottom;
+      // The panel is fixed to the viewport, so it starts where the bar ends on
+      // screen; at the top of the page the bar sits below the announcement
+      // strip, not at 0.
+      header.style.setProperty('--panel-top', `${Math.max(0, Math.round(headerBottom))}px`);
+      header.style.setProperty('--panel-height', `${Math.max(0, Math.round(viewportHeight - headerBottom))}px`);
     };
 
     const frame = window.requestAnimationFrame(fitPanel);
@@ -94,6 +98,7 @@ export function SiteHeader() {
       window.removeEventListener('scroll', fitPanel);
       window.removeEventListener('orientationchange', fitPanel);
       header.style.removeProperty('--panel-height');
+      header.style.removeProperty('--panel-top');
     };
   }, [open]);
 

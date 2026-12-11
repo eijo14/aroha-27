@@ -1,11 +1,15 @@
 @layer components {
+  /*
+   * The bar is a solid dark plate. A backdrop blur here re-filtered the full
+   * width of the header on every scroll frame, which made long pages such as
+   * the events list stutter, so the bar is opaque instead.
+   */
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
     border-bottom: 1px solid transparent;
-    background: rgba(8, 6, 15, 0.82);
-    backdrop-filter: blur(14px) saturate(140%);
+    background: var(--ink-950);
     transition:
       border-color var(--dur-fast) var(--ease-out),
       background-color var(--dur-base) var(--ease-out),
@@ -26,7 +30,6 @@
 
   .site-header--scrolled {
     border-bottom-color: transparent;
-    background: rgba(8, 6, 15, 0.94);
     box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.35);
   }
 
@@ -159,18 +162,20 @@
     background: rgba(5, 3, 11, 0.62);
     opacity: 0;
     pointer-events: none;
-    backdrop-filter: blur(2px);
     transition: opacity var(--dur-base) var(--ease-out);
   }
 
+  /* The blur is part of the open state only. A closed scrim covers the whole
+     page, and a full-viewport backdrop filter is too costly to keep around. */
   .site-header__scrim.is-open {
     opacity: 1;
     pointer-events: auto;
+    backdrop-filter: blur(2px);
   }
 
   .site-header__panel {
     position: fixed;
-    inset: var(--header-h) 0 auto;
+    inset: var(--panel-top, var(--header-h)) 0 auto;
     z-index: 49;
     display: flex;
     flex-direction: column;
