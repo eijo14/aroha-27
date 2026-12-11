@@ -9,8 +9,8 @@ import { ButtonLink } from '../components/ui/Button.jsx';
 import './Schedule.css';
 
 const DESCRIPTION = eventInfo.datesConfirmed
-  ? `The ${eventInfo.fullName} timetable for ${eventInfo.dateLabel}. Only confirmed sessions are listed.`
-  : `The ${eventInfo.fullName} timetable is published once dates and venues are confirmed. The page currently lists no sessions.`;
+  ? `The ${eventInfo.fullName} schedule for ${eventInfo.dateLabel}. Only confirmed sessions are listed.`
+  : `The ${eventInfo.fullName} schedule is published once dates and venues are confirmed. The page currently lists no sessions.`;
 
 function formatDay(date) {
   return new Date(`${date}T00:00:00`).toLocaleDateString('en-GB', {
@@ -51,7 +51,7 @@ export default function SchedulePage() {
         title="Schedule"
         intro={
           eventInfo.datesConfirmed
-            ? `Days, times and venues appear here as the ${eventInfo.dateLabel} timetable is published.`
+            ? `Day, time and venue of ${eventInfo.fullName} to appear soon . . . . .`
             : 'Days, times and venues appear here once the organisers publish the confirmed timetable.'
         }
       />
