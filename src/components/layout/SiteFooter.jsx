@@ -98,7 +98,6 @@ export function SiteFooter() {
       </div>
 
       <div className="site-footer__wordmark" aria-hidden="true">
-        <span>AROHA</span>
       </div>
 
       <div className="container container--wide site-footer__bottom">
