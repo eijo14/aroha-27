@@ -42,6 +42,12 @@ function uniqueIds(records, label) {
 
 function checkImage(path, label) {
   if (!path) return;
+  if (path.startsWith('file://')) {
+    if (!existsSync(fileURLToPath(path))) {
+      fail(`${label}: image file not found at "${path}"`);
+    }
+    return;
+  }
   if (!path.startsWith('/')) {
     fail(`${label}: image path "${path}" must be site-absolute`);
     return;

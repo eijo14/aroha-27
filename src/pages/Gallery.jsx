@@ -15,7 +15,7 @@ const DESCRIPTION =
   'Photographs from AROHA editions, published only with permission and accompanied by credits.';
 
 export default function GalleryPage() {
-  useDocumentMeta({ title: 'Gallery', description: DESCRIPTION });
+  useDocumentMeta({ title: 'AROHA 2026 Archive', description: DESCRIPTION });
   const [activeIndex, setActiveIndex] = useState(null);
 
   const navigate = (step) => {
@@ -29,7 +29,7 @@ export default function GalleryPage() {
     <>
       <PageHeader
         eyebrow="Archive"
-        title="Gallery"
+        title="AROHA 2026 Archive"
         intro="Photographs from AROHA editions, shown only when their use has been approved. Full credits accompany each image."
         meta={
           GALLERY.length > 0 ? (
