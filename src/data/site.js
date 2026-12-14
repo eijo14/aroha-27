@@ -43,7 +43,7 @@ export const siteConfig = {
     // While `open` is false every event shows "Registration opening soon",
     // even if an event has its own registrationUrl.
     registration: {
-      open: false,
+      open: true,
     },
 
     // Venue -----------------------------------------------------------------

@@ -41,7 +41,7 @@ function person({ name = null, detail = null, phone = null, email = null } = {})
 export const EVENTS = [
   {
     id: 'group-dance',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/fusion-fiesta',
     title: 'Fusion Fiesta',
     subtitle: 'Group Dance',
     image: {
@@ -96,7 +96,7 @@ export const EVENTS = [
   },
   {
     id: 'band',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/echo-mosaic',
     title: 'Echo Mosaic',
     subtitle: 'Band',
     image: {
@@ -144,7 +144,7 @@ export const EVENTS = [
   },
   {
     id: 'theme-walk',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/allure',
     title: 'Allure',
     subtitle: 'Theme Walk',
     image: {
@@ -194,7 +194,7 @@ export const EVENTS = [
   },
   {
     id: '3s-football',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/futbal-arte',
     title: 'Futbal Arte',
     subtitle: "3's Football",
     image: {
@@ -258,7 +258,7 @@ export const EVENTS = [
   },
   {
     id: 'tech-hunt',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/scan-seek',
     title: 'Scan & Seek',
     subtitle: 'Tech Hunt',
     image: {
@@ -311,7 +311,7 @@ export const EVENTS = [
   },
   {
     id: 'gaming-individual-event',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/derby-verse',
     title: 'Derby Verse',
     subtitle: 'E-Football',
     image: {
@@ -383,7 +383,7 @@ export const EVENTS = [
   },
   {
     id: 'gaming-team-event',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/valoria',
     title: 'Valoria',
     subtitle: 'Valorant',
     image: {
@@ -445,7 +445,7 @@ export const EVENTS = [
   },
   {
     id: 'imaginate',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/imaginate',
     title: 'Imaginate',
     subtitle: 'AI Prompting',
     image: {
@@ -501,7 +501,7 @@ export const EVENTS = [
   },
   {
     id: 'reel-rush',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/kalei-cuts',
     title: 'Kalei Cuts',
     subtitle: 'Reel Rush',
     image: {
@@ -564,7 +564,7 @@ export const EVENTS = [
   },
   {
     id: 'best-manager',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/vanguard',
     title: 'Vanguard',
     subtitle: 'Best Manager',
     image: {
@@ -613,7 +613,7 @@ export const EVENTS = [
   },
   {
     id: 'marketing-game',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/brandaleido',
     title: 'Brandaleido',
     subtitle: 'Marketing Team',
     image: {
@@ -662,7 +662,7 @@ export const EVENTS = [
   },
   {
     id: 'quiz',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/pragya',
     title: 'Pragya',
     subtitle: 'Quiz',
     image: {
@@ -717,7 +717,7 @@ export const EVENTS = [
   },
   {
     id: 'mime',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/enigma',
     title: 'Enigma',
     subtitle: 'Mime',
     image: {
@@ -772,7 +772,7 @@ export const EVENTS = [
   },
   {
     id: 'photography',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/frameroa',
     title: 'Frameora',
     subtitle: 'Photography',
     image: {
@@ -829,7 +829,7 @@ export const EVENTS = [
   },
   {
     id: 'treasure-hunt',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/red-herring',
     title: 'Red Herring',
     subtitle: 'Treasure Hunt',
     image: {
@@ -892,7 +892,7 @@ export const EVENTS = [
   },
   {
     id: 'observation-accuracy',
-    registrationUrl: null,
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/oculus',
     title: 'Oculus',
     subtitle: 'Observation Accuracy',
     image: {
