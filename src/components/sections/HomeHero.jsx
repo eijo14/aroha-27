@@ -15,7 +15,7 @@ export function HomeHero() {
       <div className="container hero__inner">
         <div className="hero__mark">
           <h1 className="hero__title" id="hero-title">
-            <Eyebrow>School of Technology and Management Presents</Eyebrow>
+            <Eyebrow>Sstm Presents</Eyebrow>
             <img
               className="hero__logo"
               src={arohaLogo}
