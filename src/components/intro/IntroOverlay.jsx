@@ -10,6 +10,9 @@ import './Intro.css';
 const EASE = [0.16, 1, 0.3, 1];
 const SEAL_WIDTH = 440;
 const SEAL_HEIGHT = 431;
+// Four solid arcs in the site's spectrum, one per theme colour. No gradients:
+// the ring picks up the same four tones as the kaleido bars.
+const RING_ARCS = ['accent', 'purple', 'orchid', 'periwinkle'];
 
 /**
  * Institutional title card. One seal, one label, one name, one hairline,
@@ -24,7 +27,11 @@ export function IntroOverlay() {
   const mounted = show && phase !== 'done';
   const travelling = phase === 'travel';
   const leaving = phase === 'exit' || travelling;
-  const showSeal = logoReady && (phase === 'enter' || phase === 'exit');
+  // The seal stays mounted through `travel`. The header seal mounts at the
+  // start of travel with the same layoutId; Motion can only glide it from the
+  // intro seal's box if that element is still present at that moment.
+  const showSeal = logoReady && (phase === 'enter' || phase === 'exit' || travelling);
+  const showRing = logoReady && (phase === 'enter' || phase === 'exit' || travelling);
   const showTitle = phase === 'enter' || phase === 'exit';
 
   // Move focus into the overlay and keep it there while the intro is on
@@ -93,6 +100,45 @@ export function IntroOverlay() {
 
       <div className="brand-intro__stage" aria-hidden={travelling ? 'true' : undefined}>
         <div className="brand-intro__seal">
+          {showRing ? (
+            <motion.span
+              className="brand-intro__ring"
+              aria-hidden="true"
+              initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.86 }}
+              animate={
+                travelling ? { opacity: 0, scale: 1.1 } : { opacity: 1, scale: 1 }
+              }
+              transition={
+                travelling
+                  ? { duration: 0.45, ease: EASE }
+                  : { duration: 1.3, ease: EASE, delay: reduced ? 0 : 0.15 }
+              }
+            >
+              <svg viewBox="0 0 200 200" fill="none">
+                <circle
+                  className="brand-intro__ring-track"
+                  cx="100"
+                  cy="100"
+                  r="96"
+                />
+                <g className="brand-intro__ring-spin">
+                  {RING_ARCS.map((tone, index) => (
+                    <circle
+                      key={tone}
+                      className={`brand-intro__ring-arc brand-intro__ring-arc--${tone}`}
+                      cx="100"
+                      cy="100"
+                      r="96"
+                      pathLength="100"
+                      strokeDasharray="17 83"
+                      strokeDashoffset={-index * 25}
+                    />
+                  ))}
+                </g>
+              </svg>
+            </motion.span>
+          ) : null}
+
           {showSeal ? (
             reduced ? (
               <img

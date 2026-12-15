@@ -10,6 +10,7 @@ export default defineConfig({
         'tennessee-hoping-disks-each.trycloudflare.com',
         'jumping-atmosphere-pollution-bulk.trycloudflare.com',
         'spotlight-doom-surprise-built.trycloudflare.com',
+        'testimonials-rabbit-wonderful-funk.trycloudflare.com',
         'sb-6fd3yifbe9mx.vercel.run'
       ]
   }
