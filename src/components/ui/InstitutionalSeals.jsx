@@ -1,4 +1,6 @@
+import { motion } from 'motion/react';
 import { institutionInfo } from '../../lib/eventConfig.js';
+import { SHARED_LOGO_ID, useIntro } from '../intro/introContext.js';
 import scmsSeal from '../../images/scms-seal.png';
 import anniversarySeal from '../../images/50th Anniversary.jpg-Photoroom.png';
 import anniversarySealReversed from '../../images/scms-50th-seal-light.png';
@@ -28,18 +30,60 @@ const SEALS = {
   },
 };
 
+const TRAVEL_TRANSITION = { layout: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } };
+
 /**
  * One institutional seal. Height comes from the `size` preset in CSS, so the
  * width follows the file's own aspect ratio.
  */
 export function InstitutionalSeal({ seal, variant = 'dark', size = 'sm' }) {
+  const intro = useIntro();
   const asset = SEALS[seal];
   if (!asset) return null;
 
+  const className = `institutional-seal institutional-seal--${size}`;
+  const src = variant === 'light' ? asset.light : asset.dark;
+
+  if (seal === 'scms' && intro.show) {
+    // During the introduction the header slot keeps its space but stays empty;
+    // the intro seal is the only visible copy.
+    if (!intro.headerLogoLive) {
+      return (
+        <img
+          className={className}
+          src={src}
+          alt=""
+          aria-hidden="true"
+          width={asset.width}
+          height={asset.height}
+          decoding="async"
+          style={{ visibility: 'hidden' }}
+        />
+      );
+    }
+
+    // The travelling seal: same layout id as the intro seal, so Motion carries
+    // it from the centre of the screen to this exact header slot.
+    if (!intro.reduced) {
+      return (
+        <motion.img
+          layoutId={SHARED_LOGO_ID}
+          className={className}
+          src={src}
+          alt={asset.alt}
+          width={asset.width}
+          height={asset.height}
+          decoding="async"
+          transition={TRAVEL_TRANSITION}
+        />
+      );
+    }
+  }
+
   return (
     <img
-      className={`institutional-seal institutional-seal--${size}`}
-      src={variant === 'light' ? asset.light : asset.dark}
+      className={className}
+      src={src}
       alt={asset.alt}
       width={asset.width}
       height={asset.height}

@@ -20,6 +20,18 @@
     background: transparent;
   }
 
+  /* While the intro overlay holds the screen the homepage keeps running behind
+     it; it fades in as the seal starts its travel to the header. */
+  .site--intro-hold .site-main {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-main {
+      transition: opacity var(--dur-slow) var(--ease-out);
+    }
+  }
+
   .route-loading {
     padding-block: clamp(4rem, 3rem + 6vw, 8rem);
   }

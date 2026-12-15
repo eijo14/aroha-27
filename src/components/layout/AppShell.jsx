@@ -6,6 +6,8 @@ import { SiteHeader } from './SiteHeader.jsx';
 import { SiteFooter } from './SiteFooter.jsx';
 import { ErrorBoundary } from './ErrorBoundary.jsx';
 import DarkVeil from '../sections/DarkVeil.jsx';
+import { IntroOverlay } from '../intro/IntroOverlay.jsx';
+import { useIntro } from '../intro/introContext.js';
 import './AppShell.css';
 
 function RouteEffects() {
@@ -81,8 +83,10 @@ function RouteLoading() {
 }
 
 export function AppShell() {
+  const { hold } = useIntro();
+
   return (
-    <div className="site">
+    <div className={`site${hold ? ' site--intro-hold' : ''}`}>
       <div className="site__shader" aria-hidden="true">
         <DarkVeil
           color="#7c3aed"
@@ -111,6 +115,9 @@ export function AppShell() {
       </main>
       <SiteFooter />
       <RouteEffects />
+      {/* The overlay lives inside the site shell so the sticky header can paint
+          above its fading backdrop while the seal travels into place. */}
+      <IntroOverlay />
     </div>
   );
 }
