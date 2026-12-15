@@ -2,30 +2,72 @@
   /* Every class is namespaced `brand-intro` so it never touches the existing
      `.intro` classes of the FestivalIntro section. */
   .brand-intro {
-    --brand-logo-h: clamp(8rem, min(6rem + 12vw, 30vh), 16rem);
-    --brand-gap: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+    --bi-seal-h: clamp(5.5rem, min(34vw, 30vh), 13rem);
     position: fixed;
     inset: 0;
     z-index: 70;
     overflow: hidden;
-    padding: max(1.25rem, env(safe-area-inset-top)) var(--gutter)
-      max(1.25rem, env(safe-area-inset-bottom));
     background-color: var(--ink-950);
     transition: background-color 650ms var(--ease-out);
   }
 
-  /* One faint violet wash, the same family as the header panel and shader. */
-  .brand-intro::before {
-    content: '';
+  /* The homepage shader, masked to a soft aura that wraps only the seal and
+     the title. Its feathered edge melts into the flat ink background instead
+     of running to the corners of the screen. */
+  .brand-intro__shader {
     position: absolute;
     inset: 0;
+    z-index: 0;
+    opacity: 0.85;
+    pointer-events: none;
+    transform-origin: 50% 52%;
+    -webkit-mask-image: radial-gradient(
+      ellipse min(46vw, 30rem) min(34vh, 20rem) at 50% 52%,
+      #000 0%,
+      rgba(0, 0, 0, 0.88) 38%,
+      rgba(0, 0, 0, 0) 72%
+    );
+    mask-image: radial-gradient(
+      ellipse min(46vw, 30rem) min(34vh, 20rem) at 50% 52%,
+      #000 0%,
+      rgba(0, 0, 0, 0.88) 38%,
+      rgba(0, 0, 0, 0) 72%
+    );
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 850ms var(--ease-out-expo);
+  }
+
+  /* Soft shade kept inside the aura so the fine type stays crisp over it. */
+  .brand-intro__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
     background: radial-gradient(
-      ellipse 62% 48% at 50% 46%,
-      rgba(124, 58, 237, 0.24),
-      transparent 70%
+      ellipse min(42vw, 27rem) min(30vh, 18rem) at 50% 52%,
+      rgba(8, 6, 15, 0.5) 0%,
+      rgba(8, 6, 15, 0.22) 46%,
+      rgba(8, 6, 15, 0) 75%
     );
     pointer-events: none;
-    transition: opacity 520ms var(--ease-out);
+    transition: opacity 600ms var(--ease-out);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-intro__shader {
+      animation: brand-intro-aura 1200ms var(--ease-out);
+    }
+
+    @keyframes brand-intro-aura {
+      from {
+        opacity: 0;
+        transform: scale(0.94);
+      }
+      to {
+        opacity: 0.85;
+        transform: scale(1);
+      }
+    }
   }
 
   /* During travel the overlay drops under the sticky header (z 50) so the
@@ -36,286 +78,125 @@
     pointer-events: none;
   }
 
-  .brand-intro--travel::before {
+  /* The aura swells and dissolves into the page background while the seal
+     starts its trip to the header, so the shader never just cuts out. */
+  .brand-intro--travel .brand-intro__shader {
+    opacity: 0;
+    transform: scale(1.14);
+  }
+
+  .brand-intro--travel .brand-intro__shade {
     opacity: 0;
   }
 
+  /* Three equal tracks: the middle one holds the seal, so it stays centred
+     without any transform. Safe-area insets keep the card clear of notches
+     and gesture bars in portrait and landscape. */
   .brand-intro__stage {
     position: absolute;
     inset: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+    justify-items: center;
+    align-items: center;
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
   }
 
-  /* The seal sits at the exact centre of the viewport; the name hangs below
-     it by half the seal height plus a fixed gap. Motion owns the seal's
-     transform, so it is centred by its slot, not by a CSS translate. */
-  .brand-intro__logo-slot {
-    position: absolute;
-    inset: 0;
+  .brand-intro__seal {
+    grid-row: 2;
     display: grid;
     place-items: center;
     pointer-events: none;
   }
 
-  /* Centred with auto margins because Motion owns the transform for scale. */
-  .brand-intro__glow {
-    position: absolute;
-    inset: 0;
-    width: calc(var(--brand-logo-h) * 2.6);
-    height: calc(var(--brand-logo-h) * 2.6);
-    margin: auto;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      rgba(139, 92, 246, 0.3) 0%,
-      rgba(192, 132, 252, 0.12) 38%,
-      transparent 68%
-    );
-    pointer-events: none;
-  }
-
-  /* A thin spectrum ring that turns slowly around the seal. */
-  .brand-intro__ring {
-    position: absolute;
-    inset: 0;
-    width: calc(var(--brand-logo-h) * 1.55);
-    height: calc(var(--brand-logo-h) * 1.55);
-    margin: auto;
-    border-radius: 50%;
-    background: conic-gradient(
-      from 0deg,
-      transparent 0deg,
-      transparent 40deg,
-      rgba(167, 139, 250, 0.75) 110deg,
-      rgba(232, 121, 249, 0.8) 160deg,
-      rgba(129, 140, 248, 0.7) 215deg,
-      transparent 280deg,
-      transparent 360deg
-    );
-    -webkit-mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - 1.5px),
-      #000 calc(100% - 1px)
-    );
-    mask: radial-gradient(
-      farthest-side,
-      transparent calc(100% - 1.5px),
-      #000 calc(100% - 1px)
-    );
-    pointer-events: none;
-  }
-
-  /* Expanding ripples: start at the ring and fade as they grow. */
-  .brand-intro__ripples {
-    position: absolute;
-    inset: 0;
-    width: calc(var(--brand-logo-h) * 1.55);
-    height: calc(var(--brand-logo-h) * 1.55);
-    margin: auto;
-    pointer-events: none;
-  }
-
-  .brand-intro__ripple {
-    position: absolute;
-    inset: 0;
-    border: 1px solid rgba(167, 139, 250, 0.55);
-    border-radius: 50%;
-  }
-
-  .brand-intro__orbit {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    animation: brand-orbit 26s linear infinite;
-    transition: opacity 0.35s var(--ease-out);
-  }
-
-  .brand-intro--travel .brand-intro__orbit {
-    opacity: 0;
-  }
-
-  .brand-intro__dot {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 5px;
-    height: 5px;
-    margin: -2.5px;
-    box-shadow: 0 0 0.75rem currentColor;
-  }
-
-  .brand-intro__dot--1 {
-    background: var(--accent);
-    color: var(--accent);
-    transform: rotate(0deg) translateY(calc(var(--brand-logo-h) * -0.92));
-  }
-
-  .brand-intro__dot--2 {
-    background: var(--purple);
-    color: var(--purple);
-    transform: rotate(90deg) translateY(calc(var(--brand-logo-h) * -0.92));
-  }
-
-  .brand-intro__dot--3 {
-    background: var(--orchid);
-    color: var(--orchid);
-    transform: rotate(180deg) translateY(calc(var(--brand-logo-h) * -0.92));
-  }
-
-  .brand-intro__dot--4 {
-    background: var(--periwinkle);
-    color: var(--periwinkle);
-    transform: rotate(270deg) translateY(calc(var(--brand-logo-h) * -0.92));
-  }
-
-  @keyframes brand-orbit {
-    to {
-      transform: rotate(360deg);
-    }
-  }
-
   .brand-intro__logo {
-    position: relative;
+    display: block;
     width: auto;
-    height: var(--brand-logo-h);
+    height: var(--bi-seal-h);
     max-width: none;
     object-fit: contain;
     user-select: none;
     pointer-events: none;
   }
 
-  .brand-intro__name-wrap {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: min(100% - 2 * var(--gutter), 44rem);
-    transform: translate(
-      -50%,
-      calc(var(--brand-logo-h) * 0.5 + var(--brand-gap))
-    );
-    text-align: center;
-  }
-
-  .brand-intro__kicker {
+  /* The title hangs from the top of the lower track with a gap that scales
+     with viewport height. It never exceeds the track width. */
+  .brand-intro__title {
+    grid-row: 3;
+    align-self: start;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    gap: 0.625rem;
-    margin-bottom: clamp(0.9rem, 0.7rem + 0.7vw, 1.35rem);
-    color: var(--accent);
-    font-family: var(--font-secondary);
-    font-size: var(--fs-label);
-    font-weight: 400;
-    letter-spacing: var(--tracking-label);
-    line-height: 1.2;
-    text-transform: uppercase;
-  }
-
-  .brand-intro__bars {
-    display: inline-flex;
-    flex-shrink: 0;
-    gap: 3px;
-  }
-
-  .brand-intro__bars span {
-    width: 11px;
-    height: 3px;
-    background: var(--accent);
-    transform-origin: 0 50%;
-  }
-
-  .brand-intro__bars span:nth-child(2) {
-    background: var(--purple);
-  }
-
-  .brand-intro__bars span:nth-child(3) {
-    background: var(--orchid);
-  }
-
-  .brand-intro__bars span:nth-child(4) {
-    background: var(--periwinkle);
-  }
-
-  .brand-intro__name {
-    color: var(--paper);
-    font-family: var(--font-brand);
-    font-size: clamp(1.05rem, 0.72rem + 1.7vw, 1.9rem);
-    font-weight: 600;
-    line-height: 1.45;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    text-wrap: balance;
-  }
-
-  .brand-intro__word {
-    display: inline-block;
-    will-change: transform, opacity;
+    gap: clamp(0.7rem, 0.4rem + 1.1vh, 1.2rem);
+    width: min(100%, 38rem);
+    margin-top: clamp(1.1rem, 0.6rem + 2.2vh, 2.25rem);
+    padding-bottom: clamp(0.5rem, 2vh, 2rem);
+    text-align: center;
   }
 
   .brand-intro__rule {
     display: block;
-    width: clamp(3.5rem, 2.5rem + 4vw, 6rem);
-    height: 2px;
-    margin: clamp(0.9rem, 0.7rem + 0.7vw, 1.35rem) auto 0;
-    border-radius: var(--radius-pill);
-    background-image: linear-gradient(
-      90deg,
-      #8b5cf6 0%,
-      #a78bfa 22%,
-      #e879f9 40%,
-      #f5f3ff 50%,
-      #e879f9 60%,
-      #a78bfa 78%,
-      #818cf8 100%
-    );
-    background-size: 220% 100%;
+    width: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+    height: 1px;
+    background: var(--line-strong);
     transform-origin: 50% 50%;
-    animation: brand-rule-sheen 2.8s linear infinite;
   }
 
-  @keyframes brand-rule-sheen {
-    from {
-      background-position: 120% 0;
+  /* Centre the words on the seal axis: the colour bars hang to the left, and
+     an equal clear space on the right balances them so the label stays
+     optically centred under the rule. */
+  .brand-intro__kicker {
+    margin: 0;
+    justify-content: center;
+  }
+
+  .brand-intro__kicker::after {
+    content: '';
+    flex: 0 0 auto;
+    width: calc(4 * 11px + 3 * 3px);
+    height: 1px;
+  }
+
+  .brand-intro__name {
+    margin: 0;
+    color: var(--paper);
+    font-family: var(--font-brand);
+    font-size: clamp(1rem, 0.66rem + 1.35vw, 1.55rem);
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+
+  /* Short landscape screens: tighten the card so the title stays inside the
+     viewport with clear space around it. */
+  @media (max-height: 430px) {
+    .brand-intro {
+      --bi-seal-h: clamp(4rem, 24vh, 8rem);
     }
-    to {
-      background-position: -120% 0;
+
+    .brand-intro__title {
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+      padding-bottom: 0;
     }
-  }
 
-  .brand-intro__skip {
-    position: absolute;
-    left: 50%;
-    bottom: max(1.5rem, env(safe-area-inset-bottom));
-    transform: translateX(-50%);
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-pill);
-    color: var(--text-2);
-    font-size: var(--fs-caption);
-    letter-spacing: 0.04em;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
-  }
-
-  .brand-intro__skip:focus-visible {
-    opacity: 1;
-    pointer-events: auto;
-    color: var(--text-1);
-  }
-
-  .brand-intro--travel .brand-intro__skip {
-    display: none;
+    .brand-intro__name {
+      font-size: clamp(0.9rem, 0.68rem + 0.8vw, 1.15rem);
+      line-height: 1.4;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .brand-intro,
-    .brand-intro::before {
+    .brand-intro__shader,
+    .brand-intro__shade {
       transition-duration: 200ms;
-    }
-
-    .brand-intro__orbit,
-    .brand-intro__rule {
-      animation: none;
     }
   }
 }

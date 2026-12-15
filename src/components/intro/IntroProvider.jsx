@@ -12,14 +12,14 @@ const LOGO_FALLBACK_MS = 2000;
 // `exit` fades the name; `travel` hands the seal to the header; `done`
 // removes the overlay.
 const TIMELINE = {
-  enter: { delay: 3800, next: 'exit' },
-  exit: { delay: 500, next: 'travel' },
-  travel: { delay: 900, next: 'done' },
+  enter: { delay: 3400, next: 'exit' },
+  exit: { delay: 450, next: 'travel' },
+  travel: { delay: 850, next: 'done' },
 };
 
 const REDUCED_TIMELINE = {
-  enter: { delay: 1700, next: 'travel' },
-  travel: { delay: 300, next: 'done' },
+  enter: { delay: 1500, next: 'travel' },
+  travel: { delay: 280, next: 'done' },
 };
 
 function shouldShowIntro() {
