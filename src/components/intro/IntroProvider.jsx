@@ -12,7 +12,7 @@ const LOGO_FALLBACK_MS = 2000;
 // `exit` fades the name; `travel` hands the seal to the header; `done`
 // removes the overlay.
 const TIMELINE = {
-  enter: { delay: 3400, next: 'exit' },
+  enter: { delay: 2400, next: 'exit' },
   exit: { delay: 450, next: 'travel' },
   travel: { delay: 850, next: 'done' },
 };
@@ -31,25 +31,26 @@ function shouldShowIntro() {
 }
 
 export function IntroProvider({ children }) {
-  const [show] = useState(shouldShowIntro);
-  const [phase, setPhase] = useState(() => (show ? 'loading' : 'done'));
+  const [introEnabled] = useState(shouldShowIntro);
+  const [phase, setPhase] = useState(() => (introEnabled ? 'loading' : 'done'));
+  const show = introEnabled && phase !== 'done';
   const [logoReady, setLogoReady] = useState(false);
   const reduced = useReducedMotion();
   const lenis = useLenis();
 
   // Mark the intro as seen for this browser session as soon as it starts.
   useEffect(() => {
-    if (!show) return;
+    if (!introEnabled) return;
     try {
       window.sessionStorage.setItem(STORAGE_KEY, '1');
     } catch {
       /* storage can be unavailable; the intro still plays once per page load */
     }
-  }, [show]);
+  }, [introEnabled]);
 
   // Preload the official seal so the reveal never starts on a blank box.
   useEffect(() => {
-    if (!show) return undefined;
+    if (!introEnabled) return undefined;
 
     let cancelled = false;
     const ready = () => {

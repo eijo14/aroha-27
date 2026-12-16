@@ -35,8 +35,8 @@ export function IntroOverlay() {
   const showTitle = phase === 'enter' || phase === 'exit';
 
   // Move focus into the overlay and keep it there while the intro is on
-  // screen; the underlying page is held out of reach too. Escape, a click, or
-  // Enter ends the intro early.
+  // screen; the underlying page is held out of reach too. Keyboard shortcuts
+  // can end the intro early, but pointer/touch input cannot.
   useEffect(() => {
     if (!mounted) return undefined;
 
@@ -74,7 +74,6 @@ export function IntroOverlay() {
       aria-modal="true"
       aria-label={`${institutionInfo.name} introduction`}
       tabIndex={-1}
-      onClick={skip}
     >
       {/* The same shader as the homepage, tuned brighter and slower for the
           title card. It fades out as the seal starts to travel. */}
