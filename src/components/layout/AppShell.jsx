@@ -83,7 +83,7 @@ function RouteLoading() {
 }
 
 export function AppShell() {
-  const { hold } = useIntro();
+  const { hold, show } = useIntro();
 
   return (
     <div className={`site${hold ? ' site--intro-hold' : ''}`}>
@@ -113,7 +113,9 @@ export function AppShell() {
           </Suspense>
         </ErrorBoundary>
       </main>
-      <SiteFooter />
+      {/* A route that waits for the intro to leave has a short page under the
+          transparent travel overlay, so the footer waits with it. */}
+      {show ? null : <SiteFooter />}
       <RouteEffects />
       {/* The overlay lives inside the site shell so the sticky header can paint
           above its fading backdrop while the seal travels into place. */}

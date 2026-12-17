@@ -12,6 +12,7 @@ import { Button } from '../components/ui/Button.jsx';
 import { CategoryFilter } from '../components/events/CategoryFilter.jsx';
 import { EventTile } from '../components/events/EventTile.jsx';
 import { useDragScroll } from '../components/events/useDragScroll.js';
+import { useIntro } from '../components/intro/introContext.js';
 import './Events.css';
 
 const CAROUSEL_QUERY = '(max-width: 767.98px)';
@@ -60,6 +61,14 @@ export default function EventsPage() {
 
   const [track, setTrack] = useState(null);
   useDragScroll(track, { loop, count: events.length, resetKey: active });
+
+  // This page is the heaviest route: on phones it mounts three copies of the
+  // list (48 cards and images). Mounting that while the intro animates stalled
+  // the intro on phones, so the page waits until the intro has left. The lazy
+  // route chunk still loads during the intro, and the page-in animation then
+  // plays as the page appears.
+  const { show: introShowing } = useIntro();
+  if (introShowing) return null;
 
   const setCategory = (categoryId) => {
     const next = new URLSearchParams(params);
