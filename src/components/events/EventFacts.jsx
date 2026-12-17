@@ -71,6 +71,8 @@ function Prizes({ event }) {
                     className="event-facts__prize-logo"
                     src={prize.sponsor.logo.src}
                     alt={prize.sponsor.logo.alt ?? ''}
+                    width="120"
+                    height="40"
                     loading="lazy"
                     decoding="async"
                   />

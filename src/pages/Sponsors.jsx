@@ -20,6 +20,8 @@ function SponsorCard({ sponsor, credits }) {
             className="sponsor-card__logo-image"
             src={sponsor.logo.src}
             alt={sponsor.logo.alt ?? `${sponsor.name} logo`}
+            width="600"
+            height="400"
             loading="lazy"
             decoding="async"
           />

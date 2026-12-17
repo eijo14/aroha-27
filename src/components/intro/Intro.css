@@ -2,64 +2,132 @@
   /* Every class is namespaced `brand-intro` so it never touches the existing
      `.intro` classes of the FestivalIntro section. */
   .brand-intro {
-    --bi-seal-h: clamp(5.5rem, min(32vw, 26vh), 12rem);
+    --bi-seal-h: clamp(5.5rem, min(34vw, 26vh), 12.5rem);
     /* Ring diameter as a multiple of the seal height, and how far the ring
        hangs below the seal. The title is pushed down by this overhang. */
-    --bi-ring-scale: 1.56;
+    --bi-ring-scale: 1.62;
     --bi-ring-drop: calc(var(--bi-seal-h) * (var(--bi-ring-scale) - 1) / 2);
     position: fixed;
     inset: 0;
     z-index: 70;
     overflow: hidden;
-    background-color: var(--ink-950);
+    background-color: #06040c;
     transition: background-color 650ms var(--ease-out);
   }
 
-  /* The homepage shader, masked to a soft aura that wraps only the seal and
-     the title. Its feathered edge melts into the flat ink background instead
-     of running to the corners of the screen. */
+  /* Deep violet haze: warm light at the top-left, a soft wash behind the ring,
+     and a low glow on the right, as on the title card artwork. */
+  .brand-intro__aura {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(46% 52% at 6% 4%, rgba(124, 58, 237, 0.34) 0%, rgba(88, 28, 135, 0) 70%),
+      radial-gradient(52% 58% at 92% 60%, rgba(109, 40, 217, 0.3) 0%, rgba(76, 29, 149, 0) 70%),
+      radial-gradient(48% 42% at 14% 96%, rgba(91, 33, 182, 0.26) 0%, rgba(76, 29, 149, 0) 70%),
+      radial-gradient(34% 38% at 50% 44%, rgba(139, 92, 246, 0.2) 0%, rgba(76, 29, 149, 0) 72%);
+    transition: opacity 600ms var(--ease-out);
+  }
+
+  /* A faint diagonal light streak that passes behind the seal and runs out to
+     the right, like the streak across the ring on the artwork. */
+  .brand-intro__aura::after {
+    content: '';
+    position: absolute;
+    top: 36%;
+    left: 52%;
+    width: 50%;
+    height: 4px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      rgba(167, 139, 250, 0) 0%,
+      rgba(196, 181, 253, 0.3) 28%,
+      rgba(233, 213, 255, 0.36) 46%,
+      rgba(139, 92, 246, 0.14) 72%,
+      rgba(139, 92, 246, 0) 100%
+    );
+    box-shadow:
+      0 0 14px 4px rgba(139, 92, 246, 0.22),
+      0 0 40px 12px rgba(124, 58, 237, 0.14);
+    transform: rotate(-16deg);
+    transform-origin: 0 50%;
+    opacity: 0.85;
+  }
+
+  /* Soft smoke wisps that drift slowly around the seal. */
+  .brand-intro__aura::before {
+    content: '';
+    position: absolute;
+    inset: -6%;
+    background:
+      radial-gradient(42% 13% at 24% 57%, rgba(139, 92, 246, 0.26) 0%, rgba(124, 58, 237, 0) 72%),
+      radial-gradient(38% 11% at 78% 63%, rgba(167, 139, 250, 0.18) 0%, rgba(124, 58, 237, 0) 72%),
+      radial-gradient(34% 11% at 34% 82%, rgba(109, 40, 217, 0.22) 0%, rgba(76, 29, 149, 0) 72%),
+      radial-gradient(30% 10% at 64% 22%, rgba(124, 58, 237, 0.16) 0%, rgba(76, 29, 149, 0) 72%);
+    transform: rotate(-10deg);
+    transform-origin: 50% 50%;
+  }
+
+  /* The homepage shader, tuned to a low violet smoke under the haze and the
+     shards, so the card stays deep and dark like the artwork. */
   .brand-intro__shader {
     position: absolute;
     inset: 0;
     z-index: 0;
-    opacity: 0.85;
+    opacity: 0.5;
     pointer-events: none;
-    transform-origin: 50% 52%;
+    transform-origin: 50% 48%;
     -webkit-mask-image: radial-gradient(
-      ellipse min(46vw, 30rem) min(34vh, 20rem) at 50% 52%,
+      ellipse min(72vw, 58rem) min(68vh, 40rem) at 50% 47%,
       #000 0%,
-      rgba(0, 0, 0, 0.88) 38%,
-      rgba(0, 0, 0, 0) 72%
+      rgba(0, 0, 0, 0.85) 38%,
+      rgba(0, 0, 0, 0) 82%
     );
     mask-image: radial-gradient(
-      ellipse min(46vw, 30rem) min(34vh, 20rem) at 50% 52%,
+      ellipse min(72vw, 58rem) min(68vh, 40rem) at 50% 47%,
       #000 0%,
-      rgba(0, 0, 0, 0.88) 38%,
-      rgba(0, 0, 0, 0) 72%
+      rgba(0, 0, 0, 0.85) 38%,
+      rgba(0, 0, 0, 0) 82%
     );
     transition:
       opacity 600ms var(--ease-out),
       transform 850ms var(--ease-out-expo);
   }
 
-  /* Soft shade kept inside the aura so the fine type stays crisp over it. */
-  .brand-intro__shade {
+  /* Vignette that keeps the corners dark and the fine type crisp. */
+  .brand-intro__veil {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: radial-gradient(
-      ellipse min(42vw, 27rem) min(30vh, 18rem) at 50% 52%,
-      rgba(8, 6, 15, 0.5) 0%,
-      rgba(8, 6, 15, 0.22) 46%,
-      rgba(8, 6, 15, 0) 75%
-    );
     pointer-events: none;
+    background:
+      radial-gradient(120% 105% at 50% 46%, rgba(6, 4, 12, 0) 52%, rgba(4, 2, 9, 0.62) 100%),
+      radial-gradient(56% 40% at 50% 66%, rgba(8, 5, 16, 0.38) 0%, rgba(8, 5, 16, 0) 72%);
     transition: opacity 600ms var(--ease-out);
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .brand-intro__shader {
-      animation: brand-intro-aura 1200ms var(--ease-out);
+      animation: brand-intro-aura 1300ms var(--ease-out);
+    }
+
+    .brand-intro__aura {
+      animation: brand-intro-fade-in 1100ms var(--ease-out) both;
+    }
+
+    .brand-intro__aura::before {
+      animation: brand-intro-wisp 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes brand-intro-wisp {
+      from {
+        transform: rotate(-10deg) translate3d(-1.5%, 0.6%, 0) scale(1);
+      }
+      to {
+        transform: rotate(-8deg) translate3d(1.5%, -0.6%, 0) scale(1.05);
+      }
     }
 
     @keyframes brand-intro-aura {
@@ -68,8 +136,126 @@
         transform: scale(0.94);
       }
       to {
-        opacity: 0.85;
+        opacity: 0.5;
         transform: scale(1);
+      }
+    }
+
+    @keyframes brand-intro-fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* Crystal shards ---------------------------------------------------------- */
+  .brand-intro__facets {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    transition:
+      opacity 600ms var(--ease-out),
+      transform 850ms var(--ease-out-expo);
+  }
+
+  .brand-intro__shard {
+    position: absolute;
+    height: auto;
+    overflow: visible;
+    will-change: transform;
+  }
+
+  .brand-intro__shard--tl {
+    top: -1%;
+    left: -1%;
+    width: clamp(11rem, 30vw, 29rem);
+  }
+
+  .brand-intro__shard--br {
+    right: -1%;
+    bottom: -2%;
+    width: clamp(12rem, 32vw, 31rem);
+  }
+
+  .brand-intro__shard--tr {
+    top: 14%;
+    right: 13%;
+    width: clamp(2.6rem, 6vw, 5.5rem);
+  }
+
+  .brand-intro__shard--lm {
+    top: 43%;
+    left: 8%;
+    width: clamp(2.1rem, 4.6vw, 4rem);
+  }
+
+  .brand-intro__shard--rm {
+    top: 39%;
+    right: 6%;
+    width: clamp(1.1rem, 2.6vw, 2.2rem);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-intro__shard--tl {
+      animation:
+        brand-intro-shard-in 1400ms var(--ease-out) both,
+        brand-intro-drift-a 11s ease-in-out 1400ms infinite alternate;
+    }
+
+    .brand-intro__shard--br {
+      animation:
+        brand-intro-shard-in 1400ms var(--ease-out) 200ms both,
+        brand-intro-drift-b 13s ease-in-out 1600ms infinite alternate;
+    }
+
+    .brand-intro__shard--tr {
+      animation:
+        brand-intro-shard-in 1400ms var(--ease-out) 350ms both,
+        brand-intro-drift-b 9s ease-in-out 1750ms infinite alternate;
+    }
+
+    .brand-intro__shard--lm {
+      animation:
+        brand-intro-shard-in 1400ms var(--ease-out) 500ms both,
+        brand-intro-drift-a 10s ease-in-out 1900ms infinite alternate;
+    }
+
+    .brand-intro__shard--rm {
+      animation:
+        brand-intro-shard-in 1400ms var(--ease-out) 650ms both,
+        brand-intro-drift-a 8s ease-in-out 2050ms infinite alternate;
+    }
+
+    @keyframes brand-intro-shard-in {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes brand-intro-drift-a {
+      from {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      to {
+        transform: translate3d(0.9%, 1.4%, 0) rotate(1.6deg);
+      }
+    }
+
+    @keyframes brand-intro-drift-b {
+      from {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+      }
+      to {
+        transform: translate3d(-0.9%, -1.4%, 0) rotate(-1.6deg);
       }
     }
   }
@@ -82,15 +268,21 @@
     pointer-events: none;
   }
 
-  /* The aura swells and dissolves into the page background while the seal
-     starts its trip to the header, so the shader never just cuts out. */
-  .brand-intro--travel .brand-intro__shader {
+  /* The haze, veil, shards and shader dissolve into the page while the seal
+     starts its trip to the header, so the card never just cuts out. */
+  .brand-intro--travel .brand-intro__shader,
+  .brand-intro--travel .brand-intro__aura,
+  .brand-intro--travel .brand-intro__veil,
+  .brand-intro--travel .brand-intro__facets {
     opacity: 0;
+  }
+
+  .brand-intro--travel .brand-intro__shader {
     transform: scale(1.14);
   }
 
-  .brand-intro--travel .brand-intro__shade {
-    opacity: 0;
+  .brand-intro--travel .brand-intro__facets {
+    transform: scale(1.06);
   }
 
   /* Three equal tracks: the middle one holds the seal, so it stays centred
@@ -118,9 +310,46 @@
     pointer-events: none;
   }
 
+  /* Soft bloom behind the seal, so the orange gear sits in a pool of violet. */
+  .brand-intro__seal::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: -1;
+    width: calc(var(--bi-seal-h) * 2.1);
+    height: calc(var(--bi-seal-h) * 2.1);
+    margin: calc(var(--bi-seal-h) * -1.05) 0 0 calc(var(--bi-seal-h) * -1.05);
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(167, 139, 250, 0.32) 0%,
+      rgba(124, 58, 237, 0.14) 48%,
+      rgba(124, 58, 237, 0) 74%
+    );
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-intro__seal::before {
+      animation: brand-intro-bloom 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes brand-intro-bloom {
+      from {
+        opacity: 0.75;
+        transform: scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.06);
+      }
+    }
+  }
+
   /* The ring sits outside the seal and is centred by negative margins, not a
-     transform, because Motion owns the ring's transform for its fade.
-     Its size follows the seal so it scales with every viewport. */
+     transform, because Motion owns the ring's transform for its entrance and
+     travel. Its size follows the seal so it scales with every viewport. */
   .brand-intro__ring {
     position: absolute;
     top: 50%;
@@ -133,60 +362,182 @@
     pointer-events: none;
   }
 
-  .brand-intro__ring svg {
+  .brand-intro__ring-svg {
+    position: relative;
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  /* A plain hairline track, then four smooth rounded arcs in the theme
-     spectrum. Strokes stay 1px/1.5px on every screen size. */
   .brand-intro__ring-track,
-  .brand-intro__ring-arc {
+  .brand-intro__ring-arc,
+  .brand-intro__ring-glow {
     vector-effect: non-scaling-stroke;
   }
 
   .brand-intro__ring-track {
-    stroke: var(--line-strong);
+    stroke: rgba(167, 139, 250, 0.3);
     stroke-width: 1px;
-    opacity: 0.65;
+  }
+
+  .brand-intro__ring-glow {
+    stroke-width: 9px;
+    stroke-linecap: round;
+    opacity: 0.5;
   }
 
   .brand-intro__ring-arc {
-    stroke-width: 1.5px;
+    stroke-width: 1.8px;
     stroke-linecap: round;
   }
 
-  .brand-intro__ring-arc--accent {
-    stroke: var(--accent);
-  }
-
-  .brand-intro__ring-arc--purple {
-    stroke: var(--purple);
-  }
-
-  .brand-intro__ring-arc--orchid {
-    stroke: var(--orchid);
-  }
-
-  .brand-intro__ring-arc--periwinkle {
-    stroke: var(--periwinkle);
-  }
-
-  .brand-intro__ring-spin {
+  .brand-intro__ring-orbit {
+    transform-box: view-box;
     transform-origin: 100px 100px;
-    animation: brand-intro-ring 22s linear infinite;
   }
 
-  @keyframes brand-intro-ring {
-    to {
-      transform: rotate(360deg);
+  /* Halo inside the ring: a quiet violet disc that makes the thin ring read
+     against the dark smoke. */
+  .brand-intro__ring-halo {
+    position: absolute;
+    inset: 3%;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(139, 92, 246, 0.18) 0%,
+      rgba(124, 58, 237, 0.08) 58%,
+      rgba(124, 58, 237, 0) 78%
+    );
+    pointer-events: none;
+  }
+
+  /* Bright light on the ring at the lower right, with a thin beam that runs
+     out to the right, and a smaller spark at the upper left. */
+  .brand-intro__beam {
+    position: absolute;
+    top: 66.5%;
+    left: 88%;
+    width: 72%;
+    height: 2px;
+    margin-top: -1px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      rgba(245, 243, 255, 0.85) 0%,
+      rgba(196, 181, 253, 0.55) 22%,
+      rgba(139, 92, 246, 0.2) 55%,
+      rgba(139, 92, 246, 0) 100%
+    );
+    transform-origin: 0 50%;
+    transform: rotate(-16deg);
+    pointer-events: none;
+  }
+
+  .brand-intro__beam::before {
+    content: '';
+    position: absolute;
+    inset: -7px 0;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      rgba(167, 139, 250, 0.5) 0%,
+      rgba(139, 92, 246, 0.2) 40%,
+      rgba(139, 92, 246, 0) 100%
+    );
+    filter: blur(6px);
+  }
+
+  .brand-intro__flare {
+    position: absolute;
+    width: 9px;
+    height: 9px;
+    margin: -4.5px 0 0 -4.5px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 0%, #ddd6fe 38%, rgba(167, 139, 250, 0) 72%);
+    box-shadow:
+      0 0 10px 2px rgba(233, 213, 255, 0.95),
+      0 0 30px 8px rgba(139, 92, 246, 0.65),
+      0 0 64px 18px rgba(124, 58, 237, 0.35);
+    pointer-events: none;
+  }
+
+  .brand-intro__flare--a {
+    top: 17.5%;
+    left: 9.5%;
+  }
+
+  .brand-intro__flare--b {
+    top: 66.5%;
+    left: 88%;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .brand-intro__ring-orbit {
+      animation: brand-intro-orbit 26s linear infinite;
     }
-  }
 
-  @media (prefers-reduced-motion: reduce) {
-    .brand-intro__ring-spin {
-      animation: none;
+    .brand-intro__ring-arc,
+    .brand-intro__ring-glow {
+      animation: brand-intro-draw 1600ms var(--ease-out-expo) 120ms both;
+    }
+
+    .brand-intro__ring-glow {
+      animation-delay: 200ms;
+    }
+
+    .brand-intro__ring-halo {
+      animation: brand-intro-bloom 4.6s ease-in-out infinite alternate;
+    }
+
+    .brand-intro__flare {
+      animation: brand-intro-flare 3.6s ease-in-out infinite alternate;
+    }
+
+    .brand-intro__flare--b {
+      animation-duration: 4.4s;
+      animation-delay: -1.2s;
+    }
+
+    .brand-intro__beam {
+      animation: brand-intro-beam 4.4s ease-in-out -1.2s infinite alternate;
+    }
+
+    @keyframes brand-intro-orbit {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes brand-intro-draw {
+      from {
+        stroke-dashoffset: 34;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @keyframes brand-intro-flare {
+      from {
+        opacity: 0.62;
+        transform: scale(0.82);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1.16);
+      }
+    }
+
+    @keyframes brand-intro-beam {
+      from {
+        opacity: 0.55;
+      }
+      to {
+        opacity: 1;
+      }
     }
   }
 
@@ -200,56 +551,148 @@
     object-fit: contain;
     user-select: none;
     pointer-events: none;
+    filter: drop-shadow(0 0 18px rgba(124, 58, 237, 0.35));
   }
 
-  /* The title hangs from the top of the lower track with a gap that scales
-     with viewport height. It never exceeds the track width. */
+  /* Title block ------------------------------------------------------------- */
   .brand-intro__title {
     grid-row: 3;
     align-self: start;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: clamp(0.7rem, 0.4rem + 1.1vh, 1.2rem);
-    width: min(100%, 38rem);
-    margin-top: calc(var(--bi-ring-drop) + clamp(0.9rem, 0.5rem + 1.8vh, 1.75rem));
+    gap: clamp(0.6rem, 0.35rem + 1vh, 1.05rem);
+    width: min(100%, 58rem);
+    margin-top: calc(var(--bi-ring-drop) + clamp(0.85rem, 0.45rem + 1.8vh, 1.8rem));
     padding-bottom: clamp(0.5rem, 2vh, 2rem);
     text-align: center;
   }
 
-  .brand-intro__rule {
-    display: block;
-    width: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
-    height: 1px;
-    background: var(--line-strong);
-    transform-origin: 50% 50%;
-  }
-
-  /* Centre the words on the seal axis: the colour bars hang to the left, and
-     an equal clear space on the right balances them so the label stays
-     optically centred under the rule. */
-  .brand-intro__kicker {
-    margin: 0;
+  .brand-intro__kicker-row {
+    display: flex;
+    align-items: center;
     justify-content: center;
+    gap: clamp(0.7rem, 0.4rem + 1.2vw, 1.5rem);
+    width: min(100%, 34rem);
   }
 
-  .brand-intro__kicker::after {
-    content: '';
-    flex: 0 0 auto;
-    width: calc(4 * 11px + 3 * 3px);
+  /* Hairlines either side of the label. Each grows out from the label side,
+     and ends in a small dot beside the words. */
+  .brand-intro__rule {
+    position: relative;
+    display: block;
+    flex: 1 1 0;
+    max-width: clamp(2.5rem, 9vw, 9.5rem);
     height: 1px;
+    background: linear-gradient(90deg, rgba(224, 214, 255, 0), rgba(224, 214, 255, 0.6));
+  }
+
+  .brand-intro__rule--left {
+    transform-origin: 100% 50%;
+  }
+
+  .brand-intro__rule--right {
+    transform-origin: 0 50%;
+    background: linear-gradient(270deg, rgba(224, 214, 255, 0), rgba(224, 214, 255, 0.6));
+  }
+
+  .brand-intro__rule::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: #e9e2ff;
+    box-shadow: 0 0 8px rgba(196, 181, 253, 0.9);
+    transform: translateY(-50%);
+  }
+
+  .brand-intro__rule--left::after {
+    right: 0;
+  }
+
+  .brand-intro__rule--right::after {
+    left: 0;
+  }
+
+  .brand-intro__kicker {
+    flex: 0 0 auto;
+    margin: 0;
+    color: #d9cdf6;
+    font-family: var(--font-brand);
+    font-size: clamp(0.64rem, 0.55rem + 0.4vw, 0.92rem);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.36em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    text-shadow: 0 0 14px rgba(167, 139, 250, 0.4);
   }
 
   .brand-intro__name {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.06em;
     margin: 0;
-    color: var(--paper);
+    padding-left: 0.14em;
+    color: #e4d8fb;
     font-family: var(--font-brand);
-    font-size: clamp(1rem, 0.66rem + 1.35vw, 1.55rem);
-    font-weight: 600;
-    line-height: 1.5;
-    letter-spacing: 0.12em;
+    font-size: clamp(1.02rem, 0.62rem + 1.75vw, 2.35rem);
+    font-weight: 500;
+    line-height: 1.32;
+    letter-spacing: clamp(0.1em, 0.05em + 0.4vw, 0.18em);
     text-transform: uppercase;
-    text-wrap: balance;
+    text-shadow:
+      0 0 22px rgba(167, 139, 250, 0.38),
+      0 0 60px rgba(124, 58, 237, 0.3);
+  }
+
+  .brand-intro__name-line {
+    display: block;
+  }
+
+  /* Glowing hairline with a bright dot under the name. */
+  .brand-intro__underline {
+    position: relative;
+    display: block;
+    width: min(64vw, 30rem);
+    height: 1px;
+    margin-top: clamp(0.05rem, 0.3vh, 0.4rem);
+    background: linear-gradient(
+      90deg,
+      rgba(139, 92, 246, 0) 0%,
+      rgba(167, 139, 250, 0.85) 50%,
+      rgba(139, 92, 246, 0) 100%
+    );
+    transform-origin: 50% 50%;
+  }
+
+  .brand-intro__underline::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    width: 46%;
+    height: 11px;
+    background: radial-gradient(closest-side, rgba(167, 139, 250, 0.55), rgba(139, 92, 246, 0));
+    transform: translateX(-50%);
+  }
+
+  .brand-intro__underline::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 5px;
+    height: 5px;
+    margin: -2.5px 0 0 -2.5px;
+    border-radius: 50%;
+    background: #f5f3ff;
+    box-shadow:
+      0 0 10px 2px rgba(196, 181, 253, 0.95),
+      0 0 26px 8px rgba(139, 92, 246, 0.6);
   }
 
   /* Short landscape screens: tighten the card so the title stays inside the
@@ -260,21 +703,27 @@
     }
 
     .brand-intro__title {
-      gap: 0.5rem;
-      margin-top: calc(var(--bi-ring-drop) + 0.6rem);
+      gap: 0.45rem;
+      margin-top: calc(var(--bi-ring-drop) + 0.55rem);
       padding-bottom: 0;
     }
 
     .brand-intro__name {
-      font-size: clamp(0.9rem, 0.68rem + 0.8vw, 1.15rem);
-      line-height: 1.4;
+      font-size: clamp(0.9rem, 0.68rem + 0.8vw, 1.2rem);
+      line-height: 1.28;
+    }
+
+    .brand-intro__underline {
+      display: none;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .brand-intro,
     .brand-intro__shader,
-    .brand-intro__shade {
+    .brand-intro__aura,
+    .brand-intro__veil,
+    .brand-intro__facets {
       transition-duration: 200ms;
     }
   }
