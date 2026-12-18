@@ -252,7 +252,7 @@ export function IntroOverlay() {
       </div>
       <div className="brand-intro__veil" aria-hidden="true" />
 
-      <Shards />
+      {/* <Shards /> */}
 
       <div className="brand-intro__stage" aria-hidden={travelling ? 'true' : undefined}>
         <div className="brand-intro__seal">

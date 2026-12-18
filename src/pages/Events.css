@@ -63,11 +63,6 @@
     flex: 0 0 min(78vw, 20rem);
     min-width: 0;
     scroll-snap-align: start;
-    /* Off-screen cards skip style, layout and paint, so the 48-card loop only
-       renders the copies the reader can see. The remembered size keeps the
-       track height stable after a card has been shown once. */
-    content-visibility: auto;
-    contain-intrinsic-size: auto 26rem;
   }
 
   .events-grid > li > .event-tile {
@@ -120,7 +115,6 @@
 
     .events-grid > li {
       flex: initial;
-      content-visibility: visible;
       scroll-snap-align: none;
     }
   }

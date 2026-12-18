@@ -57,6 +57,7 @@ export default function EventsPage() {
   // track is focusable and mouse-draggable only there.
   const isCarousel = useMediaQuery(CAROUSEL_QUERY);
   const loop = isCarousel && active === 'all' && events.length > 1;
+  const cards = buildCards(events, loop);
 
   const [track, setTrack] = useState(null);
   useDragScroll(track, { loop, count: events.length, resetKey: active });
@@ -68,8 +69,6 @@ export default function EventsPage() {
   // plays as the page appears.
   const { show: introShowing } = useIntro();
   if (introShowing) return null;
-
-  const cards = buildCards(events, loop);
 
   const setCategory = (categoryId) => {
     const next = new URLSearchParams(params);
