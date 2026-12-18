@@ -1,11 +1,11 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { CONTACT, CONTACT_NOTE } from '../data/contact.js';
-import { Organisers } from '../data/organiser.js';
-import { AWAITING } from '../data/site.js';
+//import { Organisers } from '../data/organiser.js';
+//import { AWAITING } from '../data/site.js';
 import { eventInfo } from '../lib/eventConfig.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
-import { TextLink } from '../components/ui/TextLink.jsx';
+//import { TextLink } from '../components/ui/TextLink.jsx';
 import './Contact.css';
 
 const DESCRIPTION =
