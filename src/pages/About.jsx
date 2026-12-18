@@ -6,7 +6,7 @@ import { SectionHeading } from '../components/ui/SectionHeading.jsx';
 import { InstitutionalSeals } from '../components/ui/InstitutionalSeals.jsx';
 import './About.css';
 
-const DESCRIPTION = `AROHA is a college cultural festival. The ${eventInfo.edition} edition brings different fragments of campus talent together into one programme.`;
+const DESCRIPTION = `AROHA is a Inter Collegiate International UG Fest. The ${eventInfo.edition} edition brings different fragments of campus talent together into one programme.`;
 
 const PRINCIPLES = [
   {
@@ -34,7 +34,7 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="A festival of fragments."
-        intro={`AROHA is a college cultural festival. The ${eventInfo.edition} edition gathers movement, sound, image and nerve into one programme.`}
+        intro={`AROHA is a Inter Collegiate International UG Fest. The ${eventInfo.edition} edition gathers movement, sound, image and nerve into one programme.`}
       />
 
       <section className="section about-story" aria-labelledby="about-story-title">

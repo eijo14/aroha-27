@@ -892,12 +892,12 @@ export const EVENTS = [
   },
   {
     id: 'observation-accuracy',
-    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/oculus',
-    title: 'Oculus',
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/oculis',
+    title: 'Oculis',
     subtitle: 'Observation Accuracy',
     image: {
       src: '/images/events/observation-accuracy.jpg',
-      alt: 'Oculus observation accuracy at AROHA',
+      alt: 'Oculis observation accuracy at AROHA',
       width: 3168,
       height: 4752,
     },
@@ -912,7 +912,7 @@ export const EVENTS = [
     facultyCoordinator: person({ name: 'Ms. Adhiba K A', phone: '9188730910', email: 'adhiba@scmsgroup.org' }),
     rules: {
       introduction:
-        'Please read and follow all the rules and regulations before participating in Oculus – Observation Accuracy.',
+        'Please read and follow all the rules and regulations before participating in Oculis – Observation Accuracy.',
       sections: [
         {
           heading: 'Participation and Event Format',

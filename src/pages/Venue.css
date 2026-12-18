@@ -22,12 +22,14 @@
     font-style: normal;
     font-size: var(--fs-body-lg);
     line-height: 1.5;
+    white-space: pre-line;
   }
 
   .venue-page__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    white-space: pre-line;
     gap: var(--space-4);
     margin-top: var(--space-2);
   }
@@ -72,6 +74,7 @@
   .venue-page__fact dd {
     color: var(--text-1);
     font-size: 0.9375rem;
+    white-space: pre-line;
   }
 
   .venue-page__awaiting {

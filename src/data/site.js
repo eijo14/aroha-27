@@ -48,17 +48,20 @@ export const siteConfig = {
 
     // Venue -----------------------------------------------------------------
     venue: {
-      name: null,
+      name: 'SCMS School of Technology and Management (SSTM)',
       // A single string; line breaks become separate address lines.
-      address: null,
+      address: ' 42, Salem, Panvel - Kochi - Kanyakumari Hwy, Choornikkara, Kochi, Keralam 683106',
       // Optional short location line, e.g. "Muttom, Kochi, Kerala".
-      location: null,
-      confirmed: false,
+      location: 'Muttom, Kochi, Kerala',
+      confirmed: true,
       // Optional Google Maps link. When omitted, a maps search is built from
       // the name and address.
-      mapUrl: null,
+      mapUrl: 'https://maps.app.goo.gl/gwD1GEf3LyyKujss9',
       areas: [],
-      travel: [],
+      travel: ['Metro : Muttom Metro Station (5:50 AM - 9:57 PM)',
+                'Road : Direct access via NH 544, Choornikara',
+                'Parking: Free on-site parking at SSTM'
+      ],
       accessibility: [],
     },
   },
@@ -90,8 +93,8 @@ export const siteConfig = {
 };
 
 // Backward compatibility for components using the older SITE import.
-export const SITE = siteConfig.event;
+//export const SITE = siteConfig.event;
 
-export const AWAITING = 'Awaiting official information';
+export const AWAITING = '';
 export const DATES_TBA = 'Dates to be announced';
 export const VENUE_TBA = 'Venue to be announced';

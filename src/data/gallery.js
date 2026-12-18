@@ -37,19 +37,6 @@ export const GALLERY = [
     confirmed: true,
   },
   {
-    id: 'aroha-2026-award-presentation',
-    src: new URL(
-      '../images/aroha26/We are proud to announce that Team NUALS emerged as the Overall Runners-Up at Aroha’26 Fest, wit (1).jpg',
-      import.meta.url,
-    ).href,
-    //alt: 'A group of students and staff posing with an award at AROHA 2026.',
-    //caption: 'Celebrating an award-winning AROHA 2026.',
-    edition: '2026',
-    width: 1440,
-    height: 868,
-    confirmed: true,
-  },
-  {
     id: 'aroha-2026-stage-recognition',
     src: new URL(
       '../images/aroha26/We are proud to announce that Team NUALS emerged as the Overall Runners-Up at Aroha’26 Fest, wit (2).jpg',
@@ -99,6 +86,19 @@ export const GALLERY = [
     edition: '2026',
     width: 1440,
     height: 862,
+    confirmed: true,
+  },
+  {
+    id: 'aroha-2026-award-presentation',
+    src: new URL(
+      '../images/aroha26/We are proud to announce that Team NUALS emerged as the Overall Runners-Up at Aroha’26 Fest, wit (1).jpg',
+      import.meta.url,
+    ).href,
+    //alt: 'A group of students and staff posing with an award at AROHA 2026.',
+    //caption: 'Celebrating an award-winning AROHA 2026.',
+    edition: '2026',
+    width: 1440,
+    height: 868,
     confirmed: true,
   },
 ];

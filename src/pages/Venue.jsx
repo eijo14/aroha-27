@@ -22,7 +22,7 @@ const FACTS = venue.confirmed
       datesConfirmed ? { label: 'Festival dates', value: dateLabel } : null,
       venue.location ? { label: 'Location', value: venue.location } : null,
       venue.areas.length ? { label: 'Stages and areas', value: venue.areas.join(', ') } : null,
-      venue.travel.length ? { label: 'Travel directions', value: venue.travel.join(' ') } : null,
+      venue.travel.length ? { label: 'Travel directions', value: venue.travel.join('\n') } : null,
       venue.accessibility.length
         ? { label: 'Accessibility', value: venue.accessibility.join(' ') }
         : null,

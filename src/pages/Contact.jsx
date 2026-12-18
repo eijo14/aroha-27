@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js';
 import { CONTACT, CONTACT_NOTE } from '../data/contact.js';
+import { Organisers } from '../data/organiser.js';
 import { AWAITING } from '../data/site.js';
 import { eventInfo } from '../lib/eventConfig.js';
 import { PageHeader } from '../components/ui/PageHeader.jsx';
@@ -59,16 +60,37 @@ export default function ContactPage() {
 
             <p className="contact-page__note">{CONTACT_NOTE}</p>
           </div>
-
-          <aside className="contact-page__aside">
+          {/* THE VENUE AND ORGANIZERS DETAILS CAN BE UPDATED BELOW */}
+          {/* <aside className="contact-page__aside">
             <h2 className="contact-page__aside-title">Organisers</h2>
-            <p className="contact-page__awaiting">{AWAITING}</p>
+            <p className="contact-page__awaiting">
+              <ul className="contact-list">
+                <li className="contact-list__item">
+                  <span className="contact-list__label">Name</span>
+                  <a className="contact-list__value" >
+                    {Organisers.name}
+                  </a>
+                </li>
+                <li className="contact-list__item">
+                  <span className="contact-list__label">Phone</span>
+                  <a className="contact-list__value" href={`tel:${CONTACT.phoneHref}`}>
+                    {CONTACT.phone}
+                  </a>
+                  <span className="contact-list__note">Opens your phone app.</span>
+                </li>
+                <li className="contact-list_item">
+                  <span className="contact-list__label">Email</span>
+                  <a className="contact-list__value" href={`mailto:${Organisers.email}`}>
+                    {Organisers.email}
+                  </a>
+                </li>
+            </ul>
+            </p>
             <p className="contact-page__aside-text">
-              The organising committee, faculty contacts and festival office hours are listed here once
-              they are published.
+              
             </p>
             <TextLink to="/venue">Venue and location</TextLink>
-          </aside>
+          </aside> */}
         </div>
       </section>
     </>
