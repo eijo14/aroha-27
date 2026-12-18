@@ -71,7 +71,7 @@ export function IntroProvider({ children }) {
       cancelled = true;
       window.clearTimeout(failSafe);
     };
-  }, [introEnabled]);
+  }, [show]);
 
   // Advance through the phases on a fixed timeline.
   useEffect(() => {

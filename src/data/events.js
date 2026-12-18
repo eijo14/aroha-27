@@ -892,12 +892,12 @@ export const EVENTS = [
   },
   {
     id: 'observation-accuracy',
-    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/oculis',
-    title: 'Oculis',
+    registrationUrl: 'https://www.excentra.in/fest/aroha-2027/events/oculus',
+    title: 'Oculus',
     subtitle: 'Observation Accuracy',
     image: {
       src: '/images/events/observation-accuracy.jpg',
-      alt: 'Oculis observation accuracy at AROHA',
+      alt: 'Oculus observation accuracy at AROHA',
       width: 3168,
       height: 4752,
     },
