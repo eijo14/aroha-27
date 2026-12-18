@@ -524,6 +524,13 @@ export const EVENTS = [
         'Please read and follow all the rules and regulations before participating in Kalei Cuts.',
       sections: [
         {
+           heading: 'Participation and Requirements',
+           items:[
+            'A team can have a maximum of 3 participants.',
+            'All team members should be from the same college'
+           ]
+        },
+        {
           heading: 'Shooting and Participation',
           items: [
             'All reels must be shot within the campus premises and completed within the given time limit.',
